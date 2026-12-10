@@ -305,6 +305,20 @@ const SettingsPanel = ({
 									/>
 								</Row>
 							</Collapse>
+							<Row label={__('Open automatically', 'allfeedback')}>
+								<Switch
+									checked={settings.autoOpen}
+									onCheckedChange={(v) => update({ autoOpen: v })}
+								/>
+							</Row>
+							{!settings.autoOpen && (
+								<p className="text-muted-foreground text-sm">
+									{__(
+										'The survey starts minimized. Visitors open it by clicking the launcher.',
+										'allfeedback',
+									)}
+								</p>
+							)}
 						</Card>
 
 						<Card title={__('Frequency & Limits', 'allfeedback')}>

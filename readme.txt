@@ -2,9 +2,9 @@
 Contributors:      themegrill
 Tags:              feedback, surveys, nps, customer-feedback, survey-form
 Requires at least: 6.5
-Tested up to:      7.0
+Tested up to:      7.2
 Requires PHP:      8.2
-Stable tag:        1.1.0
+Stable tag:        1.2.0
 License:           GPLv3 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,7 @@ Collect customer feedback and NPS scores with a customizable survey widget — e
 
 AllFeedback is a WordPress-native feedback and survey plugin that helps you listen to your visitors and customers, measure satisfaction, and act on real insights — without sending any feedback data to an external service. Build on-brand surveys in minutes with a drag-and-drop builder, show them with a polished widget, and review the results in a clean analytics dashboard.
 
-Whether you want to track your Net Promoter Score, gather product feedback, run a bug-report form, or simply ask visitors what they think, AllFeedback gives you everything you need right inside your WordPress admin.
+Whether you want to track your Net Promoter Score, gather product feedback, collect bug reports, or simply ask visitors what they think, AllFeedback gives you everything you need right inside your WordPress admin.
 
 https://www.youtube.com/watch?v=bHA2F97oX2o
 
@@ -24,25 +24,35 @@ https://www.youtube.com/watch?v=bHA2F97oX2o
 * **Beautiful out of the box.** A modern, responsive feedback widget that matches your brand with configurable colour, position, and behaviour.
 * **Built for insight.** Turn raw responses into decisions with NPS scoring, response trends, completion rates, and device breakdowns.
 
-= Powerful form builder =
+= Powerful survey builder =
 
-* Drag-and-drop, multi-step form builder with a live widget preview.
-* 7+ question types covering ratings, NPS (0–10), multiple choice, and free-text answers.
-* Ready-made templates to start fast — NPS, General Feedback, Bug Report, and more.
+* Drag-and-drop survey builder with inline question editing and a live widget preview.
+* Multi-page surveys with a progress indicator (dots, numbers, or a bar).
+* Eight question types: Short Text, Long Text, Email (with address validation), Radio, Checkboxes, Star Rating, Scale, and NPS (0–10).
+* Six ready-made templates to start fast: NPS Survey, General Feedback, Bug Report, Feature Request, Product Feedback, and Customer Research.
 * Rich-text field labels and descriptions for clear, friendly questions.
 
 = Smart display & targeting =
 
 * Customizable feedback widget — set the colour, screen position, and display behaviour.
-* Trigger and targeting settings to control when and where a survey appears.
-* Shortcode support to embed a form anywhere on your site.
+* Trigger and targeting settings to control when and where a survey appears, and whether it opens automatically or starts minimized until the visitor clicks the launcher.
+* Show automatically toggle: turn it on for a floating widget on the pages you choose, or leave it off to make a survey embed-only.
+* Embed a survey anywhere with the All Feedback Survey block or its shortcode.
 
 = Analytics & response management =
 
 * Analytics dashboard with NPS distribution, response trends over time, completion rate, and device breakdown.
 * Browse, filter, search, and manage every response from one place.
 * Mark responses as read so you always know what's new.
-* Email notifications so you never miss a fresh submission.
+* Weekly email digest with responses, average score, completion rate, NPS breakdown, and a comparison with last week. Set the recipient, from name, and from email in Settings → Email.
+* Import and export surveys from Tools → Import / Export.
+
+= Privacy controls =
+
+Both are in Settings → Advanced.
+
+* Require consent shows a consent checkbox, with a link to your privacy policy, that visitors must tick before submitting.
+* Disable User Details stops storing the IP address and User Agent with responses.
 
 = Your data stays yours =
 
@@ -53,7 +63,7 @@ AllFeedback does not require an account and does not send your feedback data to 
 1. Upload the plugin files to the `/wp-content/plugins/allfeedback` directory, or install the plugin through the WordPress plugins screen.
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Go to **All Feedback** in your WordPress admin dashboard.
-4. Create your first feedback form from a ready-made template or build one from scratch.
+4. Create your first survey from a ready-made template or build one from scratch.
 5. Customize your feedback widget's colour, position, and display behaviour.
 6. Set up targeting and trigger rules to control where and when your survey appears.
 
@@ -69,11 +79,11 @@ NPS (Net Promoter Score) measures customer loyalty by asking how likely someone 
 
 = Can I customize how the widget looks? =
 
-Yes. You can configure the widget colour, screen position, and display behaviour from the global settings, and design multi-step forms with the drag-and-drop builder and live preview.
+Yes. You can configure the widget colour, screen position, and display behaviour from the global settings, and design multi-page surveys with the drag-and-drop builder and live preview.
 
 = Can I add a survey to a specific page? =
 
-Yes. Use the trigger and targeting settings to control where surveys appear, or place a form anywhere on your site using its shortcode.
+Yes. Use the trigger and targeting settings to control where surveys appear, or place a survey anywhere on your site with the All Feedback Survey block or its shortcode.
 
 = Where can I report bugs or request features? =
 
@@ -82,13 +92,19 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 == Screenshots ==
 
 1. Analytics dashboard — NPS distribution, response trends over time, completion rate, and device breakdown.
-2. All Forms — manage every feedback form from one list, with status, responses, and shortcodes.
-3. Template library — start a new form from ready-made templates (NPS, General Feedback, Bug Report, and more).
-4. Form Builder — build multi-step forms with a drag-and-drop editor and a live widget preview.
-5. All Responses — browse, filter, and manage submitted responses across all forms.
+2. All Forms — manage every survey from one list, with status, responses, and shortcodes.
+3. Template library — start a new survey from six ready-made templates: NPS Survey, General Feedback, Bug Report, Feature Request, Product Feedback, and Customer Research.
+4. Survey Builder — build multi-page surveys with a drag-and-drop editor and a live widget preview.
+5. All Responses — browse, filter, and manage submitted responses across all surveys.
 6. Global Settings — configure the widget colour, position, and display behaviour.
 
 == Changelog ==
+
+= 1.2.0 - 2026-12-10 =
+* Add - Open automatically toggle so a survey can start minimized until the visitor clicks the launcher.
+* Fix - Admins could not see a survey again after submitting it.
+* Tweak - Tested up to WordPress 7.2.
+* Tweak - Plugin description now matches the features that ship, including the weekly digest, question types, templates and the survey block.
 
 = 1.1.0 - 2026-11-28 =
 * Add - Email question type with built-in email address validation.

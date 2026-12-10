@@ -1607,6 +1607,10 @@ class SurveysController extends RestController {
 			}
 		}
 
+		if ( array_key_exists( 'auto_open', $settings ) && ! is_bool( $settings['auto_open'] ) ) {
+			return $this->errorResponse( __( 'settings.auto_open must be a boolean.', 'allfeedback' ), 422 );
+		}
+
 		if ( array_key_exists( 'target_page_ids', $settings ) ) {
 			if ( ! is_array( $settings['target_page_ids'] ) ) {
 				return $this->errorResponse(
