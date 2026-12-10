@@ -57,6 +57,7 @@ export interface FormSettings {
 	targetPageIds: { id: number; title: string }[];
 	targetPostIds: { id: number; title: string }[];
 	triggerType: TriggerType;
+	autoOpen: boolean;
 	delayValue: number;
 	delayUnit: DelayUnit;
 	scrollDepth: number;
@@ -87,6 +88,7 @@ export const DEFAULT_FORM_SETTINGS: FormSettings = {
 	targetPageIds: [],
 	targetPostIds: [],
 	triggerType: 'immediate',
+	autoOpen: true,
 	delayValue: 0,
 	delayUnit: 'seconds',
 	scrollDepth: 50,

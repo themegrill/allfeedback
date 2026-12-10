@@ -147,7 +147,10 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 
 		if ( trigger === 'auto' ) {
 			const ms = Math.max( 0, delay ) * 1000;
-			const t  = setTimeout( () => { reveal(); open(); }, ms );
+			const t  = setTimeout( () => {
+				reveal();
+				if ( surveyConfig.auto_open !== false ) open();
+			}, ms );
 			return () => clearTimeout( t );
 		}
 

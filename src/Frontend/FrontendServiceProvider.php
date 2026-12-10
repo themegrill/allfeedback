@@ -192,6 +192,7 @@ class FrontendServiceProvider implements ServiceProvider {
 			$repo         = $this->container->get( SurveyRepository::class );
 			$is_logged_in = is_user_logged_in();
 			$current_user = $is_logged_in ? get_current_user_id() : 0;
+			$can_manage   = current_user_can( 'manage_options' );
 
 			foreach ( $survey_ids as $id ) {
 				$survey = $repo->findById( $id );
@@ -202,8 +203,9 @@ class FrontendServiceProvider implements ServiceProvider {
 				$merged = $this->mergeFormDisplaySettings( $global_widget_settings, $survey->getSettings(), $survey->getStyling() );
 
 				$config = [
-					'id'          => $id,
+					'id'           => $id,
 					'is_logged_in' => $is_logged_in,
+					'can_manage'   => $can_manage,
 				];
 
 				if ( isset( $merged['show_to'] ) ) {
@@ -232,6 +234,9 @@ class FrontendServiceProvider implements ServiceProvider {
 				}
 				if ( isset( $merged['trigger_icon'] ) ) {
 					$config['trigger_icon'] = (string) $merged['trigger_icon'];
+				}
+				if ( isset( $merged['auto_open'] ) ) {
+					$config['auto_open'] = (bool) $merged['auto_open'];
 				}
 
 				if ( $is_logged_in ) {
@@ -322,6 +327,7 @@ class FrontendServiceProvider implements ServiceProvider {
 	 *   `display_frequency`                            → `display_frequency` (`'once'|'until_submit'`)
 	 *   `max_impressions`                              → `max_impressions`
 	 *   `dismiss_wait_value` + `dismiss_wait_unit`     → `reshow_after_days`
+	 *   `auto_open`                                    → `auto_open` (false keeps the panel closed until the launcher is clicked)
 	 *
 	 * @param  array<string, mixed> $global_settings Global widget settings.
 	 * @param  array<string, mixed> $form    `Survey::getSettings()` decoded array (DB snake_case keys).
@@ -374,6 +380,7 @@ class FrontendServiceProvider implements ServiceProvider {
 			'widget_label'      => ( isset( $styling['widget_label'] ) && $styling['widget_label'] !== '' ) ? (string) $styling['widget_label'] : null,
 			'widget_color'      => ( isset( $styling['widget_color'] ) && $styling['widget_color'] !== '' ) ? (string) $styling['widget_color'] : null,
 			'trigger_icon'      => isset( $form['triggerIcon'] ) ? (string) $form['triggerIcon'] : null,
+			'auto_open'         => isset( $form['auto_open'] ) ? (bool) $form['auto_open'] : null,
 		];
 
 		return array_merge( $global_settings, array_filter( $overrides, fn( $v ) => $v !== null ) );

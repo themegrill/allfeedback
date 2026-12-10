@@ -148,6 +148,7 @@ const serializeSettings = (s: FormSettings): Record<string, unknown> => ({
 				? s.targetPostIds.map((p) => p.id)
 				: [],
 	trigger_type: s.triggerType,
+	auto_open: s.autoOpen,
 	delay_value: s.delayValue,
 	delay_unit: s.delayUnit,
 	scroll_depth: s.scrollDepth,
@@ -213,6 +214,9 @@ const deserializeSettings = (
 	}),
 	...(raw.trigger_type !== undefined && {
 		triggerType: raw.trigger_type as FormSettings['triggerType'],
+	}),
+	...(raw.auto_open !== undefined && {
+		autoOpen: raw.auto_open as boolean,
 	}),
 	...(raw.delay_value !== undefined && {
 		delayValue: raw.delay_value as number,

@@ -16,6 +16,9 @@ function checkAudience( surveyConfig: SurveyConfig ): boolean {
 function checkFrequency( surveyConfig: SurveyConfig, stateManager: StateManager ): boolean {
 	const { display_frequency, max_impressions, reshow_after_days } = surveyConfig;
 
+	// Admins can always see the survey again, so they can check it after responding.
+	if ( surveyConfig.can_manage ) return true;
+
 	if ( ! display_frequency || ( display_frequency === 'until_submit' && ! max_impressions && ! reshow_after_days ) ) {
 		return true;
 	}
