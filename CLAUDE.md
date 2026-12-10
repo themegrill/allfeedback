@@ -34,39 +34,9 @@ pnpm release      # clean → build → POT → composer --no-dev → zip
 composer install
 composer lint             # phpcs
 composer lint:fix         # phpcbf
-
-# e2e (Playwright, chromium only)
-pnpm exec playwright test                    # whole suite
-pnpm exec playwright test --grep @fresh      # regression tier only
-pnpm exec playwright test tests/e2e/specs/settings
-pnpm exec playwright show-report
 ```
 
-> **e2e suite**: `tests/e2e/`, 73 `@fresh` specs. Site URL and admin credentials
-> come from `.themegrill-qa/.env.local` (gitignored) or `ALLFEEDBACK_BASE_URL` /
-> `_ADMIN_USER` / `_ADMIN_PASS` in CI. Specs create and destroy their own
-> fixtures and run single-worker against one shared WordPress.
->
-> Four things to know before writing more — each one cost a debugging session:
-> 1. There are **no `data-testid` attributes**. Select by role, visible text, or
->    the `allfb-*` classes.
-> 2. Admin REST calls need an `X-WP-Nonce` from `window.__ALLFB_ADMIN__.nonce`,
->    or they 401 — which looks exactly like a permission bug and is not one.
-> 3. The widget's default `auto` trigger means the panel is **already open** on
->    load, so clicking the launcher *closes* it. Use `openWidget()`.
-> 4. Never drive the widget on the site home page — the theme's hero image
->    overlays it and intercepts clicks. Use `Wp.createBlankPage()`.
->
-> **CI builds the assets** — `.themegrill-qa/suite.json` runs
-> `pnpm install --frozen-lockfile && pnpm build`, because `resources/build/` is
-> gitignored and a CI checkout would otherwise have no compiled SPA or widget.
-> Drop that build step and every JS-dependent spec fails while the REST-only ones
-> pass, which looks like a UI regression and is not one.
->
-> See `tests/e2e/support/` and
-> `.themegrill-qa/knowledge.md`.
->
-> No PHP unit-test framework is configured.
+No automated test suite is configured.
 
 ---
 
