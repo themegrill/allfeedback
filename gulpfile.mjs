@@ -87,7 +87,11 @@ export const release = series(
             OUTPUT_PATH: `${BUILD_DIR}/resources/build`,
         });
     },
-    function makePot()  { return exec('pnpm make-pot'); },
+    // Scan the release build's scripts (resources/build is empty in a CI checkout).
+    // Parsing the bundles needs more than PHP's default 128M.
+    function makePot()  {
+        return exec(`php -d memory_limit=-1 $(command -v wp) i18n make-pot . languages/${PLUGIN_SLUG}.pot --domain=${PLUGIN_SLUG} --include=src,${PLUGIN_SLUG}.php,uninstall.php,${BUILD_DIR}/resources/build --exclude=vendors-*.js`);
+    },
     parallel(...copyTasks),
     function composer() {
         return exec(`cd ${BUILD_DIR} && composer install --no-dev --optimize-autoloader`);
