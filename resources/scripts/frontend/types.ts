@@ -7,6 +7,8 @@ export interface WidgetState {
 export interface SurveyConfig {
 	id:                 number;
 	is_logged_in:       boolean;
+	can_manage?:        boolean;
+	auto_open?:         boolean;
 	show_to?:           'all' | 'logged_in' | 'logged_out';
 	display_frequency?: 'once' | 'until_submit';
 	max_impressions?:   number;
