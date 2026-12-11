@@ -215,13 +215,12 @@ class FrontendServiceProvider implements ServiceProvider {
 		}
 
 		$survey_id = (int) apply_filters( 'allfeedback_shortcode_survey_id', $survey->getId() );
-		$nonce     = esc_attr( wp_create_nonce( SubmitController::NONCE_ACTION ) );
 
+		// Nothing visitor-specific: the HTML may be cached. The widget gets nonces
+		// and the audience decision from the session request.
 		return sprintf(
-			'<div class="allfb-embed" data-survey-id="%d" data-nonce="%s" data-show-to="%s" role="region" aria-label="%s"></div>',
+			'<div class="allfb-embed" data-survey-id="%d" role="region" aria-label="%s"></div>',
 			$survey_id,
-			$nonce,
-			esc_attr( Audience::of( $survey->getSettings() ) ),
 			esc_attr( $survey->getTitle() )
 		);
 	}
@@ -250,10 +249,7 @@ class FrontendServiceProvider implements ServiceProvider {
 
 		if ( ! empty( $survey_ids ) ) {
 			/** @var SurveyRepository $repo */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort -- inline type hint
-			$repo         = $this->container->get( SurveyRepository::class );
-			$is_logged_in = is_user_logged_in();
-			$current_user = $is_logged_in ? get_current_user_id() : 0;
-			$can_manage   = current_user_can( 'manage_options' );
+			$repo = $this->container->get( SurveyRepository::class );
 
 			foreach ( $survey_ids as $id ) {
 				$survey = $repo->findById( $id );
@@ -263,15 +259,10 @@ class FrontendServiceProvider implements ServiceProvider {
 
 				$merged = $this->mergeFormDisplaySettings( $global_widget_settings, $survey->getSettings(), $survey->getStyling() );
 
-				$config = [
-					'id'           => $id,
-					'is_logged_in' => $is_logged_in,
-					'can_manage'   => $can_manage,
-				];
+				// Survey settings only. Login state, admin rights and display history
+				// come from the session request, because this HTML may be cached.
+				$config = [ 'id' => $id ];
 
-				if ( isset( $merged['show_to'] ) ) {
-					$config['show_to'] = (string) $merged['show_to'];
-				}
 				if ( isset( $merged['display_frequency'] ) ) {
 					$config['display_frequency'] = (string) $merged['display_frequency'];
 				}
@@ -298,10 +289,6 @@ class FrontendServiceProvider implements ServiceProvider {
 				}
 				if ( isset( $merged['auto_open'] ) ) {
 					$config['auto_open'] = (bool) $merged['auto_open'];
-				}
-
-				if ( $is_logged_in ) {
-					$config['server_state'] = $this->state_service->getState( $current_user, $id );
 				}
 
 				$survey_configs[] = $config;
@@ -332,8 +319,6 @@ class FrontendServiceProvider implements ServiceProvider {
 				'siteUrl'     => home_url( '/' ),
 				'restUrl'     => rest_url( 'allfeedback/v1/' ),
 				'ajaxUrl'     => add_query_arg( 'action', self::SESSION_ACTION, admin_url( 'admin-ajax.php' ) ),
-				'nonce'       => wp_create_nonce( 'wp_rest' ),
-				'submitNonce' => wp_create_nonce( SubmitController::NONCE_ACTION ),
 				'version'     => \AllFeedback\Core\Constants::VERSION,
 				'settings'    => array_merge(
 					$widget_settings,

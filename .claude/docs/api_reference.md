@@ -587,7 +587,7 @@ Returns fresh nonces and per-visitor data, so the widget works on pages served f
 } }
 ```
 
-The widget calls it at load only when a survey's audience is `logged_in` or `logged_out`, and again when a REST call returns 403, then retries that call once (`resources/scripts/frontend/session.ts`).
+The widget calls it once at load for every survey on the page (widget and embeds), before showing anything, and again when a REST call returns 403, then retries that call once (`resources/scripts/frontend/session.ts`). The page HTML carries no nonces or visitor data, because it may be cached. A survey missing from `surveys` is not live: the widget does not show it.
 
 ---
 

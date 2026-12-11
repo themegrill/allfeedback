@@ -235,7 +235,6 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 						<SurveyPanel
 							cfg={ cfg }
 							surveyId={ surveyConfig.id }
-							submitNonce={ cfg.submitNonce }
 							sessionId={ sessionIdRef.current }
 							onSubmit={ handleSubmit }
 							onAutoClose={ close }

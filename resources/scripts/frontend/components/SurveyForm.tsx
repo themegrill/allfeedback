@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { filterVisibleSections, mayRevealLaterPages } from '@/shared/extensions';
 import { isValidEmail } from '@/shared/validation';
-import { currentSubmitNonce, restFetch } from '../session';
+import { restFetch } from '../session';
 import { activeSections, normalizeSettings, parseSections, trackEvent } from '../utils';
 import type { AllfbConfig, Survey } from '../types';
 import { FieldPreview } from './FieldPreview';
@@ -26,13 +26,12 @@ function getOrCreateVisitorId(): string {
 interface SurveyFormProps {
 	cfg:               AllfbConfig;
 	survey:            Survey;
-	submitNonce:       string;
 	sessionId?:        string;
 	onSuccess:         () => void;
 	alreadySubmitted?: boolean;
 }
 
-export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, alreadySubmitted = false }: SurveyFormProps ) => {
+export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitted = false }: SurveyFormProps ) => {
 	const allSections = activeSections( parseSections( survey.form_schema ) );
 	const ss          = normalizeSettings( survey.settings );
 
@@ -147,7 +146,7 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 				method:  'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body:    JSON.stringify( {
-					nonce:         currentSubmitNonce( cfg, submitNonce ),
+					nonce:         cfg.submitNonce ?? '',
 					response_data: responseData,
 					page_url:      window.location.href,
 					visitor_token: getOrCreateVisitorId(),

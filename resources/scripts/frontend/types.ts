@@ -6,14 +6,14 @@ export interface WidgetState {
 
 export interface SurveyConfig {
 	id:                 number;
-	is_logged_in:       boolean;
+	/** Visitor details: set from the session request, never from the page HTML. */
+	is_logged_in?:      boolean;
 	can_manage?:        boolean;
+	server_state?:      WidgetState;
 	auto_open?:         boolean;
-	show_to?:           'all' | 'logged_in' | 'logged_out';
 	display_frequency?: 'once' | 'until_submit';
 	max_impressions?:   number;
 	reshow_after_days?: number;
-	server_state?:      WidgetState;
 	trigger_icon?:      'message' | 'chat' | 'smile' | 'star' | 'pen';
 	widget_position?:   'bottom-right' | 'bottom-left' | 'side-tab';
 	widget_color?:      string;
@@ -39,8 +39,9 @@ export interface AllfbConfig {
 	restUrl:     string;
 	/** admin-ajax URL for the visitor session request (see session.ts). */
 	ajaxUrl:     string;
-	nonce:       string;
-	submitNonce: string;
+	/** Set from the session request; empty until it loads. */
+	nonce?:       string;
+	submitNonce?: string;
 	version:     string;
 	settings:    AllfbSettings;
 }

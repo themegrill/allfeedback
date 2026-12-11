@@ -1,14 +1,14 @@
 import type { AllfbConfig, VisitorSession } from './types';
 
 /*
- * The nonces and login details in `__ALLFB__` come from the page HTML. When a
- * page cache serves that HTML, they can be expired or belong to another
- * visitor. The session request goes through admin-ajax, which page caches skip,
- * and returns fresh values for whoever is really visiting.
+ * Page HTML may be served from a page cache, so it carries nothing about the
+ * visitor. Nonces, login state, audience and display history come from the
+ * session request, which goes through admin-ajax: page caches skip it and it
+ * sees the login cookie. It runs once when the widget starts, and again if a
+ * REST call is rejected (a nonce can expire on a page left open for hours).
  */
 
 let inFlight: Promise<VisitorSession | null> | null = null;
-let refreshed = false;
 
 /**
  * Fetch fresh nonces and, for the given surveys, audience and display state.
@@ -26,21 +26,12 @@ export function loadSession( cfg: AllfbConfig, surveyIds: number[] = [] ): Promi
 			if ( ! json?.success || ! json.data ) return null;
 			cfg.nonce       = json.data.nonce;
 			cfg.submitNonce = json.data.submitNonce;
-			refreshed       = true;
 			return json.data;
 		} )
 		.catch( () => null )
 		.finally( () => { inFlight = null; } );
 
 	return inFlight;
-}
-
-/**
- * The submit nonce to send: the fresh one once a session has loaded,
- * otherwise the one the page rendered.
- */
-export function currentSubmitNonce( cfg: AllfbConfig, pageNonce: string ): string {
-	return refreshed ? cfg.submitNonce : pageNonce;
 }
 
 /**
@@ -54,7 +45,7 @@ export async function restFetch( cfg: AllfbConfig, path: string, build: () => Re
 		return fetch( `${ cfg.restUrl }${ path }`, {
 			...init,
 			credentials: 'same-origin',
-			headers:     { ...( init.headers as Record<string, string> | undefined ), 'X-WP-Nonce': cfg.nonce },
+			headers:     { ...( init.headers as Record<string, string> | undefined ), 'X-WP-Nonce': cfg.nonce ?? '' },
 		} );
 	};
 
