@@ -516,7 +516,22 @@ const PreviewPanel = ({
 	const [hasSubmitted, setHasSubmitted] = useState(false);
 	const [lastConfirmed, setLastConfirmed] = useState(false);
 
-	const steps = activeSections(filterVisibleSections(sections, fieldValues));
+	// The page picked in the builder always shows, even when conditions hide it
+	// for the current answers. Every other page still follows the conditions.
+	const [pinnedSectionId, setPinnedSectionId] = useState<string | null>(null);
+	const navFromPreview = useRef(false);
+
+	const buildSteps = (pinnedId: string | null): FormSection[] => {
+		const visible = activeSections(filterVisibleSections(sections, fieldValues));
+		if (!pinnedId || visible.some((s) => s.id === pinnedId)) return visible;
+		const pinned = sections.find((s) => s.id === pinnedId);
+		if (!pinned || pinned.fields.length === 0) return visible;
+		return sections.flatMap((s) =>
+			s.id === pinnedId ? [pinned] : visible.filter((v) => v.id === s.id),
+		);
+	};
+
+	const steps = buildSteps(pinnedSectionId);
 	const totalSteps = steps.length;
 	const hasSteps = totalSteps > 0;
 
@@ -536,7 +551,10 @@ const PreviewPanel = ({
 		setLastConfirmed(false);
 		const id = steps[step]?.id;
 		const sectionIdx = sections.findIndex((s) => s.id === id);
-		if (sectionIdx >= 0) onActiveSectionChange?.(sectionIdx);
+		if (sectionIdx >= 0 && sectionIdx !== activeSectionIndex && onActiveSectionChange) {
+			navFromPreview.current = true;
+			onActiveSectionChange(sectionIdx);
+		}
 	};
 	const currentFields = steps[stepIndex]?.fields ?? [];
 
@@ -589,10 +607,16 @@ const PreviewPanel = ({
 
 	// Sync preview page when the user interacts with a section in the canvas
 	useEffect(() => {
+		// Next/Back in the preview already moved the step; only builder picks pin a page.
+		if (navFromPreview.current) {
+			navFromPreview.current = false;
+			return;
+		}
 		if (activeSectionIndex == null || activeSectionIndex < 0) return;
 		const targetId = sections[activeSectionIndex]?.id;
 		if (!targetId) return;
-		const targetStep = steps.findIndex((s) => s.id === targetId);
+		setPinnedSectionId(targetId);
+		const targetStep = buildSteps(targetId).findIndex((s) => s.id === targetId);
 		if (targetStep >= 0 && targetStep !== currentStep) {
 			setFieldErrors({});
 			setLastConfirmed(false);
