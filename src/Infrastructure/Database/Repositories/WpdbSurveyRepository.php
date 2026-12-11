@@ -427,9 +427,13 @@ class WpdbSurveyRepository implements SurveyRepository {
 		$where  = [];
 		$params = [];
 
+		// No status means "all": trashed surveys only show under their own filter.
 		if ( $filter->status !== null ) {
 			$where[]  = 'status = %s';
 			$params[] = $filter->status->value;
+		} else {
+			$where[]  = 'status != %s';
+			$params[] = SurveyStatus::Trashed->value;
 		}
 
 		if ( $filter->created_by !== null ) {
