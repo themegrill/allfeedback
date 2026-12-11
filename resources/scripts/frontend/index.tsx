@@ -14,9 +14,11 @@ import { SurveyUnavailable } from './components/SurveyUnavailable';
  * come only from the server.
  */
 function withVisitor( surveyConfig: SurveyConfig, session: VisitorSession ): SurveyConfig {
+	// Drop anything visitor-specific that HTML cached before 1.2.1 may still carry.
+	const { is_logged_in: _l, can_manage: _m, server_state: _s, ...settingsOnly } = surveyConfig;
 	const serverState = session.surveys[ String( surveyConfig.id ) ]?.server_state;
 	return {
-		...surveyConfig,
+		...settingsOnly,
 		is_logged_in: session.is_logged_in,
 		can_manage:   session.can_manage,
 		...( serverState ? { server_state: serverState } : {} ),

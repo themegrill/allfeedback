@@ -17,7 +17,9 @@ let inFlight: Promise<VisitorSession | null> | null = null;
 export function loadSession( cfg: AllfbConfig, surveyIds: number[] = [] ): Promise<VisitorSession | null> {
 	if ( inFlight ) return inFlight;
 
-	const url = new URL( cfg.ajaxUrl, window.location.href );
+	// Pages cached before 1.2.1 have no ajaxUrl: admin-ajax normally sits under the site URL.
+	const ajaxUrl = cfg.ajaxUrl || `${ cfg.siteUrl }wp-admin/admin-ajax.php?action=allfeedback_session`;
+	const url     = new URL( ajaxUrl, window.location.href );
 	if ( surveyIds.length ) url.searchParams.set( 'surveys', surveyIds.join( ',' ) );
 
 	inFlight = fetch( url.toString(), { credentials: 'same-origin', cache: 'no-store' } )

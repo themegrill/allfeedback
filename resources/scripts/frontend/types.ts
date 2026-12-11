@@ -38,7 +38,7 @@ export interface AllfbConfig {
 	siteUrl:     string;
 	restUrl:     string;
 	/** admin-ajax URL for the visitor session request (see session.ts). */
-	ajaxUrl:     string;
+	ajaxUrl?:    string;
 	/** Set from the session request; empty until it loads. */
 	nonce?:       string;
 	submitNonce?: string;
