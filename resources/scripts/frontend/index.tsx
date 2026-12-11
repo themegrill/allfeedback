@@ -6,21 +6,18 @@ import { loadSession } from './session';
 import type { AllfbConfig, SurveyConfig, VisitorSession } from './types';
 import { Widget } from './components/Widget';
 import { EmbedRoot } from './components/EmbedRoot';
+import { SurveyUnavailable } from './components/SurveyUnavailable';
 
 type Audience = 'all' | 'logged_in' | 'logged_out';
 
 /**
- * Decide whether the visitor is in a survey's audience. The server's answer
- * from the session request wins. The `logged-in` body class is only a fallback
- * for when that request fails, because cached HTML can carry the wrong class.
+ * Decide whether the visitor is in a survey's audience. Only the server's
+ * answer from the session request counts: the page HTML may be cached. If that
+ * request fails, a logged-in or logged-out survey is not shown.
  */
 function checkAudience( surveyId: number, showTo: Audience, session: VisitorSession | null ): boolean {
 	if ( showTo === 'all' ) return true;
-	const fromServer = session?.surveys[ String( surveyId ) ];
-	if ( fromServer ) return fromServer.allowed;
-	if ( session ) return false; // the server did not list it: not live
-	const isLoggedIn = document.body.classList.contains( 'logged-in' );
-	return showTo === 'logged_in' ? isLoggedIn : ! isLoggedIn;
+	return session?.surveys[ String( surveyId ) ]?.allowed ?? false;
 }
 
 /** Replace the per-visitor values the page HTML carried with the server's. */
@@ -92,7 +89,7 @@ function initEmbeds( cfg: AllfbConfig, mounts: HTMLElement[], session: VisitorSe
 		const nonce    = mount.dataset.nonce ?? cfg.submitNonce;
 		if ( ! surveyId ) return;
 		if ( ! checkAudience( surveyId, embedAudience( mount ), session ) ) {
-			mount.remove();
+			createRoot( mount ).render( <SurveyUnavailable /> );
 			return;
 		}
 
