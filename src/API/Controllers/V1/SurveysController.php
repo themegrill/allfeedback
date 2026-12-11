@@ -1569,7 +1569,7 @@ class SurveysController extends RestController {
 			),
 			'target_pages'      => apply_filters(
 				'allfeedback_settings_allowed_target_pages',
-				[ 'all', 'specific' ]
+				[ 'all', 'specific', 'none' ]
 			),
 		];
 

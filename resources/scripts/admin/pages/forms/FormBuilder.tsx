@@ -320,6 +320,14 @@ const serializeFormSchema = (
 	})),
 });
 
+const showSaveError = (error: unknown) => {
+	const message =
+		error && typeof error === 'object' && 'message' in error
+			? String((error as { message: unknown }).message)
+			: '';
+	toast.error(message || __('Failed to save. Please try again.', 'allfeedback'));
+};
+
 const FormBuilder = () => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
@@ -673,25 +681,19 @@ const FormBuilder = () => {
 
 	const handlePublish = () => {
 		submitActionRef.current = 'publish';
-		form.handleSubmit().catch(() => {
-			toast.error(__('Failed to save. Please try again.', 'allfeedback'));
-		});
+		form.handleSubmit().catch(showSaveError);
 		setPublishMenuOpen(false);
 	};
 
 	const handleSaveAsDraft = () => {
 		submitActionRef.current = 'draft';
-		form.handleSubmit().catch(() => {
-			toast.error(__('Failed to save. Please try again.', 'allfeedback'));
-		});
+		form.handleSubmit().catch(showSaveError);
 		setPublishMenuOpen(false);
 	};
 
 	const handleMoveToTrash = () => {
 		submitActionRef.current = 'trashed';
-		form.handleSubmit().catch(() => {
-			toast.error(__('Failed to save. Please try again.', 'allfeedback'));
-		});
+		form.handleSubmit().catch(showSaveError);
 		setPublishMenuOpen(false);
 	};
 
@@ -707,7 +709,7 @@ const FormBuilder = () => {
 						: surveyStatus === 'trashed'
 							? 'trashed'
 							: 'draft';
-				form.handleSubmit().catch(() => {});
+				form.handleSubmit().catch(showSaveError);
 				return;
 			}
 			if (e.key === 'z' && !e.shiftKey) {
