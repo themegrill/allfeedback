@@ -8,7 +8,6 @@ type PanelStatus = 'loading' | 'loaded' | 'submitted' | 'error';
 interface SurveyPanelProps {
 	cfg:          AllfbConfig;
 	surveyId:     number;
-	submitNonce:  string;
 	sessionId?:   string;
 	onSubmit?:    () => void;
 	onAutoClose?: () => void;
@@ -26,7 +25,7 @@ const ThankYou = ( { title, description }: { title: string; description: string 
 	</div>
 );
 
-export const SurveyPanel = ( { cfg, surveyId, submitNonce, sessionId, onSubmit, onAutoClose }: SurveyPanelProps ) => {
+export const SurveyPanel = ( { cfg, surveyId, sessionId, onSubmit, onAutoClose }: SurveyPanelProps ) => {
 	const [ status,       setStatus       ] = useState<PanelStatus>( 'loading' );
 	const [ survey,       setSurvey       ] = useState<Survey | null>( null );
 	const [ hasSubmitted, setHasSubmitted ] = useState( false );
@@ -34,9 +33,9 @@ export const SurveyPanel = ( { cfg, surveyId, submitNonce, sessionId, onSubmit, 
 	useEffect( () => {
 		let cancelled = false;
 
-		fetch( `${ cfg.restUrl }surveys/${ surveyId }`, {
-			headers: { 'X-WP-Nonce': cfg.nonce },
-		} )
+		// No X-WP-Nonce: a published survey is public, and a cached nonce would
+		// make WordPress reject the request for logged-in visitors.
+		fetch( `${ cfg.restUrl }surveys/${ surveyId }` )
 			.then( ( res ) => {
 				if ( ! res.ok ) throw new Error( `HTTP ${ res.status }` );
 				return res.json() as Promise<{ success: boolean; data: Survey }>;
@@ -88,7 +87,6 @@ export const SurveyPanel = ( { cfg, surveyId, submitNonce, sessionId, onSubmit, 
 			<SurveyForm
 				cfg={ cfg }
 				survey={ survey }
-				submitNonce={ submitNonce }
 				sessionId={ sessionId }
 				onSuccess={ handleSuccess }
 				alreadySubmitted={ hasSubmitted }

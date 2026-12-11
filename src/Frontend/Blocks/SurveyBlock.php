@@ -12,7 +12,6 @@ namespace AllFeedback\Frontend\Blocks;
 
 defined( 'ABSPATH' ) || exit;
 
-use AllFeedback\API\Controllers\V1\SubmitController;
 use AllFeedback\Core\Container;
 use AllFeedback\Core\Settings\SettingsManager;
 use AllFeedback\Domain\Survey\SurveyRepository;
@@ -110,12 +109,11 @@ class SurveyBlock extends AbstractBlock {
 			return '';
 		}
 
-		$nonce = esc_attr( wp_create_nonce( SubmitController::NONCE_ACTION ) );
-
+		// Nothing visitor-specific: the HTML may be cached. The widget gets nonces
+		// and the audience decision from the session request.
 		return sprintf(
-			'<div class="allfb-embed" data-survey-id="%d" data-nonce="%s" role="region" aria-label="%s"></div>',
+			'<div class="allfb-embed" data-survey-id="%d" role="region" aria-label="%s"></div>',
 			$survey_id,
-			$nonce,
 			esc_attr( $survey->getTitle() )
 		);
 	}

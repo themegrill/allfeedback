@@ -1,18 +1,17 @@
-import type { SurveyConfig, WidgetState } from './types';
+import { restFetch } from './session';
+import type { AllfbConfig, SurveyConfig, WidgetState } from './types';
 
 export class StateManager {
 
 	private state:      WidgetState;
 	private surveyId:   number;
-	private restUrl:    string;
-	private nonce:      string;
+	private cfg:        AllfbConfig;
 	private isLoggedIn: boolean;
 	private readonly localKey: string;
 
-	constructor( surveyConfig: SurveyConfig, restUrl: string, nonce: string ) {
+	constructor( surveyConfig: SurveyConfig, cfg: AllfbConfig ) {
 		this.surveyId   = surveyConfig.id;
-		this.restUrl    = restUrl;
-		this.nonce      = nonce;
+		this.cfg        = cfg;
 		this.isLoggedIn = surveyConfig.is_logged_in ?? false;
 		this.localKey   = `allfeedback_w_${ surveyConfig.id }`;
 
@@ -55,11 +54,11 @@ export class StateManager {
 	private persist( action: string ): void {
 		this.writeLocal( this.state );
 		if ( this.isLoggedIn ) {
-			fetch( `${ this.restUrl }surveys/${ this.surveyId }/state`, {
+			restFetch( this.cfg, `surveys/${ this.surveyId }/state`, () => ( {
 				method:  'POST',
-				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': this.nonce },
+				headers: { 'Content-Type': 'application/json' },
 				body:    JSON.stringify( { action } ),
-			} ).catch( () => {} );
+			} ) ).catch( () => {} );
 		}
 	}
 

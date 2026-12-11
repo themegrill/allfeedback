@@ -4,13 +4,11 @@ import { SurveyPanel } from './SurveyPanel';
 interface EmbedRootProps {
 	cfg:      AllfbConfig;
 	surveyId: number;
-	nonce:    string;
 }
 
-export const EmbedRoot = ( { cfg, surveyId, nonce }: EmbedRootProps ) => (
+export const EmbedRoot = ( { cfg, surveyId }: EmbedRootProps ) => (
 	<SurveyPanel
 		cfg={ cfg }
 		surveyId={ surveyId }
-		submitNonce={ nonce }
 	/>
 );

@@ -2,15 +2,29 @@ import '../../styles/frontend.pcss';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { StateManager } from './state';
-import type { AllfbConfig, SurveyConfig } from './types';
+import { loadSession } from './session';
+import type { AllfbConfig, SurveyConfig, VisitorSession } from './types';
 import { Widget } from './components/Widget';
 import { EmbedRoot } from './components/EmbedRoot';
+import { SurveyUnavailable } from './components/SurveyUnavailable';
 
-function checkAudience( surveyConfig: SurveyConfig ): boolean {
-	const showTo = surveyConfig.show_to ?? 'all';
-	if ( showTo === 'all' ) return true;
-	const isLoggedIn = document.body.classList.contains( 'logged-in' );
-	return showTo === 'logged_in' ? isLoggedIn : ! isLoggedIn;
+/**
+ * Add the visitor's details from the session request. The page HTML carries
+ * none: it may be cached, so login state, admin rights and display history
+ * come only from the server.
+ */
+function withVisitor( surveyConfig: SurveyConfig, session: VisitorSession ): SurveyConfig {
+	const serverState = session.surveys[ String( surveyConfig.id ) ]?.server_state;
+	return {
+		...surveyConfig,
+		is_logged_in: session.is_logged_in,
+		can_manage:   session.can_manage,
+		...( serverState ? { server_state: serverState } : {} ),
+	};
+}
+
+function isAllowed( surveyId: number, session: VisitorSession ): boolean {
+	return session.surveys[ String( surveyId ) ]?.allowed ?? false;
 }
 
 function checkFrequency( surveyConfig: SurveyConfig, stateManager: StateManager ): boolean {
@@ -56,25 +70,31 @@ function initWidget( cfg: AllfbConfig, surveyConfig: SurveyConfig, stateManager:
 	);
 }
 
-function initEmbeds( cfg: AllfbConfig ): void {
-	const mounts = document.querySelectorAll<HTMLElement>( '.allfb-embed[data-survey-id]' );
-
+function initEmbeds( cfg: AllfbConfig, mounts: HTMLElement[], session: VisitorSession | null ): void {
 	mounts.forEach( ( mount ) => {
 		const surveyId = parseInt( mount.dataset.surveyId ?? '', 10 );
-		const nonce    = mount.dataset.nonce ?? cfg.submitNonce;
 		if ( ! surveyId ) return;
+
+		if ( ! session ) {
+			createRoot( mount ).render( <p className="allfb-panel__error">Unable to load survey.</p> );
+			return;
+		}
+		if ( ! isAllowed( surveyId, session ) ) {
+			createRoot( mount ).render( <SurveyUnavailable /> );
+			return;
+		}
 
 		mount.style.setProperty( '--allfb-color', cfg.settings.color );
 
 		createRoot( mount ).render(
 			<StrictMode>
-				<EmbedRoot cfg={ cfg } surveyId={ surveyId } nonce={ nonce } />
+				<EmbedRoot cfg={ cfg } surveyId={ surveyId } />
 			</StrictMode>,
 		);
 	} );
 }
 
-function bootstrap(): void {
+async function bootstrap(): Promise<void> {
 	const cfg = ( window as Record<string, unknown> ).__ALLFB__ as AllfbConfig | undefined;
 	if ( ! cfg?.settings ) return;
 
@@ -87,22 +107,37 @@ function bootstrap(): void {
 	const surveyConfigs: SurveyConfig[] = settings.survey_configs?.length
 		? settings.survey_configs
 		: settings.survey_id
-			? [ { id: settings.survey_id, is_logged_in: false } ]
+			? [ { id: settings.survey_id } ]
 			: [];
+	const mounts = Array.from( document.querySelectorAll<HTMLElement>( '.allfb-embed[data-survey-id]' ) );
 
-	for ( const surveyConfig of surveyConfigs ) {
-		const stateManager = new StateManager( surveyConfig, cfg.restUrl, cfg.nonce );
-		if ( checkAudience( surveyConfig ) && checkFrequency( surveyConfig, stateManager ) ) {
-			initWidget( cfg, surveyConfig, stateManager );
-			break;
+	const surveyIds = [
+		...surveyConfigs.map( ( c ) => c.id ),
+		...mounts.map( ( m ) => parseInt( m.dataset.surveyId ?? '', 10 ) ),
+	].filter( ( id ) => id > 0 );
+	if ( ! surveyIds.length ) return;
+
+	// One uncached request decides everything visitor-specific: nonces, login
+	// state, audience and display history. Without it, no widget is shown.
+	const session = await loadSession( cfg, surveyIds );
+
+	if ( session ) {
+		for ( const pageConfig of surveyConfigs ) {
+			if ( ! isAllowed( pageConfig.id, session ) ) continue;
+			const surveyConfig = withVisitor( pageConfig, session );
+			const stateManager = new StateManager( surveyConfig, cfg );
+			if ( checkFrequency( surveyConfig, stateManager ) ) {
+				initWidget( cfg, surveyConfig, stateManager );
+				break;
+			}
 		}
 	}
 
-	initEmbeds( cfg );
+	initEmbeds( cfg, mounts, session );
 }
 
 if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', bootstrap );
+	document.addEventListener( 'DOMContentLoaded', () => void bootstrap() );
 } else {
-	bootstrap();
+	void bootstrap();
 }

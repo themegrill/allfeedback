@@ -22,6 +22,7 @@ use AllFeedback\Domain\Analytics\SurveySession;
 use AllFeedback\Domain\Analytics\SurveySessionRepository;
 use AllFeedback\Domain\Response\ResponseRepository;
 use AllFeedback\Domain\Survey\SurveyRepository;
+use AllFeedback\Frontend\Audience;
 use AllFeedback\Support\Logger;
 
 /**
@@ -153,6 +154,17 @@ class SubmitController extends RestController {
 				]
 			);
 			return $this->errorResponse( __( 'This survey is not currently accepting responses.', 'allfeedback' ), 403 );
+		}
+
+		if ( ! $is_admin_preview && ! Audience::allows( $survey->getSettings() ) ) {
+			$this->logger->warning(
+				'Submission rejected: visitor is outside the survey audience.',
+				[
+					'survey_id' => $survey_id,
+					'audience'  => Audience::of( $survey->getSettings() ),
+				]
+			);
+			return $this->errorResponse( __( 'This survey is not available to you.', 'allfeedback' ), 403 );
 		}
 
 		if ( ! (bool) apply_filters( 'allfeedback_allow_response_submission', true, $survey_id, $survey, $request ) ) {
