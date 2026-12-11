@@ -514,7 +514,7 @@ class SurveysController extends RestController {
 
 		$this->logger->info( 'Survey updated.', $log_context );
 
-		do_action( 'allfeedback_survey_updated', $survey );
+		do_action( 'allfeedback_survey_updated', $survey, $previous_status );
 
 		if ( $transitioning_to_published && $survey->getStatus()->isPublished() ) {
 			$this->draftInactiveOverlaps( $survey );
@@ -1267,7 +1267,7 @@ class SurveysController extends RestController {
 			)
 		);
 
-		do_action( 'allfeedback_survey_updated', $survey );
+		do_action( 'allfeedback_survey_updated', $survey, $previous_status );
 
 		if ( $status === SurveyStatus::Published && $survey->getStatus()->isPublished() ) {
 			$this->draftInactiveOverlaps( $survey );

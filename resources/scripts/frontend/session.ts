@@ -51,6 +51,9 @@ export async function restFetch( cfg: AllfbConfig, path: string, build: () => Re
 		} );
 	};
 
+	// The survey can render before the session request returns: wait for its nonces.
+	if ( ! cfg.nonce ) await loadSession( cfg );
+
 	const res = await send();
 	if ( res.status !== 403 ) return res;
 

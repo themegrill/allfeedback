@@ -1,8 +1,9 @@
 import '../../styles/frontend.pcss';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, type Root } from 'react-dom/client';
 import { StateManager } from './state';
 import { loadSession } from './session';
+import { cachedSurvey, loadSurvey, primeSurvey } from './surveys';
 import type { AllfbConfig, SurveyConfig, VisitorSession } from './types';
 import { Widget } from './components/Widget';
 import { EmbedRoot } from './components/EmbedRoot';
@@ -58,6 +59,12 @@ function checkFrequency( surveyConfig: SurveyConfig, stateManager: StateManager 
 }
 
 function initWidget( cfg: AllfbConfig, surveyConfig: SurveyConfig, stateManager: StateManager ): void {
+	// Pages cached before 1.2.1 carry no questions: fetch them now, during the
+	// trigger delay, rather than when the panel opens.
+	if ( ! cachedSurvey( surveyConfig.id ) ) {
+		loadSurvey( cfg, surveyConfig.id ).catch( () => {} );
+	}
+
 	const container = document.createElement( 'div' );
 	document.documentElement.appendChild( container );
 
@@ -72,27 +79,71 @@ function initWidget( cfg: AllfbConfig, surveyConfig: SurveyConfig, stateManager:
 	);
 }
 
-function initEmbeds( cfg: AllfbConfig, mounts: HTMLElement[], session: VisitorSession | null ): void {
+interface EmbedMount {
+	el:       HTMLElement;
+	surveyId: number;
+	/** Survey audience from the page markup; absent on pages cached before 1.2.1. */
+	audience: string | undefined;
+}
+
+function readEmbeds(): EmbedMount[] {
+	return Array.from( document.querySelectorAll<HTMLElement>( '.allfb-embed[data-survey-id]' ) )
+		.map( ( el ) => {
+			const surveyId = parseInt( el.dataset.surveyId ?? '', 10 );
+			if ( el.dataset.survey ) {
+				try {
+					primeSurvey( JSON.parse( el.dataset.survey ) );
+				} catch {
+					// Malformed data: the survey is fetched instead.
+				}
+			}
+			return { el, surveyId, audience: el.dataset.audience };
+		} )
+		.filter( ( m ) => m.surveyId > 0 );
+}
+
+/** True when the embed can show before the session request: everyone may see it and its questions are in the page. */
+function canRenderEarly( mount: EmbedMount ): boolean {
+	return mount.audience === 'all' && cachedSurvey( mount.surveyId ) !== null;
+}
+
+function renderEmbed( cfg: AllfbConfig, mount: EmbedMount ): Root {
+	mount.el.style.setProperty( '--allfb-color', cfg.settings.color );
+	const root = createRoot( mount.el );
+	root.render(
+		<StrictMode>
+			<EmbedRoot cfg={ cfg } surveyId={ mount.surveyId } />
+		</StrictMode>,
+	);
+	return root;
+}
+
+/**
+ * Settle embeds once the session request returns. Early embeds keep their form
+ * unless the server says the survey is no longer available.
+ */
+function finishEmbeds( cfg: AllfbConfig, mounts: EmbedMount[], early: Map<EmbedMount, Root>, session: VisitorSession | null ): void {
 	mounts.forEach( ( mount ) => {
-		const surveyId = parseInt( mount.dataset.surveyId ?? '', 10 );
-		if ( ! surveyId ) return;
+		const root = early.get( mount );
+
+		if ( root ) {
+			// No session: keep the form; submitting retries the session.
+			if ( session && ! isAllowed( mount.surveyId, session ) ) {
+				root.render( <SurveyUnavailable /> );
+			}
+			return;
+		}
 
 		if ( ! session ) {
-			createRoot( mount ).render( <p className="allfb-panel__error">Unable to load survey.</p> );
+			createRoot( mount.el ).render( <p className="allfb-panel__error">Unable to load survey.</p> );
 			return;
 		}
-		if ( ! isAllowed( surveyId, session ) ) {
-			createRoot( mount ).render( <SurveyUnavailable /> );
+		if ( ! isAllowed( mount.surveyId, session ) ) {
+			createRoot( mount.el ).render( <SurveyUnavailable /> );
 			return;
 		}
 
-		mount.style.setProperty( '--allfb-color', cfg.settings.color );
-
-		createRoot( mount ).render(
-			<StrictMode>
-				<EmbedRoot cfg={ cfg } surveyId={ surveyId } />
-			</StrictMode>,
-		);
+		renderEmbed( cfg, mount );
 	} );
 }
 
@@ -111,17 +162,24 @@ async function bootstrap(): Promise<void> {
 		: settings.survey_id
 			? [ { id: settings.survey_id } ]
 			: [];
-	const mounts = Array.from( document.querySelectorAll<HTMLElement>( '.allfb-embed[data-survey-id]' ) );
+	const mounts = readEmbeds();
+	surveyConfigs.forEach( ( c ) => primeSurvey( c.survey ) );
 
 	const surveyIds = [
 		...surveyConfigs.map( ( c ) => c.id ),
-		...mounts.map( ( m ) => parseInt( m.dataset.surveyId ?? '', 10 ) ),
+		...mounts.map( ( m ) => m.surveyId ),
 	].filter( ( id ) => id > 0 );
 	if ( ! surveyIds.length ) return;
 
 	// One uncached request decides everything visitor-specific: nonces, login
 	// state, audience and display history. Without it, no widget is shown.
-	const session = await loadSession( cfg, surveyIds );
+	const sessionRequest = loadSession( cfg, surveyIds );
+
+	// Embeds everyone may see don't need the session to render: show them now.
+	const early = new Map<EmbedMount, Root>();
+	mounts.filter( canRenderEarly ).forEach( ( mount ) => early.set( mount, renderEmbed( cfg, mount ) ) );
+
+	const session = await sessionRequest;
 
 	if ( session ) {
 		for ( const pageConfig of surveyConfigs ) {
@@ -135,7 +193,7 @@ async function bootstrap(): Promise<void> {
 		}
 	}
 
-	initEmbeds( cfg, mounts, session );
+	finishEmbeds( cfg, mounts, early, session );
 }
 
 if ( document.readyState === 'loading' ) {
