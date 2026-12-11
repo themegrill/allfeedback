@@ -45,6 +45,13 @@ class FrontendServiceProvider implements ServiceProvider {
 	use Hooks;
 
 	/**
+	 * admin-ajax action that returns fresh nonces and per-visitor survey data.
+	 *
+	 * @since 1.2.1
+	 */
+	public const SESSION_ACTION = 'allfeedback_session';
+
+	/**
 	 * Constructor.
 	 *
 	 * @param  Container          $container       DI container.
@@ -84,6 +91,59 @@ class FrontendServiceProvider implements ServiceProvider {
 		$this->addAction( 'init', [ $this, 'registerBlocks' ] );
 		$this->addFilter( 'block_categories_all', [ $this, 'registerBlockCategory' ], 10, 1 );
 		$this->addAction( 'allfeedback:enqueue-assets:frontend', [ $this, 'enqueueAssets' ] );
+		$this->addAction( 'wp_ajax_' . self::SESSION_ACTION, [ $this, 'sendVisitorSession' ] );
+		$this->addAction( 'wp_ajax_nopriv_' . self::SESSION_ACTION, [ $this, 'sendVisitorSession' ] );
+	}
+
+	/**
+	 * Return fresh nonces and per-visitor survey data for the current visitor.
+	 *
+	 * Served through admin-ajax, which page caches skip and which sees the
+	 * login cookie without a REST nonce. The widget calls it when the page HTML
+	 * may be cached: to decide a survey's audience, and to retry a request that
+	 * failed on an expired nonce.
+	 *
+	 * Query: `surveys` comma-separated survey IDs (optional, at most 20).
+	 *
+	 * @return void
+	 * @since  1.2.1
+	 */
+	public function sendVisitorSession(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- issues nonces, so it cannot require one; read-only.
+		$raw_ids    = isset( $_GET['surveys'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['surveys'] ) ) : '';
+		$survey_ids = array_slice( array_unique( array_filter( array_map( 'absint', explode( ',', $raw_ids ) ) ) ), 0, 20 );
+
+		$is_logged_in = is_user_logged_in();
+		$surveys      = [];
+
+		if ( ! empty( $survey_ids ) ) {
+			/** @var SurveyRepository $repo */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort -- inline type hint
+			$repo = $this->container->get( SurveyRepository::class );
+
+			foreach ( $survey_ids as $id ) {
+				$survey = $repo->findById( $id );
+				if ( $survey === null || ! $survey->isLive() ) {
+					continue;
+				}
+
+				$entry = [ 'allowed' => Audience::allows( $survey->getSettings() ) ];
+				if ( $is_logged_in ) {
+					$entry['server_state'] = $this->state_service->getState( get_current_user_id(), $id );
+				}
+				$surveys[ $id ] = $entry;
+			}
+		}
+
+		nocache_headers();
+		wp_send_json_success(
+			[
+				'nonce'        => wp_create_nonce( 'wp_rest' ),
+				'submitNonce'  => wp_create_nonce( SubmitController::NONCE_ACTION ),
+				'is_logged_in' => $is_logged_in,
+				'can_manage'   => current_user_can( 'manage_options' ),
+				'surveys'      => (object) $surveys,
+			]
+		);
 	}
 
 	/**
@@ -158,9 +218,10 @@ class FrontendServiceProvider implements ServiceProvider {
 		$nonce     = esc_attr( wp_create_nonce( SubmitController::NONCE_ACTION ) );
 
 		return sprintf(
-			'<div class="allfb-embed" data-survey-id="%d" data-nonce="%s" role="region" aria-label="%s"></div>',
+			'<div class="allfb-embed" data-survey-id="%d" data-nonce="%s" data-show-to="%s" role="region" aria-label="%s"></div>',
 			$survey_id,
 			$nonce,
+			esc_attr( Audience::of( $survey->getSettings() ) ),
 			esc_attr( $survey->getTitle() )
 		);
 	}
@@ -270,6 +331,7 @@ class FrontendServiceProvider implements ServiceProvider {
 			[
 				'siteUrl'     => home_url( '/' ),
 				'restUrl'     => rest_url( 'allfeedback/v1/' ),
+				'ajaxUrl'     => add_query_arg( 'action', self::SESSION_ACTION, admin_url( 'admin-ajax.php' ) ),
 				'nonce'       => wp_create_nonce( 'wp_rest' ),
 				'submitNonce' => wp_create_nonce( SubmitController::NONCE_ACTION ),
 				'version'     => \AllFeedback\Core\Constants::VERSION,

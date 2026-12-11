@@ -567,10 +567,27 @@ Accept a public widget submission. Requires a valid WordPress nonce (`action: al
 |------|--------|
 | 403 | Invalid nonce |
 | 403 | Survey not published (and not admin preview) |
+| 403 | Visitor outside the survey's audience (`user_state` is `logged_in` or `logged_out`) |
 | 403 | Blocked by `allfeedback_allow_response_submission` filter |
 | 409 | Duplicate submission (user_id, guest_token, or IP hash match) |
 | 422 | Validation failure in response data |
 | 404 | Survey not found |
+
+### `GET admin-ajax.php?action=allfeedback_session` (not REST)
+Returns fresh nonces and per-visitor data, so the widget works on pages served from a page cache. It goes through admin-ajax because page caches skip it and it sees the login cookie without a REST nonce. Public, no nonce (it issues them).
+
+| Param | Type | Notes |
+|-------|------|-------|
+| `surveys` | string | Optional comma-separated survey IDs, at most 20 |
+
+```json
+{ "success": true, "data": {
+  "nonce": "…", "submitNonce": "…", "is_logged_in": true, "can_manage": false,
+  "surveys": { "3": { "allowed": true, "server_state": { "impressions": 1, "submitted": false, "dismissed_at": null } } }
+} }
+```
+
+The widget calls it at load only when a survey's audience is `logged_in` or `logged_out`, and again when a REST call returns 403, then retries that call once (`resources/scripts/frontend/session.ts`).
 
 ---
 

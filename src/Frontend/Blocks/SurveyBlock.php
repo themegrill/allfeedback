@@ -16,6 +16,7 @@ use AllFeedback\API\Controllers\V1\SubmitController;
 use AllFeedback\Core\Container;
 use AllFeedback\Core\Settings\SettingsManager;
 use AllFeedback\Domain\Survey\SurveyRepository;
+use AllFeedback\Frontend\Audience;
 
 /**
  * The allfeedback/survey Gutenberg block.
@@ -113,9 +114,10 @@ class SurveyBlock extends AbstractBlock {
 		$nonce = esc_attr( wp_create_nonce( SubmitController::NONCE_ACTION ) );
 
 		return sprintf(
-			'<div class="allfb-embed" data-survey-id="%d" data-nonce="%s" role="region" aria-label="%s"></div>',
+			'<div class="allfb-embed" data-survey-id="%d" data-nonce="%s" data-show-to="%s" role="region" aria-label="%s"></div>',
 			$survey_id,
 			$nonce,
+			esc_attr( Audience::of( $survey->getSettings() ) ),
 			esc_attr( $survey->getTitle() )
 		);
 	}

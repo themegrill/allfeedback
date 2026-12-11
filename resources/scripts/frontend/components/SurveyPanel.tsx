@@ -34,9 +34,9 @@ export const SurveyPanel = ( { cfg, surveyId, submitNonce, sessionId, onSubmit, 
 	useEffect( () => {
 		let cancelled = false;
 
-		fetch( `${ cfg.restUrl }surveys/${ surveyId }`, {
-			headers: { 'X-WP-Nonce': cfg.nonce },
-		} )
+		// No X-WP-Nonce: a published survey is public, and a cached nonce would
+		// make WordPress reject the request for logged-in visitors.
+		fetch( `${ cfg.restUrl }surveys/${ surveyId }` )
 			.then( ( res ) => {
 				if ( ! res.ok ) throw new Error( `HTTP ${ res.status }` );
 				return res.json() as Promise<{ success: boolean; data: Survey }>;

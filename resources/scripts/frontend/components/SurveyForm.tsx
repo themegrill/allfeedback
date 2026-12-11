@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { filterVisibleSections, mayRevealLaterPages } from '@/shared/extensions';
 import { isValidEmail } from '@/shared/validation';
+import { currentSubmitNonce, restFetch } from '../session';
 import { activeSections, normalizeSettings, parseSections, trackEvent } from '../utils';
 import type { AllfbConfig, Survey } from '../types';
 import { FieldPreview } from './FieldPreview';
@@ -69,7 +70,7 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 		setFieldErrors( ( prev ) => ( { ...prev, [ fieldId ]: '' } ) );
 		if ( ! hasStartedRef.current && sessionId ) {
 			hasStartedRef.current = true;
-			void trackEvent( cfg.restUrl, cfg.nonce, survey.id, 'started', sessionId );
+			void trackEvent( cfg, survey.id, 'started', sessionId );
 		}
 	};
 
@@ -142,11 +143,11 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 			: undefined;
 
 		try {
-			const res = await fetch( `${ cfg.restUrl }surveys/${ survey.id }/submit`, {
+			const res = await restFetch( cfg, `surveys/${ survey.id }/submit`, () => ( {
 				method:  'POST',
-				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
+				headers: { 'Content-Type': 'application/json' },
 				body:    JSON.stringify( {
-					nonce:         submitNonce,
+					nonce:         currentSubmitNonce( cfg, submitNonce ),
 					response_data: responseData,
 					page_url:      window.location.href,
 					visitor_token: getOrCreateVisitorId(),
@@ -155,7 +156,7 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 					...( sessionId ? { session_id: sessionId } : {} ),
 					...( requireConsent ? { consent_given: consent } : {} ),
 				} ),
-			} );
+			} ) );
 			if ( ! res.ok ) throw new Error( `HTTP ${ res.status }` );
 			onSuccess();
 		} catch {

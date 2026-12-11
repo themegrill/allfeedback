@@ -37,10 +37,20 @@ export interface AllfbSettings {
 export interface AllfbConfig {
 	siteUrl:     string;
 	restUrl:     string;
+	/** admin-ajax URL for the visitor session request (see session.ts). */
+	ajaxUrl:     string;
 	nonce:       string;
 	submitNonce: string;
 	version:     string;
 	settings:    AllfbSettings;
+}
+
+export interface VisitorSession {
+	nonce:        string;
+	submitNonce:  string;
+	is_logged_in: boolean;
+	can_manage:   boolean;
+	surveys:      Record<string, { allowed: boolean; server_state?: WidgetState }>;
 }
 
 export interface SurveyField {
