@@ -146,7 +146,8 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 		if ( trigger === 'manual' ) return;
 
 		if ( trigger === 'auto' ) {
-			const ms = Math.max( 0, delay ) * 1000;
+			// Count the delay from page load: the session request may already have used part of it.
+			const ms = Math.max( 0, Math.max( 0, delay ) * 1000 - performance.now() );
 			const t  = setTimeout( () => {
 				reveal();
 				if ( surveyConfig.auto_open !== false ) open();

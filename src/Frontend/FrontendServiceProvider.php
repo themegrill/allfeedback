@@ -93,6 +93,8 @@ class FrontendServiceProvider implements ServiceProvider {
 		$this->addAction( 'allfeedback:enqueue-assets:frontend', [ $this, 'enqueueAssets' ] );
 		$this->addAction( 'wp_ajax_' . self::SESSION_ACTION, [ $this, 'sendVisitorSession' ] );
 		$this->addAction( 'wp_ajax_nopriv_' . self::SESSION_ACTION, [ $this, 'sendVisitorSession' ] );
+		$this->addAction( 'allfeedback_survey_updated', [ PageCache::class, 'onSurveyUpdated' ], 10, 2 );
+		$this->addAction( PageCache::PURGE_HOOK, [ PageCache::class, 'purge' ] );
 	}
 
 	/**
@@ -218,11 +220,7 @@ class FrontendServiceProvider implements ServiceProvider {
 
 		// Nothing visitor-specific: the HTML may be cached. The widget gets nonces
 		// and the audience decision from the session request.
-		return sprintf(
-			'<div class="allfb-embed" data-survey-id="%d" role="region" aria-label="%s"></div>',
-			$survey_id,
-			esc_attr( $survey->getTitle() )
-		);
+		return EmbedMarkup::render( $survey, $survey_id, (string) $this->settings_manager->get( 'general.widget.color' ) );
 	}
 
 	/**
@@ -290,6 +288,9 @@ class FrontendServiceProvider implements ServiceProvider {
 				if ( isset( $merged['auto_open'] ) ) {
 					$config['auto_open'] = (bool) $merged['auto_open'];
 				}
+
+				// The questions, so the widget opens without a REST request.
+				$config['survey'] = EmbedMarkup::surveyData( $survey );
 
 				$survey_configs[] = $config;
 			}

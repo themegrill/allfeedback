@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { normalizeSettings } from '../utils';
+import { cachedSurvey, loadSurvey } from '../surveys';
 import type { AllfbConfig, Survey } from '../types';
 import { SurveyForm } from './SurveyForm';
 
@@ -26,24 +27,19 @@ const ThankYou = ( { title, description }: { title: string; description: string 
 );
 
 export const SurveyPanel = ( { cfg, surveyId, sessionId, onSubmit, onAutoClose }: SurveyPanelProps ) => {
-	const [ status,       setStatus       ] = useState<PanelStatus>( 'loading' );
-	const [ survey,       setSurvey       ] = useState<Survey | null>( null );
+	// Usually already in the page data, so the survey shows with no spinner.
+	const [ status,       setStatus       ] = useState<PanelStatus>( () => ( cachedSurvey( surveyId ) ? 'loaded' : 'loading' ) );
+	const [ survey,       setSurvey       ] = useState<Survey | null>( () => cachedSurvey( surveyId ) );
 	const [ hasSubmitted, setHasSubmitted ] = useState( false );
 
 	useEffect( () => {
+		if ( cachedSurvey( surveyId ) ) return;
 		let cancelled = false;
 
-		// No X-WP-Nonce: a published survey is public, and a cached nonce would
-		// make WordPress reject the request for logged-in visitors.
-		fetch( `${ cfg.restUrl }surveys/${ surveyId }` )
-			.then( ( res ) => {
-				if ( ! res.ok ) throw new Error( `HTTP ${ res.status }` );
-				return res.json() as Promise<{ success: boolean; data: Survey }>;
-			} )
-			.then( ( json ) => {
+		loadSurvey( cfg, surveyId )
+			.then( ( data ) => {
 				if ( cancelled ) return;
-				if ( ! json.success || ! json.data ) throw new Error( 'Bad response' );
-				setSurvey( json.data );
+				setSurvey( data );
 				setStatus( 'loaded' );
 			} )
 			.catch( () => {

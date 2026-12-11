@@ -18,6 +18,8 @@ export interface SurveyConfig {
 	widget_position?:   'bottom-right' | 'bottom-left' | 'side-tab';
 	widget_color?:      string;
 	widget_label?:      string;
+	/** The survey's questions, printed into the page so it opens without a request. */
+	survey?:            Survey;
 }
 
 export interface AllfbSettings {

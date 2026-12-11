@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 use AllFeedback\Core\Container;
 use AllFeedback\Core\Settings\SettingsManager;
 use AllFeedback\Domain\Survey\SurveyRepository;
+use AllFeedback\Frontend\EmbedMarkup;
 
 /**
  * The allfeedback/survey Gutenberg block.
@@ -111,10 +112,6 @@ class SurveyBlock extends AbstractBlock {
 
 		// Nothing visitor-specific: the HTML may be cached. The widget gets nonces
 		// and the audience decision from the session request.
-		return sprintf(
-			'<div class="allfb-embed" data-survey-id="%d" role="region" aria-label="%s"></div>',
-			$survey_id,
-			esc_attr( $survey->getTitle() )
-		);
+		return EmbedMarkup::render( $survey, $survey_id, (string) $this->settings_manager->get( 'general.widget.color' ) );
 	}
 }
