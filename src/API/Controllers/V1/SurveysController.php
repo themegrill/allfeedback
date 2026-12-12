@@ -491,7 +491,8 @@ class SurveysController extends RestController {
 						/* translators: %s: comma-separated conflicting form titles */
 						__( 'Saved as draft — same pages already targeted by %s.', 'allfeedback' ),
 						$conflict_titles
-					)
+					),
+					array_column( $conflicts, 'id' )
 				);
 			} else {
 				$survey->setConflictReason( null );
@@ -1218,7 +1219,8 @@ class SurveysController extends RestController {
 						/* translators: %s: comma-separated conflicting form titles */
 						\__( 'Saved as draft — same pages already targeted by %s.', 'allfeedback' ),
 						$conflict_titles
-					)
+					),
+					array_column( $conflicts, 'id' )
 				);
 			} else {
 				$survey->setConflictReason( null );
@@ -1342,7 +1344,8 @@ class SurveysController extends RestController {
 					/* translators: %s: title of the survey that now targets the same pages */
 					__( 'Saved as draft — same pages now targeted by "%s".', 'allfeedback' ),
 					$published->getTitle()
-				)
+				),
+				[ (int) $published->getId() ]
 			);
 
 			try {

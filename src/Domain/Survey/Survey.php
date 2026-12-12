@@ -44,6 +44,14 @@ class Survey extends Entity {
 	private ?string $conflict_reason = null;
 
 	/**
+	 * IDs of the surveys named in the conflict reason.
+	 *
+	 * @var int[]
+	 * @since 1.3.0
+	 */
+	private array $conflict_ids = [];
+
+	/**
 	 * Denormalised count of submitted responses for this survey.
 	 *
 	 * @var int
@@ -124,6 +132,7 @@ class Survey extends Entity {
 	 * @param  array<mixed>           $styling        Styling overrides.
 	 * @param  string|null            $conflict_reason Targeting conflict explanation.
 	 * @param  array<mixed>           $targeting       Targeting rules.
+	 * @param  int[]                  $conflict_ids    IDs of the surveys named in the conflict reason.
 	 * @return self
 	 * @since  1.0.0
 	 */
@@ -141,11 +150,13 @@ class Survey extends Entity {
 		array $styling = [],
 		?string $conflict_reason = null,
 		array $targeting = [],
+		array $conflict_ids = [],
 	): self {
 		$survey                  = new self( $title, $description, $form_schema, $settings, $styling, $targeting, $created_by, $status, $response_count, $created_at );
 		$survey->id              = $id;
 		$survey->updated_at      = $updated_at;
 		$survey->conflict_reason = $conflict_reason;
+		$survey->conflict_ids    = $conflict_ids;
 		return $survey;
 	}
 
@@ -373,14 +384,26 @@ class Survey extends Entity {
 	}
 
 	/**
+	 * Return the IDs of the surveys named in the conflict reason.
+	 *
+	 * @return int[]
+	 * @since  1.3.0
+	 */
+	public function getConflictIds(): array {
+		return $this->conflict_ids;
+	}
+
+	/**
 	 * Set or clear the targeting conflict reason.
 	 *
 	 * @param  string|null $reason Conflict explanation, or null to clear.
+	 * @param  int[]       $ids    IDs of the surveys the reason names.
 	 * @return void
 	 * @since  1.0.0
 	 */
-	public function setConflictReason( ?string $reason ): void {
+	public function setConflictReason( ?string $reason, array $ids = [] ): void {
 		$this->conflict_reason = $reason;
+		$this->conflict_ids    = null === $reason ? [] : array_values( array_unique( array_map( 'intval', $ids ) ) );
 	}
 
 	/**
