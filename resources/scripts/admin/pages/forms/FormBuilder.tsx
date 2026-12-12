@@ -32,7 +32,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import BuilderCanvas from './builder/BuilderCanvas';
 import { computeRequiredFeatures } from './builder/extensions';
-import { INACTIVE_FORM_MESSAGE } from './inactiveForm';
+import { getInactiveNotice } from './inactiveForm';
 import PreviewPanel from './builder/PreviewPanel';
 import { getInitialPreviewWidth, PREVIEW_WIDTH_KEY } from './builder/previewWidth';
 import SettingsPanel from './builder/SettingsPanel';
@@ -350,6 +350,7 @@ const FormBuilder = () => {
 	const [surveyStatus, setSurveyStatus] = useState<SurveyStatus>('draft');
 	const [conflictWarning, setConflictWarning] = useState<string | null>(null);
 	const [missingFeatures, setMissingFeatures] = useState<string[]>([]);
+	const inactiveNotice = getInactiveNotice(missingFeatures);
 	const requiredFeaturesRef = useRef<string[]>([]);
 
 	const submitActionRef = useRef<'publish' | 'draft' | 'trashed'>('draft');
@@ -366,6 +367,7 @@ const FormBuilder = () => {
 
 			const requires = computeRequiredFeatures(
 				value.sections,
+				value.settings,
 				requiredFeaturesRef.current,
 			);
 			const saveData: Parameters<typeof surveysApi.update>[1] = {
@@ -404,7 +406,9 @@ const FormBuilder = () => {
 				}
 
 				if (published.missing_features?.length) {
-					toast.warning(INACTIVE_FORM_MESSAGE);
+					toast.warning(
+						getInactiveNotice(published.missing_features ?? []).message,
+					);
 					return;
 				}
 
@@ -976,9 +980,20 @@ const FormBuilder = () => {
 					<AlertTriangle className="text-warning-foreground/60 size-3.5 shrink-0" />
 					<p className="text-warning-foreground/90 flex-1 text-xs">
 						<span className="font-semibold">
-							{__('Inactive:', 'allfeedback')}
+							{__('Paused:', 'allfeedback')}
 						</span>{' '}
-						{INACTIVE_FORM_MESSAGE}
+						{inactiveNotice.message}
+						{inactiveNotice.action && (
+							<>
+								{' '}
+								<a
+									href={inactiveNotice.action.href}
+									className="font-semibold underline underline-offset-2"
+								>
+									{inactiveNotice.action.label}
+								</a>
+							</>
+						)}
 					</p>
 				</div>
 			)}

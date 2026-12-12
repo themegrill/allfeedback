@@ -211,7 +211,23 @@ class Survey extends Entity {
 	 */
 	public function getRequiredFeatures(): array {
 		$requires = (array) ( $this->form_schema['requires'] ?? [] );
-		return array_values( array_filter( array_map( 'strval', $requires ) ) );
+
+		/**
+		 * Filters the add-on features this survey needs.
+		 *
+		 * Lets an add-on flag features it detects from the stored survey, so
+		 * surveys saved before the add-on tracked a feature are still paused
+		 * when that feature is not active. AllFeedback Pro uses it for page
+		 * exclusions.
+		 *
+		 * @since 1.3.0
+		 *
+		 * @param string[] $requires Feature ids saved in `form_schema.requires`.
+		 * @param Survey   $survey   The survey.
+		 */
+		$requires = (array) apply_filters( 'allfeedback_survey_required_features', $requires, $this );
+
+		return array_values( array_unique( array_filter( array_map( 'strval', $requires ) ) ) );
 	}
 
 	/**

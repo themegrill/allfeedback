@@ -18,6 +18,8 @@ export const EXTENSION_FILTERS = {
 	targetingExtensions: 'allfeedback.builder.targetingExtensions',
 	/** ( page ) => page — return a component to render Settings → License (AllFeedback Pro). */
 	licensePage: 'allfeedback.settings.licensePage',
+	/** ( notice, missingFeatures ) => notice — explain why a form is paused (see admin/pages/forms/inactiveForm.ts). */
+	inactiveNotice: 'allfeedback.survey.inactiveNotice',
 } as const;
 
 type Answers = Record<string, string | string[] | undefined>;
