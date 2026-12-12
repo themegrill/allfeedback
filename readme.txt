@@ -107,7 +107,15 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 = 1.3.0 - 2026-12-12 =
 * Add - Optional anonymous usage data in Settings → Advanced, off by default on free-only sites. It never includes survey content or responses.
 * Add - License tab in Settings, used by AllFeedback Pro.
+* Add - Preview of AllFeedback Pro features (conditional logic, page exclusions, AI abilities and response export), shown locked.
+* Add - Extension points for add-ons in survey targeting and on the Responses page.
 * Fix - Security hardening.
+* Fix - Embedded surveys and the widget showed a blank box and a spinner for a few seconds before the survey.
+* Fix - Embedded surveys did not load for logged-in visitors on cached pages.
+* Fix - Surveys did not load on pages cached before the update.
+* Fix - Embed-only surveys could not be saved.
+* Fix - Trashed surveys showed in the All status list.
+* Fix - Builder preview did not show a page picked in the builder when a condition hid it.
 * Fix - Responses count in All Forms did not go down after bulk-deleting responses.
 * Fix - Widget label set in the builder did not show on the live widget.
 * Fix - Number fields in survey settings could not be cleared with Backspace.
@@ -115,6 +123,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 * Fix - A draft survey kept saying another survey targeted the same pages after that survey was trashed or deleted.
 * Fix - Publishing a survey on a page that another survey excludes was blocked as a conflict.
 * Tweak - Ask for confirmation before trashing a published survey.
+* Tweak - Embedded surveys show a message to visitors outside the survey audience.
 
 = 1.2.0 - 2026-12-10 =
 * Add - Open automatically toggle so a survey can start minimized until the visitor clicks the launcher.
