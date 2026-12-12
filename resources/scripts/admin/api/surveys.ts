@@ -203,16 +203,16 @@ export const surveysApi = {
 		request<Survey>(`/surveys/${id}`, { method: 'PUT', data }),
 
 	trash: (id: number) =>
-		request<TrashSurveyResponse>(`/surveys/${id}/trash`, { method: 'DELETE' }),
+		request<TrashSurveyResponse>(`/surveys/${id}/trash`, { method: 'POST' }),
 
 	delete: (id: number) =>
-		request<DeleteSurveyResponse>(`/surveys/${id}/delete`, { method: 'DELETE' }),
+		request<DeleteSurveyResponse>(`/surveys/${id}/delete`, { method: 'POST' }),
 
 	bulkTrash: (ids: number[]) =>
-		request<BulkTrashResponse>('/surveys/trash', { method: 'DELETE', data: { ids } }),
+		request<BulkTrashResponse>('/surveys/trash', { method: 'POST', data: { ids } }),
 
 	bulkDelete: (ids: number[]) =>
-		request<BulkDeleteResponse>('/surveys/delete', { method: 'DELETE', data: { ids } }),
+		request<BulkDeleteResponse>('/surveys/delete', { method: 'POST', data: { ids } }),
 
 	duplicate: (id: number) =>
 		request<Survey>(`/surveys/${id}/duplicate`, { method: 'POST' }),

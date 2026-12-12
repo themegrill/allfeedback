@@ -139,7 +139,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/trash',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroyMany' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->bulkActionArgs(),
@@ -150,7 +150,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/delete',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroyManyPermanent' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->bulkActionArgs(),
@@ -161,7 +161,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)/trash',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroy' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->idArg(),
@@ -172,7 +172,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)/delete',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroyPermanent' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->idArg(),
