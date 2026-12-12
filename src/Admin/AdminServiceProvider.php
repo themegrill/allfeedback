@@ -55,6 +55,13 @@ class AdminServiceProvider implements ServiceProvider {
 	private const MENU_SLUG = 'allfeedback';
 
 	/**
+	 * Handle for the "Get Pro!" menu item's inline style and script.
+	 *
+	 * @since 1.3.0
+	 */
+	private const GET_PRO_HANDLE = 'allfeedback-get-pro-menu';
+
+	/**
 	 * Constructor.
 	 *
 	 * @param  Container          $container          DI container.
@@ -90,6 +97,7 @@ class AdminServiceProvider implements ServiceProvider {
 		$this->addAction( 'allfeedback:enqueue-assets:admin', [ $this, 'enqueueAssets' ] );
 		$this->addAction( 'in_admin_header', [ $this, 'suppressAdminNotices' ] );
 		$this->addAction( 'admin_init', [ $this, 'maybeRedirectToWizard' ] );
+		$this->addAction( 'admin_enqueue_scripts', [ $this, 'enqueueGetProMenuAssets' ] );
 	}
 
 	/**
@@ -191,6 +199,71 @@ class AdminServiceProvider implements ServiceProvider {
 		);
 
 		remove_submenu_page( self::MENU_SLUG, self::MENU_SLUG );
+
+		if ( $this->showGetProMenu() ) {
+			global $submenu;
+
+			// Added directly: add_submenu_page() collapses the "//" in an external URL.
+			$submenu[ self::MENU_SLUG ][] = [ // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Appends one item to the menu, as WordPress expects.
+				'<span class="allfeedback-get-pro">' . esc_html__( 'Get Pro!', 'allfeedback' ) . '</span>',
+				$capability,
+				esc_url( $this->getProUrl() ),
+			];
+		}
+	}
+
+	/**
+	 * Whether to show the "Get Pro!" menu item: hidden once a Pro license is valid.
+	 *
+	 * @return bool
+	 * @since  1.3.0
+	 */
+	private function showGetProMenu(): bool {
+		return 'valid' !== (string) apply_filters( 'allfeedback_license_status', '' );
+	}
+
+	/**
+	 * Pricing page URL for the "Get Pro!" menu item.
+	 *
+	 * @return string
+	 * @since  1.3.0
+	 */
+	private function getProUrl(): string {
+		return add_query_arg(
+			[
+				'utm_source'   => 'allfeedback-free',
+				'utm_medium'   => 'admin-menu',
+				'utm_campaign' => 'get-pro-menu',
+				'utm_content'  => 'Get+Pro',
+			],
+			'https://allfeedback.net/pricing/'
+		);
+	}
+
+	/**
+	 * Colour the "Get Pro!" menu item and open it in a new tab, on every admin page.
+	 *
+	 * @return void
+	 * @since  1.3.0
+	 */
+	public function enqueueGetProMenuAssets(): void {
+		if ( ! $this->showGetProMenu() ) {
+			return;
+		}
+
+		wp_register_style( self::GET_PRO_HANDLE, false, [], Constants::version() );
+		wp_enqueue_style( self::GET_PRO_HANDLE );
+		wp_add_inline_style(
+			self::GET_PRO_HANDLE,
+			'#adminmenu .allfeedback-get-pro{color:#f0c33c;font-weight:600}'
+		);
+
+		wp_register_script( self::GET_PRO_HANDLE, false, [], Constants::version(), true );
+		wp_enqueue_script( self::GET_PRO_HANDLE );
+		wp_add_inline_script(
+			self::GET_PRO_HANDLE,
+			'document.querySelectorAll("#adminmenu .allfeedback-get-pro").forEach(function(el){var a=el.closest("a");if(a){a.target="_blank";a.rel="noopener noreferrer";}});'
+		);
 	}
 
 	/**

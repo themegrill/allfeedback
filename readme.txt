@@ -109,6 +109,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 * Add - License tab in Settings, used by AllFeedback Pro.
 * Add - Preview of AllFeedback Pro features (conditional logic, page exclusions, AI abilities and response export), shown locked.
 * Add - Extension points for add-ons in survey targeting and on the Responses page.
+* Add - Get Pro! link in the AllFeedback menu and Upgrade to Pro links on locked features.
 * Fix - Security hardening.
 * Fix - Embedded surveys and the widget showed a blank box and a spinner for a few seconds before the survey.
 * Fix - Embedded surveys did not load for logged-in visitors on cached pages.
