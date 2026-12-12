@@ -9,8 +9,9 @@ import { Switch } from '@/components/ui/switch';
 import { EXTENSION_FILTERS } from '@/shared/extensions';
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
-import { Lock } from 'lucide-react';
+import { Download, Lock } from 'lucide-react';
 import type { ReactNode } from 'react';
+import type { ResponsesActionProps } from './pages/responses/actions';
 
 const PRO_MESSAGE = __(
 	'PRO feature. Upgrade to AllFeedback Pro to use this.',
@@ -140,6 +141,38 @@ addFilter(
 				control={<Switch checked={false} disabled />}
 			/>
 		),
+	}),
+	PRIORITY,
+);
+
+// Responses → Export (toolbar and bulk bar).
+const LockedExport = ({ placement }: ResponsesActionProps) => (
+	<Tooltip content={PRO_MESSAGE}>
+		<span
+			tabIndex={0}
+			role="note"
+			aria-label={`${__('Export', 'allfeedback')}. ${PRO_MESSAGE}`}
+			className={
+				placement === 'bulkBar'
+					? 'flex cursor-not-allowed items-center gap-1.5 px-3 py-3'
+					: 'border-border/60 text-foreground/60 flex h-10 cursor-not-allowed items-center gap-2 rounded-lg border border-dashed px-3 text-sm font-medium select-none'
+			}
+		>
+			<span className="flex items-center gap-1.5 text-[13px] font-medium opacity-60">
+				<Download className="size-3.5" aria-hidden="true" />
+				{__('Export', 'allfeedback')}
+			</span>
+			<ProChip />
+		</span>
+	</Tooltip>
+);
+
+addFilter(
+	EXTENSION_FILTERS.responsesActions,
+	'allfeedback/pro-placeholder/export-responses',
+	addUnlessPresent('export-responses', {
+		name: 'export-responses',
+		Component: LockedExport,
 	}),
 	PRIORITY,
 );

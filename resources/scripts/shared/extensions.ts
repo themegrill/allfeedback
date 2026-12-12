@@ -20,6 +20,8 @@ export const EXTENSION_FILTERS = {
 	licensePage: 'allfeedback.settings.licensePage',
 	/** ( notice, missingFeatures ) => notice — explain why a form is paused (see admin/pages/forms/inactiveForm.ts). */
 	inactiveNotice: 'allfeedback.survey.inactiveNotice',
+	/** ( actions ) => actions — add actions to the Responses toolbar and bulk bar (see admin/pages/responses/actions.ts). */
+	responsesActions: 'allfeedback.responses.actions',
 } as const;
 
 type Answers = Record<string, string | string[] | undefined>;
