@@ -111,9 +111,9 @@ Verify tables: `wp db query "SHOW TABLES LIKE 'wp_af%';"`
 
 ---
 
-## Every change: abilities + security
+## Every change: abilities, security, pre-push checks
 
-Run these two checks before you call any feature or fix done, in free or Pro.
+Run these checks before you call any feature or fix done, in free or Pro.
 
 ### 1. AI abilities
 
@@ -152,6 +152,29 @@ Name any check you skipped and why.
 
 If something on this list looks wrong in code you didn't touch, mention it, but
 don't fix it silently in the same change.
+
+### 3. Before every push
+
+No CI runs these, so run them locally on `develop` before `git push` and report
+the results. Fix any failures first.
+
+```bash
+# Free (allfeedback/)
+php -l <changed .php files>
+vendor/bin/phpcs <changed .php files>
+npx tsc --noEmit -p .        # TypeScript errors
+pnpm build
+
+# Pro (allfeedback-pro/)
+php -l <changed .php files>
+../allfeedback/vendor/bin/phpcs --standard=../allfeedback/phpcs.xml.dist <changed .php files>
+pnpm typecheck
+pnpm build
+```
+
+Then check the change actually works on the Local site, not just that it builds.
+WP-CLI isn't installed: load `wp-load.php` with plain PHP, with `DB_HOST` set to
+Local's MySQL socket and `php -d memory_limit=1G`. Clean up any test data.
 
 ---
 
