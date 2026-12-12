@@ -5,6 +5,7 @@ import { WIZARD_STATUS_QUERY_KEY } from '@/admin/api/wizard';
 import { ContentPicker } from '@/admin/components/ContentPicker';
 import { Tooltip } from '@/admin/components/Tooltip';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -34,6 +35,7 @@ export const router = createRouter();
 window.AllFeedback = {
 	...window.AllFeedback,
 	components: {
+		Badge,
 		Button,
 		ContentPicker,
 		Input,

@@ -16,6 +16,8 @@ export const EXTENSION_FILTERS = {
 	advancedSettingsSections: 'allfeedback.settings.advancedSections',
 	/** ( extensions ) => extensions — add panels to the Targeting card in survey settings. */
 	targetingExtensions: 'allfeedback.builder.targetingExtensions',
+	/** ( page ) => page — return a component to render Settings → License (AllFeedback Pro). */
+	licensePage: 'allfeedback.settings.licensePage',
 } as const;
 
 type Answers = Record<string, string | string[] | undefined>;

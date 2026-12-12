@@ -37,6 +37,7 @@ export type Settings = {
 		};
 		plugin: {
 			delete_on_uninstall: boolean;
+			usage_tracking:      boolean;
 		};
 	};
 };

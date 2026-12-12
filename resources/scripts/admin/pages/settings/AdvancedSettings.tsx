@@ -148,6 +148,7 @@ const DEFAULT_VALUES = {
 	privacy_policy_url: '',
 	logging_enabled: false,
 	delete_on_uninstall: false,
+	usage_tracking: false,
 };
 
 const FORM_KEY = 'advanced';
@@ -189,6 +190,8 @@ const AdvancedSettings = () => {
 				delete_on_uninstall:
 					stagedAdv.plugin?.delete_on_uninstall ??
 					DEFAULT_VALUES.delete_on_uninstall,
+				usage_tracking:
+					stagedAdv.plugin?.usage_tracking ?? DEFAULT_VALUES.usage_tracking,
 			}
 		: data
 			? {
@@ -209,6 +212,9 @@ const AdvancedSettings = () => {
 					delete_on_uninstall:
 						data.advanced?.plugin?.delete_on_uninstall ??
 						DEFAULT_VALUES.delete_on_uninstall,
+					usage_tracking:
+						data.advanced?.plugin?.usage_tracking ??
+						DEFAULT_VALUES.usage_tracking,
 				}
 			: DEFAULT_VALUES;
 
@@ -248,6 +254,9 @@ const AdvancedSettings = () => {
 				delete_on_uninstall:
 					data.advanced?.plugin?.delete_on_uninstall ??
 					DEFAULT_VALUES.delete_on_uninstall,
+				usage_tracking:
+					data.advanced?.plugin?.usage_tracking ??
+					DEFAULT_VALUES.usage_tracking,
 			},
 			{ keepDefaultValues: true },
 		);
@@ -274,7 +283,10 @@ const AdvancedSettings = () => {
 			values.logging_enabled ===
 				(srv?.logging?.enabled ?? DEFAULT_VALUES.logging_enabled) &&
 			values.delete_on_uninstall ===
-				(srv?.plugin?.delete_on_uninstall ?? DEFAULT_VALUES.delete_on_uninstall)
+				(srv?.plugin?.delete_on_uninstall ??
+					DEFAULT_VALUES.delete_on_uninstall) &&
+			values.usage_tracking ===
+				(srv?.plugin?.usage_tracking ?? DEFAULT_VALUES.usage_tracking)
 		)
 			return;
 		setDirty(FORM_KEY, true);
@@ -287,7 +299,10 @@ const AdvancedSettings = () => {
 					privacy_policy_url: values.privacy_policy_url,
 				},
 				logging: { enabled: values.logging_enabled },
-				plugin: { delete_on_uninstall: values.delete_on_uninstall },
+				plugin: {
+					delete_on_uninstall: values.delete_on_uninstall,
+					usage_tracking: values.usage_tracking,
+				},
 			},
 		} as Record<string, unknown>);
 	}, [values, isDirty]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -401,6 +416,18 @@ const AdvancedSettings = () => {
 							onCheckedChange={(v) =>
 								form.setFieldValue('delete_on_uninstall', v)
 							}
+						/>
+					</Row>
+					<Row
+						label={__('Send anonymous usage data', 'allfeedback')}
+						description={__(
+							'Share counts and settings, never survey content or responses, to help us improve AllFeedback.',
+							'allfeedback',
+						)}
+					>
+						<Switch
+							checked={values.usage_tracking}
+							onCheckedChange={(v) => form.setFieldValue('usage_tracking', v)}
 						/>
 					</Row>
 				</div>

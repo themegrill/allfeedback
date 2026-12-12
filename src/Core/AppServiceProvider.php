@@ -18,6 +18,8 @@ use AllFeedback\Core\Contracts\ServiceProviderInterface;
 use AllFeedback\Core\Jobs\JobServiceProvider;
 use AllFeedback\Frontend\FrontendServiceProvider;
 use AllFeedback\Infrastructure\Mail\NotificationServiceProvider;
+use AllFeedback\SDK;
+use AllFeedback\UsageTracking;
 use AllFeedback\Traits\Hooks;
 
 /**
@@ -84,6 +86,9 @@ class AppServiceProvider implements ServiceProviderInterface {
 		$this->container->get( ApiServiceProvider::class )->boot();
 		$this->container->get( JobServiceProvider::class )->boot();
 		$this->container->get( NotificationServiceProvider::class )->boot();
+
+		( new SDK() )->boot();
+		$this->container->get( UsageTracking::class )->boot();
 	}
 
 	/**

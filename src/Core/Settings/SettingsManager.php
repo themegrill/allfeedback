@@ -80,6 +80,16 @@ class SettingsManager {
 	private const OPTION_KEY = '_allfeedback_settings';
 
 	/**
+	 * Option the ThemeGrill SDK Logger reads to decide whether to send
+	 * anonymous usage data ('yes' or 'no'). It is the source of truth for
+	 * `advanced.plugin.usage_tracking`, so the SDK's own opt-in notice and
+	 * this setting always agree.
+	 *
+	 * @since 1.3.0
+	 */
+	private const LOGGER_FLAG_OPTION = 'allfeedback_logger_flag';
+
+	/**
 	 * Default values, organised as page → section → field.
 	 *
 	 * This is the single source of truth for:
@@ -127,6 +137,7 @@ class SettingsManager {
 			],
 			'plugin'  => [
 				'delete_on_uninstall' => false,
+				'usage_tracking'      => false,
 			],
 		],
 	];
@@ -189,6 +200,8 @@ class SettingsManager {
 		}
 
 		$merged = $this->mergeWithDefaults( $this->loaded );
+
+		$merged['advanced']['plugin']['usage_tracking'] = 'yes' === \get_option( self::LOGGER_FLAG_OPTION, $this->loggerFlagDefault() );
 
 		$delivery = &$merged['email']['delivery'];
 
@@ -585,6 +598,11 @@ class SettingsManager {
 								'default'     => self::DEFAULTS['advanced']['plugin']['delete_on_uninstall'],
 								'description' => \__( 'Permanently delete all surveys, responses, and settings on uninstall. Irreversible.', 'allfeedback' ),
 							],
+							'usage_tracking'      => [
+								'type'        => 'boolean',
+								'default'     => self::DEFAULTS['advanced']['plugin']['usage_tracking'],
+								'description' => \__( 'Send anonymous usage data (counts and settings only, never survey content or responses) to help improve AllFeedback.', 'allfeedback' ),
+							],
 						],
 					],
 				],
@@ -690,11 +708,37 @@ class SettingsManager {
 	 * @since  1.0.0
 	 */
 	private function persist( array $settings ): void {
+		if ( isset( $settings['advanced']['plugin'] ) && array_key_exists( 'usage_tracking', $settings['advanced']['plugin'] ) ) {
+			\update_option( self::LOGGER_FLAG_OPTION, $settings['advanced']['plugin']['usage_tracking'] ? 'yes' : 'no' );
+			unset( $settings['advanced']['plugin']['usage_tracking'] );
+		}
+
 		$to_store = array_intersect_key( $settings, $this->getDefaults() );
 
 		\update_option( self::OPTION_KEY, $to_store, false );
 		$this->loaded = $to_store;
 
 		$this->doAction( 'allfeedback:settings:updated', $to_store );
+	}
+
+	/**
+	 * Default for the SDK logger flag when it has never been set. Mirrors
+	 * ThemeGrillSDK\Modules\Logger::is_logger_active(): 'yes' when any
+	 * registered ThemeGrill product requires a license (such as AllFeedback
+	 * Pro), otherwise 'no', so this setting never disagrees with the SDK.
+	 *
+	 * @return string 'yes' or 'no'.
+	 * @since  1.3.0
+	 */
+	private function loggerFlagDefault(): string {
+		if ( class_exists( \ThemeGrillSDK\Loader::class ) ) {
+			foreach ( \ThemeGrillSDK\Loader::get_products() as $product ) {
+				if ( $product->requires_license() ) {
+					return 'yes';
+				}
+			}
+		}
+
+		return 'no';
 	}
 }
