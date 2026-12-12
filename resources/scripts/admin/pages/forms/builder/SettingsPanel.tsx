@@ -1,4 +1,5 @@
 import { ContentPicker } from '@/admin/components/ContentPicker';
+import { NumberInput } from '@/admin/components/NumberInput';
 import { Input } from '@/components/ui/input';
 import {
 	Select,
@@ -124,11 +125,10 @@ const NumberWithUnit = <U extends string>({
 	min?: number;
 }) => (
 	<div className="flex items-center gap-2">
-		<Input
-			type="number"
+		<NumberInput
 			min={min}
 			value={numberValue}
-			onChange={(e) => onNumberChange(Math.max(min, Number(e.target.value)))}
+			onChange={onNumberChange}
 			className="w-24"
 		/>
 		<Select value={unit} onValueChange={(v) => onUnitChange(v as U)}>
@@ -358,15 +358,10 @@ const SettingsPanel = ({
 							<Collapse open={settings.displayFrequency === 'until_submit'}>
 								<div className="space-y-4">
 									<Row label={__('Max impressions', 'allfeedback')}>
-										<Input
-											type="number"
+										<NumberInput
 											min={0}
 											value={settings.maxImpressions}
-											onChange={(e) =>
-												update({
-													maxImpressions: Math.max(0, Number(e.target.value)),
-												})
-											}
+											onChange={(v) => update({ maxImpressions: v })}
 											className="w-24"
 										/>
 									</Row>
