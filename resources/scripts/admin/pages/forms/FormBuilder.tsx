@@ -168,6 +168,7 @@ const serializeSettings = (s: FormSettings): Record<string, unknown> => ({
 	targetPostIds: s.targetPostIds,
 
 	widget_label: s.widgetLabel,
+	extensions: s.extensions,
 });
 
 const serializeStyling = (s: FormSettings): Record<string, unknown> => ({
@@ -260,6 +261,11 @@ const deserializeSettings = (
 	...(raw.widgetLabel !== undefined && {
 		widgetLabel: raw.widgetLabel as string,
 	}),
+	...(raw.extensions !== null &&
+		typeof raw.extensions === 'object' &&
+		!Array.isArray(raw.extensions) && {
+			extensions: raw.extensions as Record<string, unknown>,
+		}),
 });
 
 const deserializeStyling = (

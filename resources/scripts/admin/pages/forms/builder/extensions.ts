@@ -1,7 +1,7 @@
 import { EXTENSION_FILTERS } from '@/shared/extensions';
 import { applyFilters } from '@wordpress/hooks';
 import type { ComponentType } from 'react';
-import type { FormField, FormSection } from './types';
+import type { FormField, FormSection, FormSettings } from './types';
 
 export interface FieldExtensionProps {
 	field: FormField;
@@ -59,4 +59,25 @@ export const computeRequiredFeatures = (
 		? previous.filter((feature) => !provided.has(feature))
 		: [];
 	return [...new Set([...kept, ...used])];
+};
+
+export interface TargetingExtensionProps {
+	settings: FormSettings;
+	/** This survey's add-on settings (`settings.extensions`). */
+	values: Record<string, unknown>;
+	/** Merge a patch into `settings.extensions`. */
+	onChange: (patch: Record<string, unknown>) => void;
+}
+
+export interface TargetingExtension {
+	name: string;
+	/** Rendered at the bottom of the Targeting card. */
+	Panel: ComponentType<TargetingExtensionProps>;
+}
+
+export const getTargetingExtensions = (): TargetingExtension[] => {
+	const list = applyFilters(EXTENSION_FILTERS.targetingExtensions, []);
+	return Array.isArray(list)
+		? (list as TargetingExtension[]).filter((ext) => ext?.Panel)
+		: [];
 };

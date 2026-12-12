@@ -69,6 +69,8 @@ export interface FormSettings {
 	triggerIcon: TriggerIcon;
 	widgetPosition: WidgetPosition;
 	widgetLabel: string;
+	/** Survey settings saved by add-ons, keyed by add-on setting name. */
+	extensions: Record<string, unknown>;
 }
 
 export const DEFAULT_CONSENT_TEXT =
@@ -100,6 +102,7 @@ export const DEFAULT_FORM_SETTINGS: FormSettings = {
 	triggerIcon: 'message',
 	widgetPosition: '',
 	widgetLabel: '',
+	extensions: {},
 };
 
 export type PreviewMode   = 'widget' | 'page' | 'success';

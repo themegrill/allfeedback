@@ -14,6 +14,8 @@ export const EXTENSION_FILTERS = {
 	fieldExtensions: 'allfeedback.builder.fieldExtensions',
 	/** ( sections ) => sections — add sections to the bottom of Settings → Advanced. */
 	advancedSettingsSections: 'allfeedback.settings.advancedSections',
+	/** ( extensions ) => extensions — add panels to the Targeting card in survey settings. */
+	targetingExtensions: 'allfeedback.builder.targetingExtensions',
 } as const;
 
 type Answers = Record<string, string | string[] | undefined>;

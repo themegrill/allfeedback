@@ -2,6 +2,7 @@ declare let __webpack_public_path__: string;
 __webpack_public_path__ = __ALLFB_ADMIN__.buildUrl;
 
 import { WIZARD_STATUS_QUERY_KEY } from '@/admin/api/wizard';
+import { ContentPicker } from '@/admin/components/ContentPicker';
 import { Tooltip } from '@/admin/components/Tooltip';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { Button } from '@/components/ui/button';
@@ -34,6 +35,7 @@ window.AllFeedback = {
 	...window.AllFeedback,
 	components: {
 		Button,
+		ContentPicker,
 		Input,
 		Select,
 		SelectContent,
