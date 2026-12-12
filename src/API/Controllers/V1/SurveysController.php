@@ -122,7 +122,7 @@ class SurveysController extends RestController {
 				[
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'show' ],
-					'permission_callback' => [ $this, 'publicPermission' ],
+					'permission_callback' => [ $this, 'editorPermission' ],
 					'args'                => $this->idArg(),
 				],
 				[
@@ -361,11 +361,21 @@ class SurveysController extends RestController {
 			return $this->notFoundResponse( __( 'Survey', 'allfeedback' ) );
 		}
 
-		if ( ! current_user_can( 'manage_options' ) && ! $survey->isLive() ) {
+		if ( ! current_user_can( allfeedback_required_capability() ) && ! $survey->isLive() ) {
 			return $this->notFoundResponse( __( 'Survey', 'allfeedback' ) );
 		}
 
 		return $this->successResponse( $this->prepareSurvey( $survey ) );
+	}
+
+	/**
+	 * Allow users who can edit posts (the block editor preview) or manage AllFeedback.
+	 *
+	 * @return bool
+	 * @since  1.3.0
+	 */
+	public function editorPermission(): bool {
+		return current_user_can( 'edit_posts' ) || $this->adminPermission();
 	}
 
 	/**

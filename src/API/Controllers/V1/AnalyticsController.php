@@ -106,7 +106,7 @@ class AnalyticsController extends RestController {
 		// Resolved here, not injected, so sites holding a compiled DI container for this version keep booting.
 		$survey = allfeedback_get_plugin_instance()->getContainer()->get( SurveyRepository::class )->findById( $survey_id );
 
-		if ( $survey === null || ( ! $survey->isLive() && ! current_user_can( 'manage_options' ) ) ) {
+		if ( $survey === null || ( ! $survey->isLive() && ! current_user_can( allfeedback_required_capability() ) ) ) {
 			return $this->successResponse( null );
 		}
 

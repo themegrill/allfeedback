@@ -72,9 +72,14 @@ const FILES = {
     'composer.lock':   BUILD_DIR,
 };
 
+// Development-only files left out of the release zip.
+const EXCLUDE = [
+    '!src/API/Controllers/V1/DevToolsController.php',
+];
+
 const copyTasks = Object.entries(FILES).map(([source, destination]) => {
     const taskName = `copy:${path.basename(source.replace('/**/*', ''))}`;
-    const task     = () => src(source, { encoding: false }).pipe(dest(destination));
+    const task     = () => src([source, ...EXCLUDE], { encoding: false }).pipe(dest(destination));
     task.displayName = taskName;
     return task;
 });

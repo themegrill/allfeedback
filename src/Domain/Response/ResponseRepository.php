@@ -160,6 +160,17 @@ interface ResponseRepository {
 	public function existsByIpHash( int $survey_id, string $ip_hash, int $window_hours = 0 ): bool;
 
 	/**
+	 * Count responses from the given IP hash to the survey within the look-back window.
+	 *
+	 * @param  int    $survey_id    Survey to check against.
+	 * @param  string $ip_hash      HMAC hash of the visitor IP.
+	 * @param  int    $window_hours How far back to look, in hours.
+	 * @return int
+	 * @since  1.3.0
+	 */
+	public function countByIpHash( int $survey_id, string $ip_hash, int $window_hours ): int;
+
+	/**
 	 * Bulk-update is_read for a set of response IDs in one query.
 	 *
 	 * Returns a list of IDs from $ids that did not exist in the database (and

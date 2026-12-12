@@ -21,6 +21,7 @@ use AllFeedback\Core\Settings\SettingsManager;
 use AllFeedback\Domain\Analytics\SurveySession;
 use AllFeedback\Domain\Analytics\SurveySessionRepository;
 use AllFeedback\Domain\Response\ResponseRepository;
+use AllFeedback\Domain\Survey\Survey;
 use AllFeedback\Domain\Survey\SurveyRepository;
 use AllFeedback\Frontend\Audience;
 use AllFeedback\Support\Logger;
@@ -35,7 +36,7 @@ use AllFeedback\Support\Logger;
  *
  * Intentionally separate from ResponsesController (admin read/delete) to
  * enforce a clear security boundary: this controller is public-permission
- * (nonce-gated), all others require manage_options.
+ * (nonce-gated), all others require the AllFeedback capability.
  *
  * Submission flow:
  *   1. Nonce verification.
@@ -127,6 +128,12 @@ class SubmitController extends RestController {
 			return $this->errorResponse( __( 'Invalid or expired nonce.', 'allfeedback' ), 403 );
 		}
 
+		// Honeypot: the widget's hidden field stays empty for people. Bots get a fake success.
+		if ( '' !== trim( (string) ( $request->get_param( 'hp' ) ?? '' ) ) ) {
+			$this->logger->warning( 'Submission rejected: honeypot filled.', [ 'survey_id' => (int) $request->get_param( 'id' ) ] );
+			return $this->successResponse( [ 'id' => 0 ], 201 );
+		}
+
 		[ $ip_hash, $raw_ip ] = $this->resolveClientIp();
 
 		if ( ! $this->checkRateLimit( $ip_hash ) ) {
@@ -143,7 +150,7 @@ class SubmitController extends RestController {
 
 		$is_draft         = $survey->getStatus()->value === 'draft';
 		$is_inactive      = [] !== $survey->getMissingFeatures();
-		$is_admin_preview = ( $is_draft || $is_inactive ) && current_user_can( 'manage_options' );
+		$is_admin_preview = ( $is_draft || $is_inactive ) && current_user_can( allfeedback_required_capability() );
 
 		if ( ! $survey->isLive() && ! $is_admin_preview ) {
 			$this->logger->warning(
@@ -174,7 +181,12 @@ class SubmitController extends RestController {
 
 		$disable_user_details = (bool) $this->settings_manager->get( 'advanced.privacy.disable_user_details' );
 
-		if ( ! $disable_user_details && ! current_user_can( 'manage_options' ) ) {
+		if ( ! is_user_logged_in() && $ip_hash !== '' && ! $this->checkIpSurveyCap( $survey_id, $ip_hash ) ) {
+			$this->logger->warning( 'Submission rejected: too many responses from one IP.', [ 'survey_id' => $survey_id ] );
+			return $this->errorResponse( __( 'Too many responses from your network. Please try again later.', 'allfeedback' ), 429 );
+		}
+
+		if ( ! $disable_user_details && ! current_user_can( allfeedback_required_capability() ) ) {
 			$duplicate_window_hours = max( 0, (int) apply_filters( 'allfeedback_duplicate_window_hours', 0, $survey_id ) );
 			$user_id                = get_current_user_id();
 
@@ -209,7 +221,7 @@ class SubmitController extends RestController {
 		$response_data = $this->sanitizeResponseData(
 			(array) apply_filters(
 				'allfeedback_response_data_before_save',
-				(array) ( $request->get_param( 'response_data' ) ?? [] ),
+				$this->onlySurveyFields( (array) ( $request->get_param( 'response_data' ) ?? [] ), $survey ),
 				$survey_id,
 				$survey
 			)
@@ -234,7 +246,10 @@ class SubmitController extends RestController {
 		if ( $session_id !== '' ) {
 			$now     = new \DateTimeImmutable();
 			$session = $this->session_repository->findBySessionId( $session_id );
-			if ( $session === null ) {
+			if ( $session !== null && $session->getSurveyId() !== $survey_id ) {
+				// Another survey's session: leave it alone.
+				$session = null;
+			} elseif ( $session === null ) {
 				$submit_user_id_raw  = get_current_user_id();
 				$submit_user_id      = $submit_user_id_raw !== 0 ? $submit_user_id_raw : null;
 				$submit_guest_id_raw = sanitize_text_field( (string) ( $request->get_param( 'visitor_token' ) ?? '' ) );
@@ -246,7 +261,7 @@ class SubmitController extends RestController {
 					guest_id:   $submit_guest_id,
 				);
 			}
-			if ( ! $session->isSubmitted() ) {
+			if ( $session !== null && ! $session->isSubmitted() ) {
 				$session->markSubmitted( $now );
 				$this->session_repository->save( $session );
 			}
@@ -291,23 +306,86 @@ class SubmitController extends RestController {
 	}
 
 	/**
-	 * Recursively sanitise the response_data array.
+	 * Cap guest responses to one survey from one IP within a day.
+	 *
+	 * The visitor token is set by the browser, so a script can rotate it. This
+	 * cap still lets several people on one network (office, mobile carrier)
+	 * answer, which a one-response-per-IP rule would block.
+	 *
+	 * @param  int    $survey_id Survey being answered.
+	 * @param  string $ip_hash   HMAC hash of the visitor IP.
+	 * @return bool True when under the cap.
+	 * @since  1.3.0
+	 */
+	private function checkIpSurveyCap( int $survey_id, string $ip_hash ): bool {
+		/**
+		 * Filters how many guest responses one IP may send to one survey within 24 hours.
+		 *
+		 * @since 1.3.0
+		 *
+		 * @param int $max       Maximum responses. 0 turns the cap off.
+		 * @param int $survey_id Survey being answered.
+		 */
+		$max = (int) apply_filters( 'allfeedback_max_responses_per_ip', 5, $survey_id );
+
+		if ( $max <= 0 ) {
+			return true;
+		}
+
+		return $this->response_repository->countByIpHash( $survey_id, $ip_hash, 24 ) < $max;
+	}
+
+	/**
+	 * Keep only answers to questions that exist in the survey.
+	 *
+	 * @param  array<mixed> $data   Raw response_data payload.
+	 * @param  Survey       $survey Survey being answered.
+	 * @return array<mixed>
+	 * @since  1.3.0
+	 */
+	private function onlySurveyFields( array $data, Survey $survey ): array {
+		$field_ids = [];
+		$schema    = $survey->getFormSchema();
+		// Older surveys store a plain list of fields instead of sections.
+		$sections = array_is_list( $schema ) ? [ [ 'fields' => $schema ] ] : (array) ( $schema['sections'] ?? [] );
+
+		foreach ( $sections as $section ) {
+			foreach ( (array) ( $section['fields'] ?? [] ) as $field ) {
+				$id = (string) ( $field['id'] ?? '' );
+				if ( $id !== '' ) {
+					$field_ids[ $id ] = true;
+				}
+			}
+		}
+
+		return array_intersect_key( $data, $field_ids );
+	}
+
+	/**
+	 * Sanitise the response_data array.
 	 *
 	 * Strips HTML from all string values so that arbitrary markup submitted by
 	 * a visitor is never stored in the database. Numeric and boolean values are
-	 * left as-is; nested arrays are processed recursively. Unknown types are
-	 * dropped silently.
+	 * left as-is. An answer may be a list of values (checkboxes) but not nest
+	 * deeper, and a list keeps at most 100 items. Unknown types are dropped.
 	 *
-	 * @param  array<mixed> $data Raw response_data payload.
+	 * @param  array<mixed> $data  Raw response_data payload.
+	 * @param  int          $depth Nesting level, 0 for the answers themselves.
 	 * @return array<mixed> Sanitised payload.
 	 * @since  1.0.0
 	 */
-	private function sanitizeResponseData( array $data ): array {
+	private function sanitizeResponseData( array $data, int $depth = 0 ): array {
+		if ( $depth > 0 ) {
+			$data = array_slice( $data, 0, 100, true );
+		}
+
 		$clean = [];
 		foreach ( $data as $key => $value ) {
 			$key = is_string( $key ) ? sanitize_text_field( $key ) : (int) $key;
 			if ( is_array( $value ) ) {
-				$clean[ $key ] = $this->sanitizeResponseData( $value );
+				if ( $depth === 0 ) {
+					$clean[ $key ] = $this->sanitizeResponseData( $value, 1 );
+				}
 			} elseif ( is_string( $value ) ) {
 				$clean[ $key ] = sanitize_text_field( $value );
 			} elseif ( is_int( $value ) || is_float( $value ) || is_bool( $value ) || $value === null ) {
@@ -355,6 +433,9 @@ class SubmitController extends RestController {
 			'visitor_token' => $this->argString(
 				description: __( 'Persistent guest visitor UUID (v4) for duplicate detection.', 'allfeedback' ),
 				max_length:   36,
+			),
+			'hp'            => $this->argString(
+				description: __( 'Honeypot field. Must be empty.', 'allfeedback' ),
 			),
 			'session_id'    => $this->argString(
 				description: __( 'Analytics session UUID (v4) generated on widget open.', 'allfeedback' ),

@@ -474,6 +474,31 @@ class WpdbResponseRepository implements ResponseRepository {
 	}
 
 	/**
+	 * Count responses from the given IP hash to the survey within the look-back window.
+	 *
+	 * @param  int    $survey_id    Survey to check against.
+	 * @param  string $ip_hash      HMAC hash of the visitor IP.
+	 * @param  int    $window_hours How far back to look, in hours.
+	 * @return int
+	 * @since  1.3.0
+	 */
+	public function countByIpHash( int $survey_id, string $ip_hash, int $window_hours ): int {
+		global $wpdb;
+
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$this->table}
+				 WHERE survey_id = %d
+				   AND ip_hash   = %s
+				   AND created_at >= DATE_SUB( NOW(), INTERVAL %d HOUR )",
+				$survey_id,
+				$ip_hash,
+				max( 1, $window_hours )
+			)
+		);
+	}
+
+	/**
 	 * Bulk-update is_read for a set of response IDs in two queries (find existing + UPDATE IN).
 	 *
 	 * @param  int[] $ids    Response primary keys to update.

@@ -72,7 +72,7 @@ class TrackSessionEventService {
 				break;
 
 			case 'started':
-				$session = $this->session_repository->findBySessionId( $session_id );
+				$session = $this->findSession( $survey_id, $session_id );
 				if ( $session === null ) {
 					break;
 				}
@@ -81,7 +81,7 @@ class TrackSessionEventService {
 				break;
 
 			case 'abandoned':
-				$session = $this->session_repository->findBySessionId( $session_id );
+				$session = $this->findSession( $survey_id, $session_id );
 				if ( $session === null || $session->isSubmitted() ) {
 					break;
 				}
@@ -90,7 +90,7 @@ class TrackSessionEventService {
 				break;
 
 			case 'heartbeat':
-				$session = $this->session_repository->findBySessionId( $session_id );
+				$session = $this->findSession( $survey_id, $session_id );
 				if ( $session === null ) {
 					break;
 				}
@@ -98,5 +98,19 @@ class TrackSessionEventService {
 				$this->session_repository->save( $session );
 				break;
 		}
+	}
+
+	/**
+	 * Find a session only when it belongs to the given survey.
+	 *
+	 * @param  int    $survey_id  Survey the event is for.
+	 * @param  string $session_id Client-generated UUID (v4).
+	 * @return SurveySession|null
+	 * @since  1.3.0
+	 */
+	private function findSession( int $survey_id, string $session_id ): ?SurveySession {
+		$session = $this->session_repository->findBySessionId( $session_id );
+
+		return $session !== null && $session->getSurveyId() === $survey_id ? $session : null;
 	}
 }

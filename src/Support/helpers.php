@@ -36,6 +36,18 @@ if ( ! function_exists( 'allfeedback_get_plugin_instance' ) ) {
 	}
 }
 
+if ( ! function_exists( 'allfeedback_required_capability' ) ) {
+	/**
+	 * Capability needed to manage AllFeedback.
+	 *
+	 * @return string Defaults to `manage_options`; changed with the `allfeedback_required_capability` filter.
+	 * @since  1.3.0
+	 */
+	function allfeedback_required_capability(): string {
+		return (string) apply_filters( 'allfeedback_required_capability', 'manage_options' );
+	}
+}
+
 if ( ! function_exists( 'allfeedback_get_setting' ) ) {
 	/**
 	 * Retrieve a single plugin setting by key.
