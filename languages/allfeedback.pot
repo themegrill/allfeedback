@@ -2,21 +2,21 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AllFeedback 1.2.0\n"
+"Project-Id-Version: AllFeedback 1.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/allfeedback\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T13:34:11+00:00\n"
+"POT-Creation-Date: 2026-12-12T09:34:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: allfeedback\n"
 
 #. Plugin Name of the plugin
 #: allfeedback.php
-#: src/Admin/AdminServiceProvider.php:119
+#: src/Admin/AdminServiceProvider.php:121
 msgid "AllFeedback"
 msgstr ""
 
@@ -40,48 +40,48 @@ msgstr ""
 msgid "https://themegrill.com"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:118
-#: src/Frontend/FrontendServiceProvider.php:102
+#: src/Admin/AdminServiceProvider.php:120
+#: src/Frontend/FrontendServiceProvider.php:164
 msgid "All Feedback"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:129
-#: src/Admin/AdminServiceProvider.php:130
-#: resources/build/admin.js:1
+#: src/Admin/AdminServiceProvider.php:131
+#: src/Admin/AdminServiceProvider.php:132
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Analytics"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:138
-#: src/Admin/AdminServiceProvider.php:139
-#: resources/build/590.js:1
-#: resources/build/admin.js:1
+#: src/Admin/AdminServiceProvider.php:140
+#: src/Admin/AdminServiceProvider.php:141
+#: build/allfeedback/resources/build/904.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "All Forms"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:146
-#: src/Admin/AdminServiceProvider.php:157
-#: resources/build/155.js:1
-#: resources/build/474.js:1
-#: resources/build/admin.js:1
+#: src/Admin/AdminServiceProvider.php:148
+#: src/Admin/AdminServiceProvider.php:159
+#: build/allfeedback/resources/build/155.js:1
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Responses"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:166
-#: src/Admin/AdminServiceProvider.php:167
-#: resources/build/730.js:3
-#: resources/build/admin.js:1
+#: src/Admin/AdminServiceProvider.php:168
+#: src/Admin/AdminServiceProvider.php:169
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:175
-#: src/Admin/AdminServiceProvider.php:176
-#: resources/build/admin.js:1
+#: src/Admin/AdminServiceProvider.php:177
+#: src/Admin/AdminServiceProvider.php:178
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Tools"
 msgstr ""
 
-#: src/Admin/AdminServiceProvider.php:184
-#: src/Admin/AdminServiceProvider.php:185
-#: resources/build/admin.js:1
+#: src/Admin/AdminServiceProvider.php:186
+#: src/Admin/AdminServiceProvider.php:187
+#: build/allfeedback/resources/build/admin.js:1
 msgid "About"
 msgstr ""
 
@@ -126,7 +126,7 @@ msgid "Comma-separated post type slugs to include. Defaults to all allowed types
 msgstr ""
 
 #: src/API/Controllers/V1/FormAnalyticsController.php:515
-#: src/API/Controllers/V1/SurveysController.php:1058
+#: src/API/Controllers/V1/SurveysController.php:1069
 msgid "Filter by survey status."
 msgstr ""
 
@@ -135,8 +135,8 @@ msgid "Sort log files by attribute."
 msgstr ""
 
 #: src/API/Controllers/V1/LogsController.php:92
-#: src/API/Controllers/V1/ResponsesController.php:727
-#: src/API/Controllers/V1/SurveysController.php:1068
+#: src/API/Controllers/V1/ResponsesController.php:736
+#: src/API/Controllers/V1/SurveysController.php:1079
 msgid "Sort direction."
 msgstr ""
 
@@ -158,7 +158,7 @@ msgid "Log file"
 msgstr ""
 
 #: src/API/Controllers/V1/LogsController.php:273
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Failed to delete log file."
 msgstr ""
 
@@ -172,8 +172,8 @@ msgid "Array of response IDs to permanently delete."
 msgstr ""
 
 #: src/API/Controllers/V1/ResponsesController.php:210
-#: src/API/Controllers/V1/ResponsesController.php:639
-#: src/API/Controllers/V1/SubmitController.php:321
+#: src/API/Controllers/V1/ResponsesController.php:648
+#: src/API/Controllers/V1/SubmitController.php:411
 msgid "Field answers keyed by field ID."
 msgstr ""
 
@@ -182,111 +182,111 @@ msgid "Whether the response has been read by an admin."
 msgstr ""
 
 #: src/API/Controllers/V1/ResponsesController.php:291
-#: src/API/Controllers/V1/ResponsesController.php:534
-#: src/API/Controllers/V1/ResponsesController.php:791
+#: src/API/Controllers/V1/ResponsesController.php:539
+#: src/API/Controllers/V1/ResponsesController.php:800
 msgid "No response IDs provided."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:369
-#: src/API/Controllers/V1/ResponsesController.php:538
-#: src/API/Controllers/V1/SubmitController.php:140
+#: src/API/Controllers/V1/ResponsesController.php:374
+#: src/API/Controllers/V1/ResponsesController.php:543
+#: src/API/Controllers/V1/SubmitController.php:148
 #: src/API/Controllers/V1/SurveysController.php:361
 #: src/API/Controllers/V1/SurveysController.php:365
-#: src/API/Controllers/V1/SurveysController.php:387
-#: src/API/Controllers/V1/SurveysController.php:545
-#: src/API/Controllers/V1/SurveysController.php:603
-#: src/API/Controllers/V1/SurveysController.php:675
-#: src/API/Controllers/V1/SurveysController.php:799
-#: src/API/Controllers/V1/SurveysController.php:1183
+#: src/API/Controllers/V1/SurveysController.php:397
+#: src/API/Controllers/V1/SurveysController.php:556
+#: src/API/Controllers/V1/SurveysController.php:614
+#: src/API/Controllers/V1/SurveysController.php:686
+#: src/API/Controllers/V1/SurveysController.php:810
+#: src/API/Controllers/V1/SurveysController.php:1194
 #: src/API/Controllers/V1/SurveyStateController.php:105
 #: src/Application/Response/SubmitResponseService.php:61
 #: src/Application/Survey/DeleteSurveyService.php:48
 #: src/Application/Survey/SurveyAnalyticsService.php:83
 #: src/Application/Survey/SurveyQueryService.php:49
 #: src/Application/Survey/UpdateSurveyService.php:53
-#: resources/build/446.js:1
+#: build/allfeedback/resources/build/446.js:1
 msgid "Survey"
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:434
-#: src/API/Controllers/V1/ResponsesController.php:457
-#: src/API/Controllers/V1/ResponsesController.php:580
+#: src/API/Controllers/V1/ResponsesController.php:439
+#: src/API/Controllers/V1/ResponsesController.php:462
+#: src/API/Controllers/V1/ResponsesController.php:589
 #: src/Application/Response/ResponseQueryService.php:49
-#: resources/build/590.js:1
+#: build/allfeedback/resources/build/904.js:1
 msgid "Response"
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:471
+#: src/API/Controllers/V1/ResponsesController.php:476
 msgid "Invalid response_data: could not encode as JSON."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:495
+#: src/API/Controllers/V1/ResponsesController.php:500
 msgid "Failed to update the response."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:592
+#: src/API/Controllers/V1/ResponsesController.php:601
 msgid "Failed to delete the response."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:627
-#: src/API/Controllers/V1/SurveysController.php:982
+#: src/API/Controllers/V1/ResponsesController.php:636
+#: src/API/Controllers/V1/SurveysController.php:993
 msgid "Unique identifier."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:633
+#: src/API/Controllers/V1/ResponsesController.php:642
 msgid "Parent survey identifier."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:644
+#: src/API/Controllers/V1/ResponsesController.php:653
 msgid "Numeric score for NPS fields."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:649
-#: src/API/Controllers/V1/SubmitController.php:332
+#: src/API/Controllers/V1/ResponsesController.php:658
+#: src/API/Controllers/V1/SubmitController.php:422
 msgid "URL of the page where the survey was displayed."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:654
+#: src/API/Controllers/V1/ResponsesController.php:663
 msgid "Visitor device type."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:659
+#: src/API/Controllers/V1/ResponsesController.php:668
 msgid "WordPress user ID (null for anonymous submissions)."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:665
+#: src/API/Controllers/V1/ResponsesController.php:674
 msgid "Whether an admin has read this response."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:670
+#: src/API/Controllers/V1/ResponsesController.php:679
 msgid "Submission timestamp (MySQL datetime)."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:712
+#: src/API/Controllers/V1/ResponsesController.php:721
 msgid "Filter responses on or after this date (Y-m-d)."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:715
+#: src/API/Controllers/V1/ResponsesController.php:724
 msgid "Filter responses on or before this date (Y-m-d)."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:718
+#: src/API/Controllers/V1/ResponsesController.php:727
 msgid "Search term to match against response data."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:721
+#: src/API/Controllers/V1/ResponsesController.php:730
 msgid "Column to sort by."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:733
+#: src/API/Controllers/V1/ResponsesController.php:742
 msgid "Filter by read status. Omit to return all."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:748
+#: src/API/Controllers/V1/ResponsesController.php:757
 msgid "Unique identifier of the response."
 msgstr ""
 
-#: src/API/Controllers/V1/ResponsesController.php:765
+#: src/API/Controllers/V1/ResponsesController.php:774
 msgid "Array of response IDs to operate on."
 msgstr ""
 
@@ -315,53 +315,65 @@ msgstr ""
 msgid "Site: %s"
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:126
+#: src/API/Controllers/V1/SubmitController.php:128
 msgid "Invalid or expired nonce."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:133
+#: src/API/Controllers/V1/SubmitController.php:141
 msgid "Too many submissions. Please wait before trying again."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:155
+#: src/API/Controllers/V1/SubmitController.php:163
 #: src/Application/Response/Pipes/ValidateSurveyIsActive.php:43
 msgid "This survey is not currently accepting responses."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:160
+#: src/API/Controllers/V1/SubmitController.php:174
+msgid "This survey is not available to you."
+msgstr ""
+
+#: src/API/Controllers/V1/SubmitController.php:179
 msgid "Response submission is not allowed."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:178
+#: src/API/Controllers/V1/SubmitController.php:186
+msgid "Too many responses from your network. Please try again later."
+msgstr ""
+
+#: src/API/Controllers/V1/SubmitController.php:202
 msgid "A response from this user has already been recorded."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:186
-#: src/API/Controllers/V1/SubmitController.php:191
+#: src/API/Controllers/V1/SubmitController.php:210
+#: src/API/Controllers/V1/SubmitController.php:215
 msgid "A response from this visitor has already been recorded."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:317
+#: src/API/Controllers/V1/SubmitController.php:407
 msgid "WordPress nonce for submission authentication (action: allfeedback_submit)."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:327
+#: src/API/Controllers/V1/SubmitController.php:417
 msgid "Numeric score for NPS or star-rating fields."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:336
+#: src/API/Controllers/V1/SubmitController.php:426
 msgid "Visitor device type at submission time."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:340
+#: src/API/Controllers/V1/SubmitController.php:430
 msgid "Whether the visitor gave GDPR data-processing consent."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:344
+#: src/API/Controllers/V1/SubmitController.php:434
 msgid "Persistent guest visitor UUID (v4) for duplicate detection."
 msgstr ""
 
-#: src/API/Controllers/V1/SubmitController.php:348
+#: src/API/Controllers/V1/SubmitController.php:438
+msgid "Honeypot field. Must be empty."
+msgstr ""
+
+#: src/API/Controllers/V1/SubmitController.php:441
 msgid "Analytics session UUID (v4) generated on widget open."
 msgstr ""
 
@@ -378,200 +390,201 @@ msgid "Failed to create survey."
 msgstr ""
 
 #. translators: %s: Comma-separated list of valid statuses
-#: src/API/Controllers/V1/SurveysController.php:445
+#: src/API/Controllers/V1/SurveysController.php:455
 #, php-format
 msgid "Invalid status. Allowed values: %s."
 msgstr ""
 
 #. translators: %s: comma-separated conflicting form titles
-#: src/API/Controllers/V1/SurveysController.php:482
-#: src/API/Controllers/V1/SurveysController.php:1209
+#: src/API/Controllers/V1/SurveysController.php:492
+#: src/API/Controllers/V1/SurveysController.php:1220
+#: src/Infrastructure/Database/Repositories/WpdbSurveyRepository.php:407
 #, php-format
 msgid "Saved as draft — same pages already targeted by %s."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:502
+#: src/API/Controllers/V1/SurveysController.php:513
 msgid "Failed to update survey."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:550
+#: src/API/Controllers/V1/SurveysController.php:561
 msgid "Survey is already in the trash. Use DELETE /surveys/{id}/delete to remove it permanently."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:568
+#: src/API/Controllers/V1/SurveysController.php:579
 msgid "Failed to move survey to trash."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:608
+#: src/API/Controllers/V1/SurveysController.php:619
 msgid "Only trashed surveys can be permanently deleted. Use DELETE /surveys/{id}/trash first."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:621
+#: src/API/Controllers/V1/SurveysController.php:632
 msgid "Failed to permanently delete survey."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:656
+#: src/API/Controllers/V1/SurveysController.php:667
 msgid "Select at least one survey to export."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:709
+#: src/API/Controllers/V1/SurveysController.php:720
 msgid "The file has no surveys to import."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:723
+#: src/API/Controllers/V1/SurveysController.php:734
 msgid "Missing title."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:761
+#: src/API/Controllers/V1/SurveysController.php:772
 msgid "Failed to save survey."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:803
+#: src/API/Controllers/V1/SurveysController.php:814
 msgid "(Copy)"
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:821
+#: src/API/Controllers/V1/SurveysController.php:832
 msgid "Failed to duplicate survey."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:854
-#: src/API/Controllers/V1/SurveysController.php:919
+#: src/API/Controllers/V1/SurveysController.php:865
+#: src/API/Controllers/V1/SurveysController.php:930
 msgid "No survey IDs provided."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:988
+#: src/API/Controllers/V1/SurveysController.php:999
 msgid "Survey title shown in the forms list."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:993
-#: src/API/Controllers/V1/SurveysController.php:1094
+#: src/API/Controllers/V1/SurveysController.php:1004
+#: src/API/Controllers/V1/SurveysController.php:1105
 msgid "Optional survey description (HTML allowed)."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:998
+#: src/API/Controllers/V1/SurveysController.php:1009
 msgid "Full builder structure: sections, fields, conditional logic."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1003
+#: src/API/Controllers/V1/SurveysController.php:1014
 msgid "Per-survey configuration: submit labels, user targeting, trigger, display frequency."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1008
-#: src/API/Controllers/V1/SurveysController.php:1111
+#: src/API/Controllers/V1/SurveysController.php:1019
+#: src/API/Controllers/V1/SurveysController.php:1122
 msgid "Survey lifecycle status."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1014
+#: src/API/Controllers/V1/SurveysController.php:1025
 msgid "Cached count of responses received."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1021
+#: src/API/Controllers/V1/SurveysController.php:1032
 msgid "WordPress user ID of the creator."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1027
+#: src/API/Controllers/V1/SurveysController.php:1038
 msgid "Creation date (MySQL datetime)."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1033
+#: src/API/Controllers/V1/SurveysController.php:1044
 msgid "Last update date (MySQL datetime)."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1055
+#: src/API/Controllers/V1/SurveysController.php:1066
 msgid "Filter surveys by title keyword."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1063
+#: src/API/Controllers/V1/SurveysController.php:1074
 msgid "Column to sort results by."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1088
+#: src/API/Controllers/V1/SurveysController.php:1099
 msgid "Survey title."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1099
+#: src/API/Controllers/V1/SurveysController.php:1110
 msgid "Builder structure: version string, sections array with fields."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1103
+#: src/API/Controllers/V1/SurveysController.php:1114
 msgid "Per-survey configuration object (trigger, frequency, targeting, submit labels)."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1107
+#: src/API/Controllers/V1/SurveysController.php:1118
 msgid "Per-survey visual appearance overrides (widget icon, label, position)."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1127
+#: src/API/Controllers/V1/SurveysController.php:1138
 msgid "Array of survey IDs to operate on."
 msgstr ""
 
 #. translators: %s: Target status
-#: src/API/Controllers/V1/SurveysController.php:1233
+#: src/API/Controllers/V1/SurveysController.php:1245
 #, php-format
 msgid "Failed to set survey status to %s."
 msgstr ""
 
 #. translators: %s: title of the survey that now targets the same pages
-#: src/API/Controllers/V1/SurveysController.php:1333
+#: src/API/Controllers/V1/SurveysController.php:1345
 #, php-format
 msgid "Saved as draft — same pages now targeted by \"%s\"."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1487
+#: src/API/Controllers/V1/SurveysController.php:1552
 msgid "form_schema must be a valid JSON object."
 msgstr ""
 
 #. translators: %s: Invalid field type value
-#: src/API/Controllers/V1/SurveysController.php:1508
+#: src/API/Controllers/V1/SurveysController.php:1573
 #, php-format
 msgid "Invalid field type \"%s\"."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1539
+#: src/API/Controllers/V1/SurveysController.php:1604
 msgid "settings must be a valid JSON object."
 msgstr ""
 
 #. translators: 1: settings key name  2: submitted value  3: comma-separated allowed values
-#: src/API/Controllers/V1/SurveysController.php:1584
+#: src/API/Controllers/V1/SurveysController.php:1649
 #, php-format
 msgid "Invalid settings.%1$s \"%2$s\". Allowed: %3$s."
 msgstr ""
 
 #. translators: %s: settings key name
-#: src/API/Controllers/V1/SurveysController.php:1602
+#: src/API/Controllers/V1/SurveysController.php:1667
 #, php-format
 msgid "settings.%s must be a non-negative integer."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1611
+#: src/API/Controllers/V1/SurveysController.php:1676
 msgid "settings.auto_open must be a boolean."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1617
+#: src/API/Controllers/V1/SurveysController.php:1682
 msgid "settings.target_page_ids must be an array."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1624
+#: src/API/Controllers/V1/SurveysController.php:1689
 msgid "settings.target_page_ids must contain only positive integers."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1655
+#: src/API/Controllers/V1/SurveysController.php:1720
 msgid "styling must be a valid JSON object."
 msgstr ""
 
 #. translators: %s: submitted value
-#: src/API/Controllers/V1/SurveysController.php:1668
+#: src/API/Controllers/V1/SurveysController.php:1733
 #, php-format
 msgid "Invalid styling.widget_position \"%s\". Allowed: bottom-right, bottom-left, side-tab, or empty string."
 msgstr ""
 
 #. translators: %s: submitted value
-#: src/API/Controllers/V1/SurveysController.php:1686
+#: src/API/Controllers/V1/SurveysController.php:1751
 #, php-format
 msgid "Invalid styling.progress_indicator \"%s\". Allowed: dots, numbers, bar, none."
 msgstr ""
 
-#: src/API/Controllers/V1/SurveysController.php:1696
+#: src/API/Controllers/V1/SurveysController.php:1761
 msgid "styling.widget_icon must be a string."
 msgstr ""
 
@@ -631,21 +644,21 @@ msgid "You do not have permission to perform this action."
 msgstr ""
 
 #: src/API/RestController.php:151
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "An unexpected error occurred."
 msgstr ""
 
-#: src/API/RestController.php:368
+#: src/API/RestController.php:366
 msgid "Current page of the collection (1-based)."
 msgstr ""
 
 #. translators: %d: maximum items per page
-#: src/API/RestController.php:375
+#: src/API/RestController.php:373
 #, php-format
 msgid "Maximum results per page (max %d)."
 msgstr ""
 
-#: src/API/RestController.php:395
+#: src/API/RestController.php:393
 msgid "Unique identifier for the resource."
 msgstr ""
 
@@ -666,7 +679,7 @@ msgid "A response value exceeds the maximum allowed length."
 msgstr ""
 
 #: src/Application/Response/Pipes/ValidateResponseData.php:71
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Please enter a valid email address."
 msgstr ""
 
@@ -680,127 +693,135 @@ msgstr ""
 msgid "%1$s with ID %2$d could not be found."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:439
+#: src/Core/Settings/SettingsManager.php:452
 msgid "Email delivery settings."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:442
+#: src/Core/Settings/SettingsManager.php:455
 msgid "Outgoing email addresses and sender name."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:447
+#: src/Core/Settings/SettingsManager.php:460
 msgid "Address that receives notification emails."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:452
+#: src/Core/Settings/SettingsManager.php:465
 msgid "Sender display name shown in the email inbox."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:457
+#: src/Core/Settings/SettingsManager.php:470
 msgid "Sender address used when dispatching emails."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:462
+#: src/Core/Settings/SettingsManager.php:475
 msgid "Reply-To address. Leave blank to use From email."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:467
+#: src/Core/Settings/SettingsManager.php:480
 msgid "Notification email settings."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:472
+#: src/Core/Settings/SettingsManager.php:485
 msgid "Send admin alert email on each new response."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:477
+#: src/Core/Settings/SettingsManager.php:490
 msgid "Send a confirmation email to the respondent after submission."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:484
+#: src/Core/Settings/SettingsManager.php:497
 msgid "General settings (widget appearance and behaviour)."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:487
+#: src/Core/Settings/SettingsManager.php:500
 msgid "Widget appearance and display settings."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:492
+#: src/Core/Settings/SettingsManager.php:505
 msgid "Primary accent colour for the survey widget (hex string, e.g. #6366F1)."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:498
+#: src/Core/Settings/SettingsManager.php:511
 msgid "Trigger button position. One of: bottom-right, bottom-left, side-tab."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:504
+#: src/Core/Settings/SettingsManager.php:517
 msgid "How the widget surfaces to visitors: auto | scroll | exit-intent | manual."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:511
+#: src/Core/Settings/SettingsManager.php:524
 msgid "Seconds before auto-showing the widget (trigger = auto only)."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:518
+#: src/Core/Settings/SettingsManager.php:531
 msgid "Page percentage scrolled before the widget appears (trigger = scroll only)."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:523
+#: src/Core/Settings/SettingsManager.php:536
 msgid "Render the survey widget on mobile viewports."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:530
+#: src/Core/Settings/SettingsManager.php:543
 msgid "Advanced settings (privacy, logging, and plugin management)."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:533
+#: src/Core/Settings/SettingsManager.php:546
 msgid "Visitor privacy and data-collection settings."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:538
+#: src/Core/Settings/SettingsManager.php:551
 msgid "Disable storing the visitor IP address and User-Agent on all surveys. Also disables duplicate-submission detection."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:543
+#: src/Core/Settings/SettingsManager.php:556
 msgid "Require visitors to give explicit consent before their response is recorded, on all surveys."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:548
-#: resources/build/576.js:1
+#: src/Core/Settings/SettingsManager.php:561
+#: build/allfeedback/resources/build/576.js:1
 msgid "Label shown next to the consent checkbox."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:553
+#: src/Core/Settings/SettingsManager.php:566
 msgid "URL of your privacy policy. Linked from the consent text. Leave blank to use the site privacy policy page."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:558
+#: src/Core/Settings/SettingsManager.php:571
 msgid "Plugin event logging settings."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:563
+#: src/Core/Settings/SettingsManager.php:576
 msgid "Master switch for plugin event logging."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:569
+#: src/Core/Settings/SettingsManager.php:582
 msgid "Minimum severity to record. error = errors only; debug = all events."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:576
+#: src/Core/Settings/SettingsManager.php:589
 msgid "Days before log entries are automatically purged (1–365)."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:581
+#: src/Core/Settings/SettingsManager.php:594
 msgid "Plugin lifecycle settings."
 msgstr ""
 
-#: src/Core/Settings/SettingsManager.php:586
+#: src/Core/Settings/SettingsManager.php:599
 msgid "Permanently delete all surveys, responses, and settings on uninstall. Irreversible."
+msgstr ""
+
+#: src/Core/Settings/SettingsManager.php:604
+msgid "Send anonymous usage data (counts and settings only, never survey content or responses) to help improve AllFeedback."
 msgstr ""
 
 #. translators: %s: the supplied score type
 #: src/Domain/Response/ResponseScore.php:41
 #, php-format
 msgid "Invalid score type: %s. Expected: nps."
+msgstr ""
+
+#: src/Frontend/EmbedMarkup.php:57
+msgid "Loading…"
 msgstr ""
 
 #. translators: %s: survey title placeholder
@@ -837,19 +858,19 @@ msgstr ""
 
 #: src/Infrastructure/Mail/Notifications/NewResponseAdminNotification.php:139
 #: src/Infrastructure/Mail/Notifications/WeeklyDigestNotification.php:307
-#: resources/build/446.js:1
+#: build/allfeedback/resources/build/446.js:1
 msgid "Promoter"
 msgstr ""
 
 #: src/Infrastructure/Mail/Notifications/NewResponseAdminNotification.php:143
 #: src/Infrastructure/Mail/Notifications/WeeklyDigestNotification.php:314
-#: resources/build/446.js:1
+#: build/allfeedback/resources/build/446.js:1
 msgid "Passive"
 msgstr ""
 
 #: src/Infrastructure/Mail/Notifications/NewResponseAdminNotification.php:147
 #: src/Infrastructure/Mail/Notifications/WeeklyDigestNotification.php:320
-#: resources/build/446.js:1
+#: build/allfeedback/resources/build/446.js:1
 msgid "Detractor"
 msgstr ""
 
@@ -886,7 +907,7 @@ msgid "Avg score this week"
 msgstr ""
 
 #: src/Infrastructure/Mail/Notifications/WeeklyDigestNotification.php:170
-#: resources/build/155.js:1
+#: build/allfeedback/resources/build/155.js:1
 msgid "Completion rate"
 msgstr ""
 
@@ -899,7 +920,7 @@ msgid "this week"
 msgstr ""
 
 #: src/Infrastructure/Mail/Notifications/WeeklyDigestNotification.php:203
-#: resources/build/155.js:1
+#: build/allfeedback/resources/build/155.js:1
 msgid "responses"
 msgstr ""
 
@@ -928,1955 +949,1856 @@ msgstr ""
 msgid "All Feedback requires WordPress %1$s or higher. You are running WordPress %2$s."
 msgstr ""
 
-#: resources/build/155.js:1
-msgid "Responses over time"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "responses · weekly"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No data available."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Desktop"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Mobile"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Tablet"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Device distribution"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Responses by device type"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No data yet."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Detractors"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Passives"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Promoters"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "NPS distribution"
-msgstr ""
-
-#: resources/build/155.js:1
-#: resources/build/730.js:1
-msgid "0–6 detractors · 7–8 passives · 9–10 promoters"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Promoters % – Detractors %"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No NPS responses yet."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Positive"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Neutral"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Negative"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No response text."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Recent responses"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "shown · sorted by newest"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "View all"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No responses yet."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Completed"
-msgstr ""
-
-#: resources/build/155.js:1
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Submitted"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Abandoned"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Started, dropped"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Not started"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Viewed only"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Session breakdown"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Completion · abandoned · drop-off"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Total"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "sessions"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No session data yet."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "All forms"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Failed to load analytics"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Something went wrong. Please try refreshing the page."
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Total feedback"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "vs. last week"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "total responses"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "of sessions submitted"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Avg. time"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "avg. completion time"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Abandonment rate"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "of started sessions"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Active surveys"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "new this week"
-msgstr ""
-
-#: resources/build/155.js:1
-#: resources/build/474.js:1
-msgid "published"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "No data yet"
-msgstr ""
-
-#: resources/build/155.js:1
-msgid "Analytics will appear here once your forms start receiving responses."
-msgstr ""
-
-#: resources/build/244.js:1
-#: resources/build/434.js:1
-msgid "System Info"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "System info copied to clipboard."
-msgstr ""
-
-#: resources/build/244.js:1
-#: resources/build/admin.js:1
-msgid "Copied!"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Copy System Info"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "WordPress Environment"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Home URL:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "WordPress Version:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "WordPress Multisite:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "WordPress Debug Mode:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Language:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Site URL:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Plugin Version:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "WordPress Memory Limit:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "WordPress CRON:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "External Object Cache:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Server Environment"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Server Info:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "PHP Version:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "PHP Post Max Size:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "PHP Time Limit:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "cURL Version:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Multibyte String:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "MySQL Version:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "Default Timezone:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "fsockopen/cURL:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "GZip:"
-msgstr ""
-
-#: resources/build/244.js:1
-msgid "DOMDocument:"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Dev Tools — Fake Data Generator"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Only visible when WP_DEBUG is enabled. Seeded data is tracked and can be cleared in bulk."
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Number of forms"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Responses per form"
-msgstr ""
-
-#: resources/build/265.js:1
-#, js-format
-msgid "Will insert %d forms × %d responses = %d total records."
-msgstr ""
-
-#: resources/build/265.js:1
-#, js-format
-msgid "Created %1$d surveys · %2$d responses · %3$d sessions."
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Seeding failed."
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Generating…"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Generate fake data"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Are you sure?"
-msgstr ""
-
-#: resources/build/265.js:1
-#, js-format
-msgid "Deleted %1$d surveys · %2$d responses · %3$d sessions."
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Clear failed."
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Clearing…"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Yes, delete all"
-msgstr ""
-
-#: resources/build/265.js:1
-#: resources/build/446.js:1
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-#: resources/build/730.js:3
-msgid "Cancel"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Clear seeded data"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Quick Actions"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Reset Wizard"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Clear Logs"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "Reset Settings"
-msgstr ""
-
-#: resources/build/265.js:1
-msgid "→ Open Setup Wizard"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "All Feedback — Quick Tour"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Video coming soon"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "We are putting together a quick product tour. Check back shortly."
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Getting Started Guide"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Developer Reference"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Field Reference"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "WordPress.org Forum"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "AllFeedback Website"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Facebook"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "YouTube"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "X / Twitter"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Documentation"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Support"
-msgstr ""
-
-#: resources/build/331.js:1
-msgid "Community"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "General"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/446.js:1
-#: resources/build/576.js:1
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-msgid "Email"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "Advanced"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "Settings saved successfully."
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "Failed to save settings. Please try again."
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-msgid "You have unsaved changes. Are you sure you want to leave?"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "Settings navigation"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "Saving…"
-msgstr ""
-
-#: resources/build/374.js:1
-#: resources/build/378.js:1
-#: resources/build/576.js:1
-#: resources/build/894.js:1
-msgid "Save Changes"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Your Site"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Email preview"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Close preview"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Preview email"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Delivery"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "To email"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Admin notification emails will be sent to this address."
-msgstr ""
-
-#: resources/build/378.js:1
-#: resources/build/admin.js:1
-msgid "From name"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "The sender name that appears in the recipient's inbox."
-msgstr ""
-
-#: resources/build/378.js:1
-#: resources/build/admin.js:1
-msgid "From email"
-msgstr ""
-
-#: resources/build/378.js:1
-#: resources/build/admin.js:1
-msgid "The sender address used when dispatching emails."
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Test email"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Send a test email"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "A test message will be sent to"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Set a \"To email\" address above to send a test."
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Sending…"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Sent!"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Failed"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Send test"
-msgstr ""
-
-#: resources/build/378.js:1
-msgid "Weekly digest"
-msgstr ""
-
-#: resources/build/378.js:1
-#: resources/build/446.js:1
-#: resources/build/576.js:1
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-msgid "Unsaved changes"
-msgstr ""
-
-#: resources/build/434.js:1
-msgid "Logs"
-msgstr ""
-
-#: resources/build/434.js:1
-#: resources/build/778.js:6
-msgid "Import / Export"
-msgstr ""
-
-#: resources/build/434.js:1
-msgid "Dev Tools"
-msgstr ""
-
-#: resources/build/434.js:1
-msgid "Tools navigation"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Short Text"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Long Text"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Radio"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Checkboxes"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Star Rating"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Scale"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "NPS"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "No answer provided"
-msgstr ""
-
-#: resources/build/446.js:1
-#, js-format
-msgid "%d out of 10"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Comma-separated values"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Marked as read."
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Marked as unread."
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Response deleted."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Failed to delete response."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Response updated."
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Failed to update response. Please try again."
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-#: resources/build/admin.js:1
-msgid "Back"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Response not found"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "This response may have been deleted or does not exist."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Back to Responses"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Delete this response?"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "This cannot be undone. The response will be permanently removed."
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-#: resources/build/986.js:1
-msgid "Delete"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Leave without saving?"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "You have unsaved changes. They will be lost if you leave."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Leave"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Stay"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Back to responses"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "This form has no responses yet."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Failed to load responses for this form."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "No changes to save"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Save changes"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Mark as unread"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Mark as read"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Delete response"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Deleted question"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "No response data recorded."
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Hide unanswered optional fields"
-msgstr ""
-
-#: resources/build/446.js:1
-#, js-format
-msgid "Show %d unanswered optional fields"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Details"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/474.js:1
-msgid "Status"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Read"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/590.js:1
-msgid "Unread"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Fields answered"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Device"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "IP Address"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Hide IP"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Show IP"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Page URL"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Previous"
-msgstr ""
-
-#: resources/build/446.js:1
-msgid "Showing most recent 100 responses"
-msgstr ""
-
-#: resources/build/446.js:1
-#: resources/build/730.js:3
-msgid "Next"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Published"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Draft"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Paused"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Archived"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Trash"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Create a new form"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "How would you like to get started?"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Start from scratch"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Build your form field by field from a blank canvas."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Choose a template"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Pick a ready-made survey to get up and running fast."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Browse templates"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Press"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Esc"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "to go back"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to create form. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Form permanently deleted."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to delete form. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Form moved to trash."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to trash form. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "draft"
-msgstr ""
-
-#: resources/build/474.js:1
-#, js-format
-msgid "Form marked as %s."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to update form status. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Form restored to draft."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to restore form. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Selected forms restored to draft."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to restore some forms. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Form cloned successfully."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to clone form. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Some forms could not be deleted."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Selected forms permanently deleted."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to delete forms. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Some forms could not be moved to trash."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Selected forms moved to trash."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to trash forms. Please try again."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Permanently delete form?"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "This action cannot be undone. All responses collected for this form will also be permanently deleted."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Permanently delete selected forms?"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "This action cannot be undone. All responses for the selected forms will also be permanently deleted."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Delete all"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Move selected forms to trash?"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "The selected forms will be moved to trash and hidden from this list."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Move to trash"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Untitled Form"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Search forms…"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "All Status"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Add New Form"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "ID"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Form Name"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Shortcode"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Created"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Actions"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Failed to load forms"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "There was a problem fetching your forms. Please try refreshing the page."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "No forms match your filters."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "No forms yet"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Try adjusting your search or status filter."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Create your first feedback form to start collecting responses."
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Inactive"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Saved as draft — its target pages are already used by other forms. Open the form to see details."
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Edit"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "View analytics"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Restore"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Save as Draft"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Save as Published"
-msgstr ""
-
-#: resources/build/474.js:1
-msgid "Clone"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Move to Trash"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Some Pro features are used in this form, so it is currently inactive. Create a new form or reactivate AllFeedback Pro for this form to start working again."
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Bulk actions"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "selected"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Clear selection"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-#: resources/build/986.js:1
-msgid "Showing"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-#: resources/build/986.js:1
-msgid "of"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Rows per page"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "First page"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-#: resources/build/730.js:3
-msgid "Previous page"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-#: resources/build/730.js:3
-msgid "Next page"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/590.js:1
-msgid "Last page"
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Shortcode copied to clipboard."
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Failed to copy to clipboard."
-msgstr ""
-
-#: resources/build/474.js:1
-#: resources/build/730.js:3
-msgid "Copy shortcode"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "User Privacy"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Disable User Details"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Disable storing the IP address and User Agent on all forms."
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Require consent"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Show a consent checkbox that visitors must tick before submitting any form."
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Consent text"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Privacy policy URL"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Linked from the consent text. Leave blank to use your site privacy policy page."
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Logging"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Enable logging"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Plugin Management"
-msgstr ""
-
-#: resources/build/576.js:1
-msgid "Delete data on uninstall"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Failed to delete response. Please try again."
-msgstr ""
-
-#: resources/build/590.js:1
-#, js-format
-msgid "%d response deleted."
-msgid_plural "%d responses deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#: resources/build/590.js:1
-#, js-format
-msgid "%d response could not be deleted."
-msgid_plural "%d responses could not be deleted."
-msgstr[0] ""
-msgstr[1] ""
-
-#: resources/build/590.js:1
-msgid "Failed to delete responses. Please try again."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "response(s) could not be updated."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Failed to update responses. Please try again."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Delete response?"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "This action cannot be undone. The response will be permanently removed."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Delete selected responses?"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "This action cannot be undone. The selected responses will be permanently removed."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Search responses…"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "All status"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Form"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Failed to load responses"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "There was a problem fetching responses. Please try again."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "No responses match your filter"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Try a different search or status filter."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "No responses yet"
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "Responses will appear here once visitors submit forms."
-msgstr ""
-
-#: resources/build/590.js:1
-msgid "View"
-msgstr ""
-
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Required"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Write a question…"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Placeholder"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Range"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Scale endpoints"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "e.g. Not likely"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "e.g. Very likely"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
+#: build/allfeedback/resources/build/155.js:1
+msgid "0–6 detractors · 7–8 passives · 9–10 promoters"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:1
 msgid "Drag to reorder"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Duplicate field"
 msgstr ""
 
-#: resources/build/730.js:1
+#: build/allfeedback/resources/build/26.js:1
 msgid "Delete field"
 msgstr ""
 
 #. translators: %d: page number
-#: resources/build/730.js:2
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:2
+#: build/allfeedback/resources/build/26.js:3
 #, js-format
 msgid "Page %d"
 msgstr ""
 
-#: resources/build/730.js:2
+#: build/allfeedback/resources/build/26.js:2
 msgid "Duplicate page"
 msgstr ""
 
-#: resources/build/730.js:2
+#: build/allfeedback/resources/build/26.js:2
 msgid "Delete page"
 msgstr ""
 
-#: resources/build/730.js:2
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:2
+#: build/allfeedback/resources/build/26.js:3
 msgid "Close"
 msgstr ""
 
-#: resources/build/730.js:2
+#: build/allfeedback/resources/build/26.js:2
 msgid "Add Field"
 msgstr ""
 
-#: resources/build/730.js:2
+#: build/allfeedback/resources/build/26.js:2
 msgid "Add a Page"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Add page"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Minimise"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Thank you!"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Your response has been recorded."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "This page has no questions yet. Visitors skip empty pages."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Add fields to preview"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Privacy Policy"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Back"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
 msgid "Already submitted"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Submitting…"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Submit"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Next"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
 msgid "Form preview submitted successfully."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Response submitted successfully."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Submission failed. Please try again."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "This field is required."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "You must provide consent to submit."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Previous page"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
 msgid "Thanks"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Empty"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Next page"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
 msgid "Preview changes"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Reset"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Widget"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Page"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Approximate preview — styling may vary on your live site"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Open feedback widget"
 msgstr ""
 
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/894.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Feedback"
 msgstr ""
 
-#: resources/build/730.js:3
-msgid "Could not load results. Please try again."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "All results already selected."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "No results found."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Type to search…"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Clear all"
-msgstr ""
-
-#: resources/build/730.js:3
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/986.js:1
 msgid "All"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Specific Pages"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Specific Posts"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Hours"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Days"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Weeks"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Seconds"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Minutes"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Widget Label"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Widget label"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Targeting"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Show to"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Everyone"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Logged in users"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Logged out visitors"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Show automatically"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "This survey only appears where you embed it with its shortcode or block."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Show on"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Select pages"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Search pages…"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Select posts"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Search posts…"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Trigger"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "When to appear"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Page load — Immediately"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Page load — After a delay"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Delay"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Open automatically"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "The survey starts minimized. Visitors open it by clicking the launcher."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Frequency & Limits"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Display frequency"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Until submitted"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Once only"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Max impressions"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Re-show after dismissal"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Thank You Page"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Enable"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Title"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Description"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Submit Buttons"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Submit label"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Next label"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Back label"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Default"
 msgstr ""
 
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/894.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Bottom right"
 msgstr ""
 
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/894.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Bottom left"
 msgstr ""
 
-#: resources/build/730.js:3
-#: resources/build/894.js:1
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/894.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Side tab"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Dots"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Numbers"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Bar"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "None"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Message"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Chat"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Smile"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Star"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Pen"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Widget Position"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Progress Indicator"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Trigger Icon"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Builder"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Styling"
 msgstr ""
 
-#: resources/build/730.js:3
-msgid "Conflict detected — saved as draft instead of publishing."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Form published successfully."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Trashed form saved successfully."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Draft saved successfully."
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Back to forms"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Confirm"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Click to edit"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Trashed"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Keyboard shortcuts"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Save / Publish"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Undo"
-msgstr ""
-
-#: resources/build/730.js:3
-msgid "Redo"
-msgstr ""
-
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "Failed to save. Please try again."
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
+msgid "Conflict detected — saved as draft instead of publishing."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Form published successfully."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Trashed form saved successfully."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Draft saved successfully."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "You have unsaved changes. Are you sure you want to leave?"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Back to forms"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Confirm"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/265.js:1
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Cancel"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Click to edit"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Draft"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Published"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Trashed"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Save / Publish"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Undo"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Redo"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
 msgid "Publish"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
 msgid "More publish options"
 msgstr ""
 
-#: resources/build/730.js:3
-msgid "Inactive:"
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Save as Draft"
 msgstr ""
 
-#: resources/build/730.js:3
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Move to Trash"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+msgid "Paused:"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
 msgid "Conflict:"
 msgstr ""
 
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Short Text"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Long Text"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Email"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Radio"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Checkboxes"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Star Rating"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "Scale"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/446.js:1
+msgid "NPS"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Some Pro features are used in this form, so it is currently paused. Create a new form or reactivate AllFeedback Pro for this form to start working again."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Shortcode copied to clipboard."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to copy to clipboard."
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/474.js:1
+msgid "Copy shortcode"
+msgstr ""
+
+#: build/allfeedback/resources/build/26.js:3
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Unsaved changes"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Responses over time"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "responses · weekly"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No data available."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Desktop"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Mobile"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Tablet"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Device distribution"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Responses by device type"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No data yet."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Detractors"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Passives"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Promoters"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "NPS distribution"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Promoters % – Detractors %"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No NPS responses yet."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Positive"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Neutral"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Negative"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No response text."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Recent responses"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "shown · sorted by newest"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "View all"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No responses yet."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Completed"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Submitted"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Abandoned"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Started, dropped"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Not started"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Viewed only"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Session breakdown"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Completion · abandoned · drop-off"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Total"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "sessions"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No session data yet."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "All forms"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Failed to load analytics"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Something went wrong. Please try refreshing the page."
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Total feedback"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "vs. last week"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "total responses"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "of sessions submitted"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Avg. time"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "avg. completion time"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Abandonment rate"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "of started sessions"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Active surveys"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "new this week"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+#: build/allfeedback/resources/build/474.js:1
+msgid "published"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "No data yet"
+msgstr ""
+
+#: build/allfeedback/resources/build/155.js:1
+msgid "Analytics will appear here once your forms start receiving responses."
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+#: build/allfeedback/resources/build/434.js:1
+msgid "System Info"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "System info copied to clipboard."
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Copied!"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Copy System Info"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "WordPress Environment"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Home URL:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "WordPress Version:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "WordPress Multisite:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "WordPress Debug Mode:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Language:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Site URL:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Plugin Version:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "WordPress Memory Limit:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "WordPress CRON:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "External Object Cache:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Server Environment"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Server Info:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "PHP Version:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "PHP Post Max Size:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "PHP Time Limit:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "cURL Version:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Multibyte String:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "MySQL Version:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "Default Timezone:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "fsockopen/cURL:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "GZip:"
+msgstr ""
+
+#: build/allfeedback/resources/build/244.js:1
+msgid "DOMDocument:"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Dev Tools — Fake Data Generator"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Only visible when WP_DEBUG is enabled. Seeded data is tracked and can be cleared in bulk."
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Number of forms"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Responses per form"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+#, js-format
+msgid "Will insert %d forms × %d responses = %d total records."
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+#, js-format
+msgid "Created %1$d surveys · %2$d responses · %3$d sessions."
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Seeding failed."
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Generating…"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Generate fake data"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Are you sure?"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+#, js-format
+msgid "Deleted %1$d surveys · %2$d responses · %3$d sessions."
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Clear failed."
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Clearing…"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Yes, delete all"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Clear seeded data"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Quick Actions"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Reset Wizard"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Clear Logs"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "Reset Settings"
+msgstr ""
+
+#: build/allfeedback/resources/build/265.js:1
+msgid "→ Open Setup Wizard"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "All Feedback — Quick Tour"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Video coming soon"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "We are putting together a quick product tour. Check back shortly."
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Getting Started Guide"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Developer Reference"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Field Reference"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "WordPress.org Forum"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "AllFeedback Website"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Facebook"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "YouTube"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "X / Twitter"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Documentation"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Support"
+msgstr ""
+
+#: build/allfeedback/resources/build/331.js:1
+msgid "Community"
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "General"
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Advanced"
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/791.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "License"
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Settings saved successfully."
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Failed to save settings. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Settings navigation"
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Saving…"
+msgstr ""
+
+#: build/allfeedback/resources/build/374.js:1
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/576.js:1
+#: build/allfeedback/resources/build/894.js:1
+msgid "Save Changes"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Your Site"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Email preview"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Close preview"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Preview email"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Delivery"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "To email"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Admin notification emails will be sent to this address."
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "From name"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "The sender name that appears in the recipient's inbox."
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "From email"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "The sender address used when dispatching emails."
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Test email"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Send a test email"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "A test message will be sent to"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Set a \"To email\" address above to send a test."
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Sending…"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Sent!"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Failed"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Send test"
+msgstr ""
+
+#: build/allfeedback/resources/build/378.js:1
+msgid "Weekly digest"
+msgstr ""
+
+#: build/allfeedback/resources/build/434.js:1
+msgid "Logs"
+msgstr ""
+
+#: build/allfeedback/resources/build/434.js:1
+#: build/allfeedback/resources/build/778.js:6
+msgid "Import / Export"
+msgstr ""
+
+#: build/allfeedback/resources/build/434.js:1
+msgid "Dev Tools"
+msgstr ""
+
+#: build/allfeedback/resources/build/434.js:1
+msgid "Tools navigation"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "No answer provided"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#, js-format
+msgid "%d out of 10"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Comma-separated values"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Marked as read."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Marked as unread."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Response deleted."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Failed to delete response."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Response updated."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Failed to update response. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Response not found"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "This response may have been deleted or does not exist."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Back to Responses"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Delete this response?"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "This cannot be undone. The response will be permanently removed."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+#: build/allfeedback/resources/build/986.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Delete"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Leave without saving?"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "You have unsaved changes. They will be lost if you leave."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Leave"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Stay"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Back to responses"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "This form has no responses yet."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Failed to load responses for this form."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "No changes to save"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Save changes"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Mark as unread"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Mark as read"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Delete response"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Deleted question"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "No response data recorded."
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Hide unanswered optional fields"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#, js-format
+msgid "Show %d unanswered optional fields"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Details"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/474.js:1
+msgid "Status"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Read"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Unread"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Fields answered"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Device"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "IP Address"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Hide IP"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Show IP"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Page URL"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Previous"
+msgstr ""
+
+#: build/allfeedback/resources/build/446.js:1
+msgid "Showing most recent 100 responses"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Paused"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Archived"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Trash"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Create a new form"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "How would you like to get started?"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Start from scratch"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Build your form field by field from a blank canvas."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Choose a template"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Pick a ready-made survey to get up and running fast."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Browse templates"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Press"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Esc"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "to go back"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to create form. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Form permanently deleted."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to delete form. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Form moved to trash."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to trash form. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "draft"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#, js-format
+msgid "Form marked as %s."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to update form status. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Form restored to draft."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to restore form. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Selected forms restored to draft."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to restore some forms. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Form cloned successfully."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to clone form. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Some forms could not be deleted."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Selected forms permanently deleted."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to delete forms. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Some forms could not be moved to trash."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Selected forms moved to trash."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to trash forms. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Permanently delete form?"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "This action cannot be undone. All responses collected for this form will also be permanently deleted."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Permanently delete selected forms?"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "This action cannot be undone. All responses for the selected forms will also be permanently deleted."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Delete all"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Move selected forms to trash?"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "The selected forms will be moved to trash and hidden from this list."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Move to trash"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Move this live survey to trash?"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "It will stop showing to visitors right away."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Untitled Form"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Search forms…"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "All Status"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Add New Form"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "ID"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Form Name"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Created"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Actions"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Failed to load forms"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "There was a problem fetching your forms. Please try refreshing the page."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "No forms match your filters."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "No forms yet"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Try adjusting your search or status filter."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Create your first feedback form to start collecting responses."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Saved as draft — its target pages are already used by other forms. Open the form to see details."
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Edit"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "View analytics"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Restore"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Save as Published"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+msgid "Clone"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+#: build/allfeedback/resources/build/986.js:1
+msgid "Showing"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+#: build/allfeedback/resources/build/986.js:1
+msgid "of"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Rows per page"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "First page"
+msgstr ""
+
+#: build/allfeedback/resources/build/474.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Last page"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "User Privacy"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Disable User Details"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Disable storing the IP address and User Agent on all forms."
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Require consent"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Show a consent checkbox that visitors must tick before submitting any form."
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Consent text"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Privacy policy URL"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Linked from the consent text. Leave blank to use your site privacy policy page."
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Logging"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Enable logging"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Plugin Management"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Send anonymous usage data"
+msgstr ""
+
+#: build/allfeedback/resources/build/576.js:1
+msgid "Share counts and settings, never survey content or responses, to help us improve AllFeedback."
+msgstr ""
+
 #. translators: %d: number of surveys exported
-#: resources/build/778.js:2
+#: build/allfeedback/resources/build/778.js:2
 #, js-format
 msgid "%d survey exported."
 msgid_plural "%d surveys exported."
 msgstr[0] ""
 msgstr[1] ""
 
-#: resources/build/778.js:2
+#: build/allfeedback/resources/build/778.js:2
 msgid "Export failed. Please try again."
 msgstr ""
 
-#: resources/build/778.js:2
+#: build/allfeedback/resources/build/778.js:2
 msgid "Select surveys"
 msgstr ""
 
 #. translators: %d: number of selected surveys
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 #, js-format
 msgid "%d survey selected"
 msgid_plural "%d surveys selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Export Surveys"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Download one or more surveys as a JSON file, including their fields, settings and styling. Responses are not included."
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Loading surveys…"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "No surveys to export"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Search surveys…"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Search surveys"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "No surveys match your search."
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Select all results"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Select all"
 msgstr ""
 
-#: resources/build/778.js:3
-#: resources/build/778.js:5
+#: build/allfeedback/resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:5
 msgid "(Untitled)"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "Remove"
 msgstr ""
 
-#: resources/build/778.js:3
-#: resources/build/778.js:6
+#: build/allfeedback/resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:6
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Export"
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "This file is not valid JSON."
 msgstr ""
 
-#: resources/build/778.js:3
+#: build/allfeedback/resources/build/778.js:3
 msgid "This is not an AllFeedback export file, or it has no surveys."
 msgstr ""
 
 #. translators: %d: number of surveys imported
-#: resources/build/778.js:4
+#: build/allfeedback/resources/build/778.js:4
 #, js-format
 msgid "%d survey imported as a draft."
 msgid_plural "%d surveys imported as drafts."
@@ -2884,370 +2806,533 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: survey title, 2: reason
-#: resources/build/778.js:5
+#: build/allfeedback/resources/build/778.js:5
 #, js-format
 msgid "Skipped \"%1$s\": %2$s"
 msgstr ""
 
-#: resources/build/778.js:5
+#: build/allfeedback/resources/build/778.js:5
 msgid "Import failed. Please try again."
 msgstr ""
 
-#: resources/build/778.js:5
+#: build/allfeedback/resources/build/778.js:5
 msgid "Import Surveys"
 msgstr ""
 
-#: resources/build/778.js:5
+#: build/allfeedback/resources/build/778.js:5
 msgid "Upload a JSON file exported from AllFeedback. Each survey is added as a new draft."
 msgstr ""
 
-#: resources/build/778.js:5
+#: build/allfeedback/resources/build/778.js:5
 msgid "Select file"
 msgstr ""
 
 #. translators: %s: file size in KB
-#: resources/build/778.js:6
+#: build/allfeedback/resources/build/778.js:6
 #, js-format
 msgid "%s KB"
 msgstr ""
 
-#: resources/build/778.js:6
+#: build/allfeedback/resources/build/778.js:6
 msgid ".json files only"
 msgstr ""
 
-#: resources/build/778.js:6
+#: build/allfeedback/resources/build/778.js:6
 msgid "Import"
 msgstr ""
 
-#: resources/build/778.js:6
+#: build/allfeedback/resources/build/778.js:6
 msgid "Check the target pages if your survey has any, otherwise it may not show on the right pages."
 msgstr ""
 
-#: resources/build/894.js:1
+#: build/allfeedback/resources/build/791.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "PRO"
+msgstr ""
+
+#: build/allfeedback/resources/build/791.js:1
+msgid "A license key unlocks AllFeedback Pro features such as conditional logic, page exclusions and AI abilities. Install and activate AllFeedback Pro, then enter your license key here."
+msgstr ""
+
+#: build/allfeedback/resources/build/894.js:1
 msgid "Widget color"
 msgstr ""
 
-#: resources/build/894.js:1
+#: build/allfeedback/resources/build/894.js:1
 msgid "Position"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/904.js:1
+msgid "Failed to delete response. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+#, js-format
+msgid "%d response deleted."
+msgid_plural "%d responses deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/allfeedback/resources/build/904.js:1
+#, js-format
+msgid "%d response could not be deleted."
+msgid_plural "%d responses could not be deleted."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Failed to delete responses. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "response(s) could not be updated."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Failed to update responses. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Delete response?"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "This action cannot be undone. The response will be permanently removed."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Delete selected responses?"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "This action cannot be undone. The selected responses will be permanently removed."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Search responses…"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "All status"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Form"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Failed to load responses"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "There was a problem fetching responses. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "No responses match your filter"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Try a different search or status filter."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "No responses yet"
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "Responses will appear here once visitors submit forms."
+msgstr ""
+
+#: build/allfeedback/resources/build/904.js:1
+msgid "View"
+msgstr ""
+
+#: build/allfeedback/resources/build/986.js:1
 msgid "Fatal"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Error"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Warning"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Info"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Debug"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "No entries in this file."
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "No"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "entries in this file."
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "lines"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Show all"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "entries"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Download"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Failed to download log file."
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Activity Logs"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "files"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "All log files deleted."
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Failed to delete all log files."
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Confirm delete all?"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Delete All"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Refresh"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "No logs yet"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Logs will appear here once logging is enabled in "
 msgstr ""
 
-#: resources/build/986.js:1
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/986.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Settings → Advanced"
 msgstr ""
 
-#: resources/build/986.js:1
+#: build/allfeedback/resources/build/986.js:1
 msgid "Log file deleted."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Copy value"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Open color picker"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Could not load results. Please try again."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "All results already selected."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "No results found."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Type to search…"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Clear all"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Form not found"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "This form may have been deleted or the link is no longer valid."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Go to Forms"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "View All Forms"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Bulk actions"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "selected"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Clear selection"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Something went wrong"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Try again"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
+msgid "PRO feature. Upgrade to AllFeedback Pro to use this."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Condition"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Conditional logic"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Show or hide this question based on earlier answers."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Exclude pages and posts"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Show the survey on every page except the ones you pick."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "AI Abilities"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Let AI create draft surveys"
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
+msgid "Let AI tools connected to this site read, create and edit your surveys."
+msgstr ""
+
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Go back"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Close menu"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Open menu"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "You're all set!"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Your feedback widget is configured and ready to go. Open the editor to fine-tune your questions, or head to all your forms."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Open Editor"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Where to send notifications"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Your weekly digest summary will be sent to this address."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Enter a valid email address."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "The sender name shown in the recipient inbox."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "e.g. AllFeedback"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "e.g. noreply@yoursite.com"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "All feedback is stored on your server only — no data is shared with third parties. Consent banners and IP anonymization can be configured in"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Floating bubble"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Vertical anchor"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Brand color"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Widget position"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Live Preview"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "NPS Survey"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Measure how likely customers are to recommend you to others."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "General Feedback"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Collect open-ended thoughts, ratings, and suggestions from your audience."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Bug Report"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Let users flag technical issues quickly with structured, actionable reports."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Feature Request"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Capture ideas for new features and improvements directly from your users."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Product Feedback"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Uncover what users love and what to build next with targeted product questions."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Customer Research"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Learn more about your audience, their goals, and how they discovered you."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Welcome"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Style"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Launch"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "👋 Welcome to AllFeedback"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Pick a template to get started — every field, label, and setting can be changed in the builder."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Make it yours"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Pick a brand color and choose where the widget appears on your site."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Stay in the loop"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Set up where your weekly digest email gets delivered."
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Skip setup"
 msgstr ""
 
-#: resources/build/admin.js:1
+#: build/allfeedback/resources/build/admin.js:1
 msgid "Continue"
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "Could not load surveys."
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "Select a survey"
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "All Feedback Survey"
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "Select survey"
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "Only published surveys render on the frontend."
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "Loading preview…"
 msgstr ""
 
-#: resources/build/blocks.js:1
+#: build/allfeedback/resources/build/blocks.js:1
 msgid "Survey not found or no longer available."
 msgstr ""
