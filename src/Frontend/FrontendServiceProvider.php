@@ -45,7 +45,7 @@ class FrontendServiceProvider implements ServiceProvider {
 	use Hooks;
 
 	/**
-	 * admin-ajax action that returns fresh nonces and per-visitor survey data.
+	 * Admin-ajax action that returns fresh nonces and per-visitor survey data.
 	 *
 	 * @since 1.2.1
 	 */

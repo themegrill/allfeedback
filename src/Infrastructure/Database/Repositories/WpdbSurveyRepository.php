@@ -407,7 +407,7 @@ class WpdbSurveyRepository implements SurveyRepository {
 					__( 'Saved as draft — same pages already targeted by %s.', 'allfeedback' ),
 					implode( ', ', array_map( static fn( Survey $other ) => '"' . $other->getTitle() . '"', $published ) )
 				);
-				$ids    = $this->encodeIds( array_map( static fn( Survey $other ) => (int) $other->getId(), $published ) );
+				$ids = $this->encodeIds( array_map( static fn( Survey $other ) => (int) $other->getId(), $published ) );
 			}
 
 			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching

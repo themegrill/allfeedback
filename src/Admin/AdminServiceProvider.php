@@ -363,5 +363,4 @@ class AdminServiceProvider implements ServiceProvider {
 			})();'
 		);
 	}
-
 }
