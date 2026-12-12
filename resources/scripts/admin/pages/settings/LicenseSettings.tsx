@@ -1,7 +1,13 @@
+import {
+	ProChip,
+	proPricingUrl,
+	ProTooltip,
+} from '@/admin/components/ProUpsell';
+import { Tooltip } from '@/admin/components/Tooltip';
 import { EXTENSION_FILTERS } from '@/shared/extensions';
 import { applyFilters } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
-import { KeyRound, Lock } from 'lucide-react';
+import { KeyRound } from 'lucide-react';
 import type { ComponentType } from 'react';
 
 /**
@@ -33,10 +39,19 @@ const LicenseSettings = () => {
 				>
 					{__('License', 'allfeedback')}
 				</h3>
-				<span className="border-warning/30 bg-warning-subtle text-warning-foreground inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-none font-semibold">
-					<Lock className="size-[11px]" aria-hidden="true" />
-					{__('PRO', 'allfeedback')}
-				</span>
+				<Tooltip
+					content={
+						<ProTooltip
+							href={proPricingUrl('license-settings', 'license-upsell')}
+						/>
+					}
+				>
+					<span className="inline-flex">
+						<ProChip
+							href={proPricingUrl('license-settings', 'license-upsell')}
+						/>
+					</span>
+				</Tooltip>
 			</div>
 			<p className="text-muted-foreground p-6 text-base">
 				{__(

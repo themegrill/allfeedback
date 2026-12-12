@@ -4,41 +4,37 @@
  * no add-on registered a real extension with the same name, so AllFeedback
  * Pro's own (licensed or locked) versions always win.
  */
+import {
+	PRO_MESSAGE,
+	ProChip,
+	proPricingUrl,
+	ProTooltip,
+} from '@/admin/components/ProUpsell';
 import { Tooltip } from '@/admin/components/Tooltip';
 import { Switch } from '@/components/ui/switch';
 import { EXTENSION_FILTERS } from '@/shared/extensions';
 import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
-import { Download, Lock } from 'lucide-react';
+import { Download } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ResponsesActionProps } from './pages/responses/actions';
-
-const PRO_MESSAGE = __(
-	'PRO feature. Upgrade to AllFeedback Pro to use this.',
-	'allfeedback',
-);
 
 // Runs after add-ons (default priority 10), so it can see what they added.
 const PRIORITY = 999;
 
-const ProChip = ({ label }: { label?: string }) => (
-	<span className="border-warning/30 bg-warning-subtle text-warning-foreground inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-none font-semibold whitespace-nowrap">
-		<Lock className="size-[11px]" aria-hidden="true" />
-		{label ?? __('PRO', 'allfeedback')}
-	</span>
-);
-
-/** A greyed-out row for a Pro feature, with the upgrade message on hover. */
+/** A greyed-out row for a Pro feature, with the upgrade message and link on hover. */
 const LockedRow = ({
 	title,
 	description,
 	control,
+	href,
 }: {
 	title: string;
 	description: string;
 	control?: ReactNode;
+	href: string;
 }) => (
-	<Tooltip content={PRO_MESSAGE}>
+	<Tooltip content={<ProTooltip href={href} />}>
 		<div
 			tabIndex={0}
 			role="note"
@@ -56,7 +52,7 @@ const LockedRow = ({
 			{control && (
 				<div className="pointer-events-none pt-0.5 opacity-60">{control}</div>
 			)}
-			<ProChip />
+			<ProChip href={href} />
 		</div>
 	</Tooltip>
 );
@@ -77,18 +73,6 @@ addFilter(
 	'allfeedback/pro-placeholder/conditional-logic',
 	addUnlessPresent('conditional-logic', {
 		name: 'conditional-logic',
-		// On every question header, so the lock shows while collapsed too.
-		HeaderBadge: () => (
-			<Tooltip content={PRO_MESSAGE}>
-				<span
-					tabIndex={0}
-					aria-label={PRO_MESSAGE}
-					className="inline-flex cursor-not-allowed"
-				>
-					<ProChip label={__('Condition', 'allfeedback')} />
-				</span>
-			</Tooltip>
-		),
 		Panel: () => (
 			<div className="mt-3">
 				<LockedRow
@@ -98,6 +82,7 @@ addFilter(
 						'allfeedback',
 					)}
 					control={<Switch checked={false} disabled />}
+					href={proPricingUrl('survey-builder', 'conditional-logic-upsell')}
 				/>
 			</div>
 		),
@@ -118,6 +103,7 @@ addFilter(
 					'Show the survey on every page except the ones you pick.',
 					'allfeedback',
 				)}
+				href={proPricingUrl('survey-targeting', 'page-exclusions-upsell')}
 			/>
 		),
 	}),
@@ -139,6 +125,7 @@ addFilter(
 					'allfeedback',
 				)}
 				control={<Switch checked={false} disabled />}
+				href={proPricingUrl('advanced-settings', 'ai-abilities-upsell')}
 			/>
 		),
 	}),
@@ -146,8 +133,10 @@ addFilter(
 );
 
 // Responses → Export (toolbar and bulk bar).
+const EXPORT_PRICING_URL = proPricingUrl('responses', 'export-upsell');
+
 const LockedExport = ({ placement }: ResponsesActionProps) => (
-	<Tooltip content={PRO_MESSAGE}>
+	<Tooltip content={<ProTooltip href={EXPORT_PRICING_URL} />}>
 		<span
 			tabIndex={0}
 			role="note"
@@ -162,7 +151,7 @@ const LockedExport = ({ placement }: ResponsesActionProps) => (
 				<Download className="size-3.5" aria-hidden="true" />
 				{__('Export', 'allfeedback')}
 			</span>
-			<ProChip />
+			<ProChip href={EXPORT_PRICING_URL} />
 		</span>
 	</Tooltip>
 );
