@@ -8,7 +8,10 @@
 
 declare(strict_types=1);
 
-defined( 'ABSPATH' ) || exit;
+// Return, not exit: Composer autoloads this file, and exit would kill tools like PHPCS.
+if ( ! defined( 'ABSPATH' ) ) {
+	return;
+}
 
 use AllFeedback\Core\Settings\SettingsManager;
 use AllFeedback\Plugin;
