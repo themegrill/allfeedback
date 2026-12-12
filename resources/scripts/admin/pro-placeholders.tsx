@@ -11,7 +11,6 @@ import { addFilter } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
 import { Lock } from 'lucide-react';
 import type { ReactNode } from 'react';
-import type { FormSettings } from './pages/forms/builder/types';
 
 const PRO_MESSAGE = __(
 	'PRO feature. Upgrade to AllFeedback Pro to use this.',
@@ -21,10 +20,10 @@ const PRO_MESSAGE = __(
 // Runs after add-ons (default priority 10), so it can see what they added.
 const PRIORITY = 999;
 
-const ProChip = () => (
+const ProChip = ({ label }: { label?: string }) => (
 	<span className="border-warning/30 bg-warning-subtle text-warning-foreground inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] leading-none font-semibold whitespace-nowrap">
 		<Lock className="size-[11px]" aria-hidden="true" />
-		{__('PRO', 'allfeedback')}
+		{label ?? __('PRO', 'allfeedback')}
 	</span>
 );
 
@@ -77,6 +76,18 @@ addFilter(
 	'allfeedback/pro-placeholder/conditional-logic',
 	addUnlessPresent('conditional-logic', {
 		name: 'conditional-logic',
+		// On every question header, so the lock shows while collapsed too.
+		HeaderBadge: () => (
+			<Tooltip content={PRO_MESSAGE}>
+				<span
+					tabIndex={0}
+					aria-label={PRO_MESSAGE}
+					className="inline-flex cursor-not-allowed"
+				>
+					<ProChip label={__('Condition', 'allfeedback')} />
+				</span>
+			</Tooltip>
+		),
 		Panel: () => (
 			<div className="mt-3">
 				<LockedRow
@@ -93,22 +104,21 @@ addFilter(
 	PRIORITY,
 );
 
-// Survey settings → Targeting → Page exclusions (only with "All pages").
+// Survey settings → Targeting → Page exclusions.
 addFilter(
 	EXTENSION_FILTERS.targetingExtensions,
 	'allfeedback/pro-placeholder/page-exclusions',
 	addUnlessPresent('page-exclusions', {
 		name: 'page-exclusions',
-		Panel: ({ settings }: { settings: FormSettings }) =>
-			settings.targetPages === 'all' ? (
-				<LockedRow
-					title={__('Exclude pages and posts', 'allfeedback')}
-					description={__(
-						'Show the survey on every page except the ones you pick.',
-						'allfeedback',
-					)}
-				/>
-			) : null,
+		Panel: () => (
+			<LockedRow
+				title={__('Exclude pages and posts', 'allfeedback')}
+				description={__(
+					'Show the survey on every page except the ones you pick.',
+					'allfeedback',
+				)}
+			/>
+		),
 	}),
 	PRIORITY,
 );
