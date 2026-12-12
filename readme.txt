@@ -113,6 +113,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 * Fix - Number fields in survey settings could not be cleared with Backspace.
 * Fix - Trashing a survey could fail on sites that block DELETE requests, and the error did not say why.
 * Fix - A draft survey kept saying another survey targeted the same pages after that survey was trashed or deleted.
+* Fix - Publishing a survey on a page that another survey excludes was blocked as a conflict.
 * Tweak - Ask for confirmation before trashing a published survey.
 
 = 1.2.0 - 2026-12-10 =
