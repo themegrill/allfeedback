@@ -1,4 +1,4 @@
-=== AllFeedback ===
+=== AllFeedback – NPS Surveys & Customer Feedback Widget ===
 Contributors:      themegrill
 Tags:              feedback, surveys, nps, customer-feedback, survey-form
 Requires at least: 6.5
