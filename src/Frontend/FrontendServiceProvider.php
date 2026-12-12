@@ -415,6 +415,8 @@ class FrontendServiceProvider implements ServiceProvider {
 			$reshow_after_days = (int) ceil( (float) $form['dismiss_wait_value'] * ( $day_multiplier[ $form['dismiss_wait_unit'] ] ?? 1 ) );
 		}
 
+		$widget_label = $form['widget_label'] ?? $form['widgetLabel'] ?? $styling['widget_label'] ?? '';
+
 		$overrides = [
 			'trigger'           => $trigger,
 			'delay'             => $delay,
@@ -425,7 +427,7 @@ class FrontendServiceProvider implements ServiceProvider {
 			'reshow_after_days' => $reshow_after_days,
 			'widget_position'   => ( isset( $styling['widget_position'] ) && $styling['widget_position'] !== '' ) ? (string) $styling['widget_position'] : null,
 			'widget_icon'       => ( isset( $styling['widget_icon'] ) && $styling['widget_icon'] !== '' ) ? (string) $styling['widget_icon'] : null,
-			'widget_label'      => ( isset( $styling['widget_label'] ) && $styling['widget_label'] !== '' ) ? (string) $styling['widget_label'] : null,
+			'widget_label'      => ( is_string( $widget_label ) && $widget_label !== '' ) ? $widget_label : null,
 			'widget_color'      => ( isset( $styling['widget_color'] ) && $styling['widget_color'] !== '' ) ? (string) $styling['widget_color'] : null,
 			'trigger_icon'      => isset( $form['triggerIcon'] ) ? (string) $form['triggerIcon'] : null,
 			'auto_open'         => isset( $form['auto_open'] ) ? (bool) $form['auto_open'] : null,
