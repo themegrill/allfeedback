@@ -133,7 +133,7 @@ addFilter(
 		title: __('AI Abilities', 'allfeedback'),
 		Component: () => (
 			<LockedRow
-				title={__('Let AI create and publish surveys', 'allfeedback')}
+				title={__('Let AI create draft surveys', 'allfeedback')}
 				description={__(
 					'Let AI tools connected to this site read, create and edit your surveys.',
 					'allfeedback',
