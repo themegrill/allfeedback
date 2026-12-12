@@ -114,10 +114,12 @@ class AdminServiceProvider implements ServiceProvider {
 			. '</svg>'
 		);
 
+		$capability = allfeedback_required_capability();
+
 		add_menu_page(
 			page_title: __( 'All Feedback', 'allfeedback' ),
 			menu_title: __( 'AllFeedback', 'allfeedback' ),
-			capability: 'manage_options',
+			capability: $capability,
 			menu_slug:  self::MENU_SLUG,
 			callback:   $mount_point,
 			icon_url:   $menu_icon,
@@ -128,7 +130,7 @@ class AdminServiceProvider implements ServiceProvider {
 			parent_slug: self::MENU_SLUG,
 			page_title:  __( 'Analytics', 'allfeedback' ),
 			menu_title:  __( 'Analytics', 'allfeedback' ),
-			capability:  'manage_options',
+			capability:  $capability,
 			menu_slug:   self::MENU_SLUG . '#/analytics',
 			callback:    $mount_point,
 		);
@@ -137,7 +139,7 @@ class AdminServiceProvider implements ServiceProvider {
 			parent_slug: self::MENU_SLUG,
 			page_title:  __( 'All Forms', 'allfeedback' ),
 			menu_title:  __( 'All Forms', 'allfeedback' ),
-			capability:  'manage_options',
+			capability:  $capability,
 			menu_slug:   self::MENU_SLUG . '#/forms',
 			callback:    $mount_point,
 		);
@@ -156,7 +158,7 @@ class AdminServiceProvider implements ServiceProvider {
 			parent_slug: self::MENU_SLUG,
 			page_title:  __( 'Responses', 'allfeedback' ),
 			menu_title:  $responses_title,
-			capability:  'manage_options',
+			capability:  $capability,
 			menu_slug:   self::MENU_SLUG . '#/responses',
 			callback:    $mount_point,
 		);
@@ -165,7 +167,7 @@ class AdminServiceProvider implements ServiceProvider {
 			parent_slug: self::MENU_SLUG,
 			page_title:  __( 'Settings', 'allfeedback' ),
 			menu_title:  __( 'Settings', 'allfeedback' ),
-			capability:  'manage_options',
+			capability:  $capability,
 			menu_slug:   self::MENU_SLUG . '#/settings',
 			callback:    $mount_point,
 		);
@@ -174,7 +176,7 @@ class AdminServiceProvider implements ServiceProvider {
 			parent_slug: self::MENU_SLUG,
 			page_title:  __( 'Tools', 'allfeedback' ),
 			menu_title:  __( 'Tools', 'allfeedback' ),
-			capability:  'manage_options',
+			capability:  $capability,
 			menu_slug:   self::MENU_SLUG . '#/tools',
 			callback:    $mount_point,
 		);
@@ -183,7 +185,7 @@ class AdminServiceProvider implements ServiceProvider {
 			parent_slug: self::MENU_SLUG,
 			page_title:  __( 'About', 'allfeedback' ),
 			menu_title:  __( 'About', 'allfeedback' ),
-			capability:  'manage_options',
+			capability:  $capability,
 			menu_slug:   self::MENU_SLUG . '#/about',
 			callback:    $mount_point,
 		);
@@ -202,7 +204,7 @@ class AdminServiceProvider implements ServiceProvider {
 			return;
 		}
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( allfeedback_required_capability() ) ) {
 			return;
 		}
 

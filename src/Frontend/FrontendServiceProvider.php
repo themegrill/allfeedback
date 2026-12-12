@@ -142,7 +142,7 @@ class FrontendServiceProvider implements ServiceProvider {
 				'nonce'        => wp_create_nonce( 'wp_rest' ),
 				'submitNonce'  => wp_create_nonce( SubmitController::NONCE_ACTION ),
 				'is_logged_in' => $is_logged_in,
-				'can_manage'   => current_user_can( 'manage_options' ),
+				'can_manage'   => current_user_can( allfeedback_required_capability() ),
 				'surveys'      => (object) $surveys,
 			]
 		);

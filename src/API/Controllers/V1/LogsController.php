@@ -32,7 +32,7 @@ use AllFeedback\Support\Logger;
  * ── Log file identity ─────────────────────────────────────────────────────
  *
  * Each log file is identified by its stem without the .log extension.
- * Example: file "allfeedback-2026-04-13.log" → id "allfeedback-2026-04-13".
+ * Example: file "allfeedback-2026-04-13-{secret}.log" → id "allfeedback-2026-04-13-{secret}".
  *
  * The id is URL-safe (lowercase, hyphens) so no encoding is needed.
  *

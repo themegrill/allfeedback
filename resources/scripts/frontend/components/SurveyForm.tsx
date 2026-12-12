@@ -49,6 +49,8 @@ export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitte
 	const [ consentError, setConsentError ] = useState( '' );
 	// Set when the visitor presses Next on what turns out to be the final page (e.g. an optional question left blank).
 	const [ lastConfirmed, setLastConfirmed ] = useState( false );
+	// Honeypot: hidden from people, so only bots fill it in.
+	const honeypotRef = useRef<HTMLInputElement>( null );
 
 	const hasStartedRef = useRef( false );
 
@@ -153,6 +155,7 @@ export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitte
 					device_type:   getDeviceType(),
 					...( score !== undefined && ! Number.isNaN( score ) ? { score } : {} ),
 					...( sessionId ? { session_id: sessionId } : {} ),
+					...( honeypotRef.current?.value ? { hp: honeypotRef.current.value } : {} ),
 					...( requireConsent ? { consent_given: consent } : {} ),
 				} ),
 			} ) );
@@ -166,6 +169,16 @@ export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitte
 
 	return (
 		<div className="allfb-form-wrapper" onKeyDown={ handleKeyDown }>
+			<input
+				ref={ honeypotRef }
+				type="text"
+				name="allfb_website"
+				defaultValue=""
+				tabIndex={ -1 }
+				autoComplete="off"
+				aria-hidden="true"
+				style={ { position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 } }
+			/>
 			{ totalSteps > 1 && ss.progressIndicator !== 'none' && (
 				<div className={ `allfb-steps${ ss.progressIndicator === 'bar' ? ' allfb-steps--bar' : '' }` }>
 					{ ss.progressIndicator === 'dots' && (

@@ -107,6 +107,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 = 1.3.0 - 2026-12-12 =
 * Add - Optional anonymous usage data in Settings → Advanced, off by default on free-only sites. It never includes survey content or responses.
 * Add - License tab in Settings, used by AllFeedback Pro.
+* Fix - Security hardening.
 
 = 1.2.0 - 2026-12-10 =
 * Add - Open automatically toggle so a survey can start minimized until the visitor clicks the launcher.

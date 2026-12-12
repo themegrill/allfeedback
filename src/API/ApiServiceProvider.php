@@ -119,7 +119,7 @@ class ApiServiceProvider implements ServiceProvider {
 			ContentSearchController::class, // /content-search
 			AboutController::class,         // /about/video
 			LogsController::class,          // /logs
-			DevToolsController::class,      // /dev-tools (WP_DEBUG only)
+			DevToolsController::class,      // /dev-tools (WP_DEBUG only; left out of the release zip, autowired in development)
 		];
 
 		foreach ( $controllers as $class ) {

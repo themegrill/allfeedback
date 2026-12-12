@@ -22,10 +22,11 @@ use AllFeedback\Core\Settings\SettingsManager;
  * ── Storage ───────────────────────────────────────────────────────────────
  *
  * One log file per day, stored in the WordPress uploads directory:
- *   {uploads}/allfeedback/logs/allfeedback-{Y-m-d}.log
+ *   {uploads}/allfeedback/logs/allfeedback-{Y-m-d}-{secret}.log
  *
- * The directory is created on plugin activation (CoreServiceProvider).
- * Direct file access is blocked by .htaccess (deny from all) and index.php.
+ * {secret} is random and stored once in an option, so file names can't be
+ * guessed on servers that ignore .htaccess (e.g. Nginx). The directory also
+ * gets an .htaccess (Apache 2.2 and 2.4 syntax) and an index.php.
  * Log content is served exclusively through GET /allfeedback/v1/logs/{id}.
  *
  * ── Settings ──────────────────────────────────────────────────────────────
@@ -35,8 +36,8 @@ use AllFeedback\Core\Settings\SettingsManager;
  *   level          — minimum severity: error | warning | info | debug
  *   retention_days — files older than N days are pruned on each write
  *
- * FATAL errors are always captured regardless of the enabled setting.
- * A fatal inside the plugin should always be visible in the log viewer.
+ * FATAL errors from the plugin are captured whenever logging is enabled,
+ * whatever the level setting.
  *
  * ── Entry format ──────────────────────────────────────────────────────────
  *
@@ -71,6 +72,30 @@ class Logger {
 		'warning' => 400,
 		'error'   => 500,
 	];
+
+	/**
+	 * Option holding the random part of log file names.
+	 *
+	 * @var string
+	 * @since 1.3.0
+	 */
+	private const SECRET_OPTION = 'allfeedback_log_secret';
+
+	/**
+	 * Rules written to the log directory's .htaccess.
+	 *
+	 * @var string
+	 * @since 1.3.0
+	 */
+	private const HTACCESS = "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tDeny from all\n</IfModule>\n";
+
+	/**
+	 * Whether ensureDirectory() already ran in this request.
+	 *
+	 * @var bool
+	 * @since 1.3.0
+	 */
+	private bool $directory_ready = false;
 
 	/**
 	 * PHP error types that are considered fatal and always logged.
@@ -153,8 +178,7 @@ class Logger {
 	 * Register a PHP shutdown function that captures fatal errors.
 	 *
 	 * Must be called once from CoreServiceProvider::boot(). Fatals are
-	 * written unconditionally — the enabled setting does not apply because
-	 * a crash inside the plugin should always appear in the log viewer.
+	 * written only when logging is enabled, whatever the level setting.
 	 *
 	 * Only errors whose file path contains the plugin directory are captured —
 	 * fatals from WordPress core or other plugins are not our responsibility.
@@ -220,9 +244,10 @@ class Logger {
 		}
 
 		$htaccess = $dir . '/.htaccess';
-		if ( ! file_exists( $htaccess ) ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		if ( ! file_exists( $htaccess ) || file_get_contents( $htaccess ) !== self::HTACCESS ) {
 			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			file_put_contents( $htaccess, "deny from all\n" );
+			file_put_contents( $htaccess, self::HTACCESS );
 		}
 
 		$index = $dir . '/index.php';
@@ -231,7 +256,45 @@ class Logger {
 			file_put_contents( $index, "<?php\n// Silence is golden.\n" );
 		}
 
+		$this->renameGuessableLogs();
+		$this->directory_ready = true;
+
 		return wp_is_writable( $dir );
+	}
+
+	/**
+	 * Random part of log file names, created on first use.
+	 *
+	 * @return string Lowercase hex, so file IDs still match the logs REST route.
+	 * @since  1.3.0
+	 */
+	private function secret(): string {
+		$secret = (string) get_option( self::SECRET_OPTION, '' );
+
+		if ( preg_match( '/^[a-f0-9]{32}$/', $secret ) !== 1 ) {
+			$secret = bin2hex( random_bytes( 16 ) );
+			update_option( self::SECRET_OPTION, $secret, false );
+		}
+
+		return $secret;
+	}
+
+	/**
+	 * Add the secret to log files written before 1.3.0 (allfeedback-{Y-m-d}.log).
+	 *
+	 * @return void
+	 * @since  1.3.0
+	 */
+	private function renameGuessableLogs(): void {
+		$files = glob( $this->logDir() . '/allfeedback-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log' );
+
+		foreach ( is_array( $files ) ? $files : [] as $file ) {
+			$target = substr( $file, 0, -4 ) . '-' . $this->secret() . '.log';
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+			if ( file_exists( $target ) || ! @rename( $file, $target ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+				wp_delete_file( $file );
+			}
+		}
 	}
 
 	/**
@@ -263,7 +326,7 @@ class Logger {
 	 * @since  1.0.0
 	 */
 	private function currentLogFile(): string {
-		return $this->logDir() . '/allfeedback-' . gmdate( 'Y-m-d' ) . '.log';
+		return $this->logDir() . '/allfeedback-' . gmdate( 'Y-m-d' ) . '-' . $this->secret() . '.log';
 	}
 
 	/**
@@ -306,7 +369,7 @@ class Logger {
 	}
 
 	/**
-	 * Write a FATAL entry unconditionally — bypasses the enabled setting.
+	 * Write a FATAL entry when logging is enabled, whatever the level setting.
 	 *
 	 * Used exclusively by the shutdown handler. Does not prune old logs
 	 * because shutdown functions run after normal PHP execution has ended
@@ -318,6 +381,10 @@ class Logger {
 	 * @since  1.0.0
 	 */
 	private function writeFatal( string $message, array $context ): void {
+		if ( ! $this->isEnabled() ) {
+			return;
+		}
+
 		$this->write( 'fatal', $message, $context );
 	}
 
@@ -333,9 +400,7 @@ class Logger {
 	 * @since  1.0.0
 	 */
 	private function write( string $level, string $message, array $context ): void {
-		$dir = $this->logDir();
-
-		if ( ! wp_mkdir_p( $dir ) ) {
+		if ( ! $this->directory_ready && ! $this->ensureDirectory() ) {
 			return;
 		}
 
