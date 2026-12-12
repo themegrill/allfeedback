@@ -108,6 +108,11 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 * Add - Optional anonymous usage data in Settings → Advanced, off by default on free-only sites. It never includes survey content or responses.
 * Add - License tab in Settings, used by AllFeedback Pro.
 * Fix - Security hardening.
+* Fix - Responses count in All Forms did not go down after bulk-deleting responses.
+* Fix - Widget label set in the builder did not show on the live widget.
+* Fix - Number fields in survey settings could not be cleared with Backspace.
+* Fix - Trashing a survey could fail on sites that block DELETE requests, and the error did not say why.
+* Tweak - Ask for confirmation before trashing a published survey.
 
 = 1.2.0 - 2026-12-10 =
 * Add - Open automatically toggle so a survey can start minimized until the visitor clicks the launcher.
