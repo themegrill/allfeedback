@@ -82,6 +82,14 @@ class Logger {
 	private const SECRET_OPTION = 'allfeedback_log_secret';
 
 	/**
+	 * Option set once no log file with a guessable name is left.
+	 *
+	 * @var string
+	 * @since 1.3.0
+	 */
+	private const HARDENED_OPTION = 'allfeedback_logs_hardened';
+
+	/**
 	 * Rules written to the log directory's .htaccess.
 	 *
 	 * @var string
@@ -265,14 +273,15 @@ class Logger {
 	/**
 	 * Apply log hardening on sites upgraded from before 1.3.0.
 	 *
-	 * Runs on admin_init. Once the secret exists, older files have been renamed,
-	 * so this does nothing more than one option read.
+	 * Runs on admin_init and retries until no file with a guessable name is
+	 * left (a rename can fail, e.g. on read-only storage). After that it does
+	 * nothing more than one option read.
 	 *
 	 * @return void
 	 * @since  1.3.0
 	 */
 	public function maybeUpgrade(): void {
-		if ( get_option( self::SECRET_OPTION, '' ) === '' && is_dir( $this->logDir() ) ) {
+		if ( get_option( self::HARDENED_OPTION ) !== '1' && is_dir( $this->logDir() ) ) {
 			$this->ensureDirectory();
 		}
 	}
@@ -301,7 +310,8 @@ class Logger {
 	 * @since  1.3.0
 	 */
 	private function renameGuessableLogs(): void {
-		$files = glob( $this->logDir() . '/allfeedback-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log' );
+		$pattern = $this->logDir() . '/allfeedback-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].log';
+		$files   = glob( $pattern );
 
 		foreach ( is_array( $files ) ? $files : [] as $file ) {
 			$target = substr( $file, 0, -4 ) . '-' . $this->secret() . '.log';
@@ -320,6 +330,10 @@ class Logger {
 			if ( $old !== false && file_put_contents( $target, $old, FILE_APPEND | LOCK_EX ) !== false ) {
 				wp_delete_file( $file );
 			}
+		}
+
+		if ( glob( $pattern ) === [] ) {
+			update_option( self::HARDENED_OPTION, '1' );
 		}
 	}
 

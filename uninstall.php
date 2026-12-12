@@ -46,6 +46,7 @@ $allfeedback_options = [
 	'allfeedback_rewrite_version',
 	'allfeedback_wizard_status',
 	'allfeedback_log_secret',
+	'allfeedback_logs_hardened',
 ];
 
 foreach ( $allfeedback_options as $allfeedback_option ) {
