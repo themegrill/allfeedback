@@ -676,9 +676,9 @@ class DevToolsController extends RestController {
 
 			// Responses — build placeholder templates and a flat values array, then
 			// pass everything through a single $wpdb->prepare() call per batch.
-			$batch              = 500;
-			$resp_placeholders  = [];
-			$resp_values        = [];
+			$batch             = 500;
+			$resp_placeholders = [];
+			$resp_values       = [];
 
 			$flush_responses = static function () use ( &$resp_placeholders, &$resp_values, &$total_responses, $wpdb ) {
 				if ( empty( $resp_placeholders ) ) {
@@ -689,23 +689,23 @@ class DevToolsController extends RestController {
 					$wpdb->prepare(
 						"INSERT INTO {$wpdb->prefix}af_responses
 							(survey_id, response_data, score, device_type, ip_hash, ip_address, is_read, created_at)
-						 VALUES " . implode( ',', $resp_placeholders ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+						 VALUES " . implode( ',', $resp_placeholders ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are built in the implode.
 						...$resp_values
 					)
 				);
-				$total_responses   += count( $resp_placeholders );
-				$resp_placeholders  = [];
-				$resp_values        = [];
+				$total_responses  += count( $resp_placeholders );
+				$resp_placeholders = [];
+				$resp_values       = [];
 			};
 
 			for ( $j = 0; $j < $per_survey; $j++ ) {
 				[ $data, $score ] = self::fakeResponseData( $config );
-				$device    = self::DEVICES[ array_rand( self::DEVICES ) ];
-				$is_read   = wp_rand( 0, 1 );
-				$days_ago  = wp_rand( 0, 730 );
-				$created   = gmdate( 'Y-m-d H:i:s', strtotime( "-{$days_ago} days" ) );
-				$ip        = wp_rand( 1, 255 ) . '.' . wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 );
-				$ip_hash   = hash( 'sha256', $ip );
+				$device           = self::DEVICES[ array_rand( self::DEVICES ) ];
+				$is_read          = wp_rand( 0, 1 );
+				$days_ago         = wp_rand( 0, 730 );
+				$created          = gmdate( 'Y-m-d H:i:s', strtotime( "-{$days_ago} days" ) );
+				$ip               = wp_rand( 1, 255 ) . '.' . wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 ) . '.' . wp_rand( 0, 255 );
+				$ip_hash          = hash( 'sha256', $ip );
 
 				if ( $score !== null ) {
 					$resp_placeholders[] = '(%d,%s,%d,%s,%s,%s,%d,%s)';
@@ -755,22 +755,22 @@ class DevToolsController extends RestController {
 					$wpdb->prepare(
 						"INSERT INTO {$wpdb->prefix}af_survey_sessions
 							(survey_id, session_id, guest_id, status, started_at, submitted_at, abandoned_at, last_active_at, created_at)
-						 VALUES " . implode( ',', $sess_placeholders ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+						 VALUES " . implode( ',', $sess_placeholders ), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholders are built in the implode.
 						...$sess_values
 					)
 				);
-				$total_sessions    += count( $sess_placeholders );
-				$sess_placeholders  = [];
-				$sess_values        = [];
+				$total_sessions   += count( $sess_placeholders );
+				$sess_placeholders = [];
+				$sess_values       = [];
 			};
 
 			// Submitted sessions.
 			for ( $j = 0; $j < $n_submitted; $j++ ) {
-				$days_ago          = wp_rand( 0, 730 );
-				$ts                = strtotime( "-{$days_ago} days" );
-				$created           = gmdate( 'Y-m-d H:i:s', $ts );
-				$started           = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 5, 60 ) );
-				$submitted         = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 90, 600 ) );
+				$days_ago            = wp_rand( 0, 730 );
+				$ts                  = strtotime( "-{$days_ago} days" );
+				$created             = gmdate( 'Y-m-d H:i:s', $ts );
+				$started             = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 5, 60 ) );
+				$submitted           = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 90, 600 ) );
 				$sess_placeholders[] = "(%d,%s,%s,'submitted',%s,%s,NULL,%s,%s)";
 				array_push( $sess_values, $survey_id, self::uuid(), self::uuid(), $started, $submitted, $submitted, $created );
 				if ( count( $sess_placeholders ) >= $batch ) {
@@ -780,11 +780,11 @@ class DevToolsController extends RestController {
 
 			// Abandoned sessions.
 			for ( $j = 0; $j < $n_abandoned; $j++ ) {
-				$days_ago          = wp_rand( 0, 730 );
-				$ts                = strtotime( "-{$days_ago} days" );
-				$created           = gmdate( 'Y-m-d H:i:s', $ts );
-				$started           = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 5, 60 ) );
-				$abandoned         = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 15, 120 ) );
+				$days_ago            = wp_rand( 0, 730 );
+				$ts                  = strtotime( "-{$days_ago} days" );
+				$created             = gmdate( 'Y-m-d H:i:s', $ts );
+				$started             = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 5, 60 ) );
+				$abandoned           = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 15, 120 ) );
 				$sess_placeholders[] = "(%d,%s,%s,'started',%s,NULL,%s,%s,%s)";
 				array_push( $sess_values, $survey_id, self::uuid(), self::uuid(), $started, $abandoned, $abandoned, $created );
 				if ( count( $sess_placeholders ) >= $batch ) {
@@ -794,10 +794,10 @@ class DevToolsController extends RestController {
 
 			// Viewed-only sessions.
 			for ( $j = 0; $j < $n_viewed; $j++ ) {
-				$days_ago          = wp_rand( 0, 730 );
-				$ts                = strtotime( "-{$days_ago} days" );
-				$created           = gmdate( 'Y-m-d H:i:s', $ts );
-				$last_active       = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 3, 30 ) );
+				$days_ago            = wp_rand( 0, 730 );
+				$ts                  = strtotime( "-{$days_ago} days" );
+				$created             = gmdate( 'Y-m-d H:i:s', $ts );
+				$last_active         = gmdate( 'Y-m-d H:i:s', $ts + wp_rand( 3, 30 ) );
 				$sess_placeholders[] = "(%d,%s,%s,'viewed',NULL,NULL,NULL,%s,%s)";
 				array_push( $sess_values, $survey_id, self::uuid(), self::uuid(), $last_active, $created );
 				if ( count( $sess_placeholders ) >= $batch ) {

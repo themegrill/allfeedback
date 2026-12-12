@@ -36,6 +36,7 @@ class SubmitResponseService {
 	 *
 	 * @param  SurveyRepository   $survey_repository   Reads survey aggregates.
 	 * @param  ResponseRepository $response_repository Persists response aggregates.
+	 * @param  SettingsManager    $settings_manager    Reads plugin settings.
 	 * @since  1.0.0
 	 */
 	public function __construct(

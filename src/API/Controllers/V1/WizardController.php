@@ -333,7 +333,10 @@ class WizardController extends RestController {
 							'type'     => 'star_rating',
 							'label'    => 'How would you rate your overall experience?',
 							'required' => true,
-							'settings' => [ 'starScale' => 'star', 'starRange' => 5 ],
+							'settings' => [
+								'starScale' => 'star',
+								'starRange' => 5,
+							],
 						],
 						[
 							'id'       => 'gf-f2',
