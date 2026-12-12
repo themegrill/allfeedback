@@ -159,7 +159,14 @@ class WpdbSurveyRepository implements SurveyRepository {
 	 */
 	public function delete( int $id ): bool {
 		global $wpdb;
-		return $wpdb->delete( $this->table, [ 'id' => $id ], [ '%d' ] ) !== false;
+
+		$deleted = $wpdb->delete( $this->table, [ 'id' => $id ], [ '%d' ] ) !== false;
+
+		if ( $deleted ) {
+			$this->releaseConflictsHeldBy( $id );
+		}
+
+		return $deleted;
 	}
 
 	/**
@@ -186,6 +193,20 @@ class WpdbSurveyRepository implements SurveyRepository {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->query( $wpdb->prepare( "UPDATE {$this->table} SET response_count = GREATEST(response_count - 1, 0) WHERE id = %d", $id ) );
+	}
+
+	/**
+	 * Reset the denormalised response counter to the real number of stored responses.
+	 *
+	 * @param  int $id Survey primary key.
+	 * @return void
+	 * @since  1.3.0
+	 */
+	public function recountResponses( int $id ): void {
+		global $wpdb;
+		$responses_table = $wpdb->prefix . 'af_responses';
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( $wpdb->prepare( "UPDATE {$this->table} SET response_count = ( SELECT COUNT(*) FROM {$responses_table} WHERE survey_id = %d ) WHERE id = %d", $id, $id ) );
 	}
 
 	/**
@@ -276,12 +297,13 @@ class WpdbSurveyRepository implements SurveyRepository {
 				'targeting'       => wp_json_encode( $survey->getTargeting() ),
 				'status'          => $survey->getStatus()->value,
 				'conflict_reason' => $survey->getConflictReason(),
+				'conflict_ids'    => $this->encodeIds( $survey->getConflictIds() ),
 				'response_count'  => $survey->getResponseCount(),
 				'created_by'      => $survey->getCreatedBy() !== 0 ? $survey->getCreatedBy() : null,
 				'created_at'      => $survey->getCreatedAt()->format( 'Y-m-d H:i:s' ),
 				'updated_at'      => $survey->getUpdatedAt()?->format( 'Y-m-d H:i:s' ),
 			],
-			[ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s', '%s' ]
+			[ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%d', '%s', '%s' ]
 		);
 
 		if ( false === $result ) {
@@ -302,6 +324,7 @@ class WpdbSurveyRepository implements SurveyRepository {
 			styling: $survey->getStyling(),
 			conflict_reason: $survey->getConflictReason(),
 			targeting: $survey->getTargeting(),
+			conflict_ids: $survey->getConflictIds(),
 		);
 	}
 
@@ -330,11 +353,12 @@ class WpdbSurveyRepository implements SurveyRepository {
 				'targeting'       => wp_json_encode( $survey->getTargeting() ),
 				'status'          => $survey->getStatus()->value,
 				'conflict_reason' => $survey->getConflictReason(),
+				'conflict_ids'    => $this->encodeIds( $survey->getConflictIds() ),
 				'response_count'  => $survey->getResponseCount(),
 				'updated_at'      => current_time( 'mysql' ),
 			],
 			[ 'id' => $survey->getId() ],
-			[ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s' ],
+			[ '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s' ],
 			[ '%d' ]
 		);
 
@@ -342,7 +366,83 @@ class WpdbSurveyRepository implements SurveyRepository {
 			throw new \RuntimeException( 'Failed to update survey: ' . esc_html( $wpdb->last_error ) );
 		}
 
+		if ( ! $survey->getStatus()->isPublished() ) {
+			$this->releaseConflictsHeldBy( $survey->getId() );
+		}
+
 		return $survey;
+	}
+
+	/**
+	 * Update the conflict reasons that name a survey which is no longer published.
+	 *
+	 * The survey is taken out of each reason. A reason that names no published
+	 * survey any more is cleared, otherwise it is rewritten with the rest.
+	 *
+	 * @param  int $id Survey that stopped being published or was deleted.
+	 * @return void
+	 * @since  1.3.0
+	 */
+	private function releaseConflictsHeldBy( int $id ): void {
+		global $wpdb;
+
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare( 'SELECT id, conflict_ids FROM %i WHERE FIND_IN_SET( %d, conflict_ids )', $this->table, $id ),
+			ARRAY_A
+		);
+
+		foreach ( (array) $rows as $row ) {
+			$remaining = array_diff( $this->decodeIds( (string) $row['conflict_ids'] ), [ $id ] );
+			$published = array_filter(
+				$remaining ? $this->findByIds( $remaining ) : [],
+				static fn( Survey $other ) => $other->getStatus()->isPublished()
+			);
+
+			$reason = null;
+			$ids    = null;
+
+			if ( $published ) {
+				$reason = sprintf(
+					/* translators: %s: comma-separated conflicting form titles */
+					__( 'Saved as draft — same pages already targeted by %s.', 'allfeedback' ),
+					implode( ', ', array_map( static fn( Survey $other ) => '"' . $other->getTitle() . '"', $published ) )
+				);
+				$ids = $this->encodeIds( array_map( static fn( Survey $other ) => (int) $other->getId(), $published ) );
+			}
+
+			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$this->table,
+				[
+					'conflict_reason' => $reason,
+					'conflict_ids'    => $ids,
+				],
+				[ 'id' => (int) $row['id'] ],
+				[ '%s', '%s' ],
+				[ '%d' ]
+			);
+		}
+	}
+
+	/**
+	 * Store a list of survey IDs as a comma-separated string.
+	 *
+	 * @param  int[] $ids Survey IDs.
+	 * @return string|null Null when the list is empty.
+	 * @since  1.3.0
+	 */
+	private function encodeIds( array $ids ): ?string {
+		return $ids ? implode( ',', array_map( 'intval', $ids ) ) : null;
+	}
+
+	/**
+	 * Read a comma-separated list of survey IDs.
+	 *
+	 * @param  string $value Stored value.
+	 * @return int[]
+	 * @since  1.3.0
+	 */
+	private function decodeIds( string $value ): array {
+		return array_values( array_filter( array_map( 'intval', explode( ',', $value ) ) ) );
 	}
 
 	/**
@@ -411,6 +511,7 @@ class WpdbSurveyRepository implements SurveyRepository {
 			styling: $this->decodeJson( (string) ( $row['styling'] ?? '' ) ),
 			conflict_reason: isset( $row['conflict_reason'] ) && $row['conflict_reason'] !== '' ? (string) $row['conflict_reason'] : null,
 			targeting: $this->decodeJson( (string) ( $row['targeting'] ?? '' ) ),
+			conflict_ids: $this->decodeIds( (string) ( $row['conflict_ids'] ?? '' ) ),
 		);
 	}
 
@@ -427,9 +528,13 @@ class WpdbSurveyRepository implements SurveyRepository {
 		$where  = [];
 		$params = [];
 
+		// No status means "all": trashed surveys only show under their own filter.
 		if ( $filter->status !== null ) {
 			$where[]  = 'status = %s';
 			$params[] = $filter->status->value;
+		} else {
+			$where[]  = 'status != %s';
+			$params[] = SurveyStatus::Trashed->value;
 		}
 
 		if ( $filter->created_by !== null ) {

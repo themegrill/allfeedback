@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { normalizeSettings } from '../utils';
+import { cachedSurvey, loadSurvey } from '../surveys';
 import type { AllfbConfig, Survey } from '../types';
 import { SurveyForm } from './SurveyForm';
 
@@ -8,7 +9,6 @@ type PanelStatus = 'loading' | 'loaded' | 'submitted' | 'error';
 interface SurveyPanelProps {
 	cfg:          AllfbConfig;
 	surveyId:     number;
-	submitNonce:  string;
 	sessionId?:   string;
 	onSubmit?:    () => void;
 	onAutoClose?: () => void;
@@ -26,25 +26,20 @@ const ThankYou = ( { title, description }: { title: string; description: string 
 	</div>
 );
 
-export const SurveyPanel = ( { cfg, surveyId, submitNonce, sessionId, onSubmit, onAutoClose }: SurveyPanelProps ) => {
-	const [ status,       setStatus       ] = useState<PanelStatus>( 'loading' );
-	const [ survey,       setSurvey       ] = useState<Survey | null>( null );
+export const SurveyPanel = ( { cfg, surveyId, sessionId, onSubmit, onAutoClose }: SurveyPanelProps ) => {
+	// Usually already in the page data, so the survey shows with no spinner.
+	const [ status,       setStatus       ] = useState<PanelStatus>( () => ( cachedSurvey( surveyId ) ? 'loaded' : 'loading' ) );
+	const [ survey,       setSurvey       ] = useState<Survey | null>( () => cachedSurvey( surveyId ) );
 	const [ hasSubmitted, setHasSubmitted ] = useState( false );
 
 	useEffect( () => {
+		if ( cachedSurvey( surveyId ) ) return;
 		let cancelled = false;
 
-		fetch( `${ cfg.restUrl }surveys/${ surveyId }`, {
-			headers: { 'X-WP-Nonce': cfg.nonce },
-		} )
-			.then( ( res ) => {
-				if ( ! res.ok ) throw new Error( `HTTP ${ res.status }` );
-				return res.json() as Promise<{ success: boolean; data: Survey }>;
-			} )
-			.then( ( json ) => {
+		loadSurvey( cfg, surveyId )
+			.then( ( data ) => {
 				if ( cancelled ) return;
-				if ( ! json.success || ! json.data ) throw new Error( 'Bad response' );
-				setSurvey( json.data );
+				setSurvey( data );
 				setStatus( 'loaded' );
 			} )
 			.catch( () => {
@@ -88,7 +83,6 @@ export const SurveyPanel = ( { cfg, surveyId, submitNonce, sessionId, onSubmit, 
 			<SurveyForm
 				cfg={ cfg }
 				survey={ survey }
-				submitNonce={ submitNonce }
 				sessionId={ sessionId }
 				onSuccess={ handleSuccess }
 				alreadySubmitted={ hasSubmitted }

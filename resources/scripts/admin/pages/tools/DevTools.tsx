@@ -1,5 +1,5 @@
+import { NumberInput } from '@/admin/components/NumberInput';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import apiFetch from '@wordpress/api-fetch';
 import { __, sprintf } from '@wordpress/i18n';
 import { useQueryClient } from '@tanstack/react-query';
@@ -127,14 +127,11 @@ const DevTools = () => {
 								(1 – 20)
 							</span>
 						</label>
-						<Input
-							type="number"
+						<NumberInput
 							min={1}
 							max={20}
 							value={surveys}
-							onChange={(e) =>
-								setSurveys(Math.min(20, Math.max(1, Number(e.target.value))))
-							}
+							onChange={setSurveys}
 							disabled={busy}
 						/>
 					</div>
@@ -146,17 +143,12 @@ const DevTools = () => {
 								(10 – 5 000)
 							</span>
 						</label>
-						<Input
-							type="number"
+						<NumberInput
 							min={10}
 							max={5000}
 							step={10}
 							value={perSurvey}
-							onChange={(e) =>
-								setPerSurvey(
-									Math.min(5000, Math.max(10, Number(e.target.value))),
-								)
-							}
+							onChange={setPerSurvey}
 							disabled={busy}
 						/>
 					</div>

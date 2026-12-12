@@ -5,13 +5,15 @@
  * Description: Collect customer feedback with customizable feedback forms. All responses are stored in your own WordPress database — no external accounts required.
  * Author:      Themegrill
  * Author URI:  https://themegrill.com
- * Version:     1.2.0
+ * Version:     1.3.0
  * Requires at least: 6.5
  * Requires PHP: 8.2
  * Text Domain: allfeedback
  * Domain Path: /languages
  * License:     GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
+ * WordPress Available: yes
+ * Requires License: no
  *
  * @package AllFeedback
  */

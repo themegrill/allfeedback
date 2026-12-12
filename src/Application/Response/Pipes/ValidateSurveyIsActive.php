@@ -25,7 +25,7 @@ class ValidateSurveyIsActive implements PipeInterface {
 	/**
 	 * Reject the submission when the survey status is not Published.
 	 *
-	 * Admin users (userId > 0 with manage_options) bypass this check so they
+	 * Admin users (userId > 0 with the AllFeedback capability) bypass this check so they
 	 * can test unpublished surveys. The check uses the DTO's userId rather than
 	 * calling current_user_can() directly, keeping this pipe free of WP globals.
 	 *
@@ -36,7 +36,7 @@ class ValidateSurveyIsActive implements PipeInterface {
 	 * @since  1.0.0
 	 */
 	public function execute( ResponseContext $context, \Closure $next ): mixed {
-		$is_admin = $context->dto->user_id > 0 && user_can( $context->dto->user_id, 'manage_options' );
+		$is_admin = $context->dto->user_id > 0 && user_can( $context->dto->user_id, allfeedback_required_capability() );
 
 		if ( ! $context->survey->isLive() && ! $is_admin ) {
 			throw ValidationException::withErrors(

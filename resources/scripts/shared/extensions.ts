@@ -14,6 +14,14 @@ export const EXTENSION_FILTERS = {
 	fieldExtensions: 'allfeedback.builder.fieldExtensions',
 	/** ( sections ) => sections — add sections to the bottom of Settings → Advanced. */
 	advancedSettingsSections: 'allfeedback.settings.advancedSections',
+	/** ( extensions ) => extensions — add panels to the Targeting card in survey settings. */
+	targetingExtensions: 'allfeedback.builder.targetingExtensions',
+	/** ( page ) => page — return a component to render Settings → License (AllFeedback Pro). */
+	licensePage: 'allfeedback.settings.licensePage',
+	/** ( notice, missingFeatures ) => notice — explain why a form is paused (see admin/pages/forms/inactiveForm.ts). */
+	inactiveNotice: 'allfeedback.survey.inactiveNotice',
+	/** ( actions ) => actions — add actions to the Responses toolbar and bulk bar (see admin/pages/responses/actions.ts). */
+	responsesActions: 'allfeedback.responses.actions',
 } as const;
 
 type Answers = Record<string, string | string[] | undefined>;

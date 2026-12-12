@@ -122,7 +122,7 @@ class SurveysController extends RestController {
 				[
 					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => [ $this, 'show' ],
-					'permission_callback' => [ $this, 'publicPermission' ],
+					'permission_callback' => [ $this, 'editorPermission' ],
 					'args'                => $this->idArg(),
 				],
 				[
@@ -139,7 +139,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/trash',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroyMany' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->bulkActionArgs(),
@@ -150,7 +150,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/delete',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroyManyPermanent' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->bulkActionArgs(),
@@ -161,7 +161,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)/trash',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroy' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->idArg(),
@@ -172,7 +172,7 @@ class SurveysController extends RestController {
 			$this->namespace,
 			'/' . $this->rest_base . '/(?P<id>\d+)/delete',
 			[
-				'methods'             => \WP_REST_Server::DELETABLE,
+				'methods'             => \WP_REST_Server::DELETABLE . ', POST',
 				'callback'            => [ $this, 'destroyPermanent' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
 				'args'                => $this->idArg(),
@@ -361,11 +361,21 @@ class SurveysController extends RestController {
 			return $this->notFoundResponse( __( 'Survey', 'allfeedback' ) );
 		}
 
-		if ( ! current_user_can( 'manage_options' ) && ! $survey->isLive() ) {
+		if ( ! current_user_can( allfeedback_required_capability() ) && ! $survey->isLive() ) {
 			return $this->notFoundResponse( __( 'Survey', 'allfeedback' ) );
 		}
 
 		return $this->successResponse( $this->prepareSurvey( $survey ) );
+	}
+
+	/**
+	 * Allow users who can edit posts (the block editor preview) or manage AllFeedback.
+	 *
+	 * @return bool
+	 * @since  1.3.0
+	 */
+	public function editorPermission(): bool {
+		return current_user_can( 'edit_posts' ) || $this->adminPermission();
 	}
 
 	/**
@@ -481,7 +491,8 @@ class SurveysController extends RestController {
 						/* translators: %s: comma-separated conflicting form titles */
 						__( 'Saved as draft — same pages already targeted by %s.', 'allfeedback' ),
 						$conflict_titles
-					)
+					),
+					array_column( $conflicts, 'id' )
 				);
 			} else {
 				$survey->setConflictReason( null );
@@ -514,7 +525,7 @@ class SurveysController extends RestController {
 
 		$this->logger->info( 'Survey updated.', $log_context );
 
-		do_action( 'allfeedback_survey_updated', $survey );
+		do_action( 'allfeedback_survey_updated', $survey, $previous_status );
 
 		if ( $transitioning_to_published && $survey->getStatus()->isPublished() ) {
 			$this->draftInactiveOverlaps( $survey );
@@ -1208,7 +1219,8 @@ class SurveysController extends RestController {
 						/* translators: %s: comma-separated conflicting form titles */
 						\__( 'Saved as draft — same pages already targeted by %s.', 'allfeedback' ),
 						$conflict_titles
-					)
+					),
+					array_column( $conflicts, 'id' )
 				);
 			} else {
 				$survey->setConflictReason( null );
@@ -1267,7 +1279,7 @@ class SurveysController extends RestController {
 			)
 		);
 
-		do_action( 'allfeedback_survey_updated', $survey );
+		do_action( 'allfeedback_survey_updated', $survey, $previous_status );
 
 		if ( $status === SurveyStatus::Published && $survey->getStatus()->isPublished() ) {
 			$this->draftInactiveOverlaps( $survey );
@@ -1332,7 +1344,8 @@ class SurveysController extends RestController {
 					/* translators: %s: title of the survey that now targets the same pages */
 					__( 'Saved as draft — same pages now targeted by "%s".', 'allfeedback' ),
 					$published->getTitle()
-				)
+				),
+				[ (int) $published->getId() ]
 			);
 
 			try {
@@ -1394,16 +1407,68 @@ class SurveysController extends RestController {
 				continue;
 			}
 
-			if (
-				$survey_scope === 'all_pages'
-				|| $other_scope === 'all_pages'
-				|| ! empty( array_intersect( $survey_page_ids, $this->targetingPageIds( $other ) ) )
-			) {
+			if ( $this->targetsOverlap( $survey, $survey_scope, $survey_page_ids, $other, $other_scope, $this->targetingPageIds( $other ) ) ) {
 				$overlapping[] = $other;
 			}
 		}
 
 		return $overlapping;
+	}
+
+	/**
+	 * Whether two surveys show on at least one common page.
+	 *
+	 * A survey on all pages overlaps a survey on specific pages only if one of
+	 * those pages is not excluded from it.
+	 *
+	 * @param  Survey $a        First survey.
+	 * @param  string $a_scope  First survey's targeting scope.
+	 * @param  int[]  $a_ids    First survey's targeted page IDs.
+	 * @param  Survey $b        Second survey.
+	 * @param  string $b_scope  Second survey's targeting scope.
+	 * @param  int[]  $b_ids    Second survey's targeted page IDs.
+	 * @return bool
+	 * @since  1.3.0
+	 */
+	private function targetsOverlap( Survey $a, string $a_scope, array $a_ids, Survey $b, string $b_scope, array $b_ids ): bool {
+		if ( $a_scope === 'all_pages' && $b_scope === 'all_pages' ) {
+			return true;
+		}
+
+		// Rules other than page or post IDs (such as post type) can't be compared, so they overlap.
+		if ( $a_scope === 'all_pages' ) {
+			return [] === $b_ids || [] !== array_diff( $b_ids, $this->excludedPageIds( $a ) );
+		}
+
+		if ( $b_scope === 'all_pages' ) {
+			return [] === $a_ids || [] !== array_diff( $a_ids, $this->excludedPageIds( $b ) );
+		}
+
+		return [] !== array_intersect( $a_ids, $b_ids );
+	}
+
+	/**
+	 * Page and post IDs a survey on all pages does not show on.
+	 *
+	 * @param  Survey $survey Survey aggregate to inspect.
+	 * @return int[]
+	 * @since  1.3.0
+	 */
+	private function excludedPageIds( Survey $survey ): array {
+		/**
+		 * Filters the page and post IDs a survey on all pages skips.
+		 *
+		 * Keeps publishing conflicts in step with `allfeedback_survey_matches_current_page`,
+		 * so a survey on an excluded page is not reported as a conflict.
+		 *
+		 * @param int[]                $ids      Excluded page and post IDs.
+		 * @param array<string, mixed> $settings The survey's decoded settings.
+		 * @param Survey               $survey   The survey being checked.
+		 * @since 1.3.0
+		 */
+		$ids = apply_filters( 'allfeedback_survey_excluded_page_ids', [], $survey->getSettings(), $survey );
+
+		return array_values( array_filter( array_map( 'intval', (array) $ids ) ) );
 	}
 
 	/**
@@ -1569,7 +1634,7 @@ class SurveysController extends RestController {
 			),
 			'target_pages'      => apply_filters(
 				'allfeedback_settings_allowed_target_pages',
-				[ 'all', 'specific' ]
+				[ 'all', 'specific', 'none' ]
 			),
 		];
 

@@ -297,6 +297,33 @@ class WpdbResponseRepository implements ResponseRepository {
 	}
 
 	/**
+	 * Get the distinct survey IDs the given responses belong to.
+	 *
+	 * @param  int[] $ids Response primary keys.
+	 * @return int[]      Survey IDs.
+	 * @since  1.3.0
+	 */
+	public function findSurveyIdsByResponseIds( array $ids ): array {
+		if ( empty( $ids ) ) {
+			return [];
+		}
+
+		global $wpdb;
+
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+
+		return array_map(
+			'intval',
+			$wpdb->get_col( // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT DISTINCT survey_id FROM {$this->table} WHERE id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...$ids
+				)
+			)
+		);
+	}
+
+	/**
 	 * Bulk-delete multiple Responses by their primary keys in a single query.
 	 *
 	 * @param  int[] $ids Response primary keys to delete.
@@ -471,6 +498,31 @@ class WpdbResponseRepository implements ResponseRepository {
 		}
 
 		return $count > 0;
+	}
+
+	/**
+	 * Count responses from the given IP hash to the survey within the look-back window.
+	 *
+	 * @param  int    $survey_id    Survey to check against.
+	 * @param  string $ip_hash      HMAC hash of the visitor IP.
+	 * @param  int    $window_hours How far back to look, in hours.
+	 * @return int
+	 * @since  1.3.0
+	 */
+	public function countByIpHash( int $survey_id, string $ip_hash, int $window_hours ): int {
+		global $wpdb;
+
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$this->table}
+				 WHERE survey_id = %d
+				   AND ip_hash   = %s
+				   AND created_at >= DATE_SUB( NOW(), INTERVAL %d HOUR )",
+				$survey_id,
+				$ip_hash,
+				max( 1, $window_hours )
+			)
+		);
 	}
 
 	/**

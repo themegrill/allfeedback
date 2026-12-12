@@ -1,18 +1,18 @@
-import type { FormSection, NormalizedSettings, SurveyField, SurveySettings } from './types';
+import { restFetch } from './session';
+import type { AllfbConfig, FormSection, NormalizedSettings, SurveyField, SurveySettings } from './types';
 
 export async function trackEvent(
-	restUrl:   string,
-	nonce:     string,
+	cfg:       AllfbConfig,
 	surveyId:  number,
 	event:     'viewed' | 'started' | 'abandoned' | 'heartbeat',
 	sessionId: string,
 	guestId?:  string,
 ): Promise<void> {
-	await fetch( `${ restUrl }surveys/${ surveyId }/analytics/event`, {
+	await restFetch( cfg, `surveys/${ surveyId }/analytics/event`, () => ( {
 		method:  'POST',
-		headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': nonce },
+		headers: { 'Content-Type': 'application/json' },
 		body:    JSON.stringify( { event, session_id: sessionId, ...( guestId ? { guest_id: guestId } : {} ) } ),
-	} ).catch( () => {} ); // analytics must never break the widget
+	} ) ).catch( () => {} ); // analytics must never break the widget
 }
 
 export function normalizeSettings( raw: SurveySettings | null | undefined ): NormalizedSettings {

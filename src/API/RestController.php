@@ -209,9 +209,7 @@ abstract class RestController {
 	 * @since  1.0.0
 	 */
 	public function adminPermission(): bool {
-		$capability = (string) apply_filters( 'allfeedback_required_capability', 'manage_options' );
-
-		return current_user_can( $capability );
+		return current_user_can( allfeedback_required_capability() );
 	}
 
 	/**

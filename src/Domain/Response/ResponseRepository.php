@@ -129,6 +129,15 @@ interface ResponseRepository {
 	public function deleteManyBySurveyId( array $ids, int $survey_id ): array;
 
 	/**
+	 * Get the distinct survey IDs the given responses belong to.
+	 *
+	 * @param  int[] $ids Response primary keys.
+	 * @return int[]      Survey IDs.
+	 * @since  1.3.0
+	 */
+	public function findSurveyIdsByResponseIds( array $ids ): array;
+
+	/**
 	 * Permanently remove all Responses belonging to a given Survey.
 	 *
 	 * @param  int $survey_id Survey primary key.
@@ -158,6 +167,17 @@ interface ResponseRepository {
 	 * @since  1.0.0
 	 */
 	public function existsByIpHash( int $survey_id, string $ip_hash, int $window_hours = 0 ): bool;
+
+	/**
+	 * Count responses from the given IP hash to the survey within the look-back window.
+	 *
+	 * @param  int    $survey_id    Survey to check against.
+	 * @param  string $ip_hash      HMAC hash of the visitor IP.
+	 * @param  int    $window_hours How far back to look, in hours.
+	 * @return int
+	 * @since  1.3.0
+	 */
+	public function countByIpHash( int $survey_id, string $ip_hash, int $window_hours ): int;
 
 	/**
 	 * Bulk-update is_read for a set of response IDs in one query.

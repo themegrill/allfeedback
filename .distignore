@@ -42,15 +42,6 @@ release
 resources/styles
 resources/scripts
 
-# ── QA: Playwright suite and the claudegrill working directory ────────────
-tests
-playwright.config.ts
-playwright-report
-blob-report
-test-results
-.playwright
-.themegrill-qa
-
 # ── Linting and static analysis ───────────────────────────────────────────
 phpcs.xml.dist
 .prettierrc

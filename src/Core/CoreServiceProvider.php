@@ -52,6 +52,7 @@ class CoreServiceProvider implements ServiceProviderInterface {
 	public function boot(): void {
 		$this->logger->registerShutdownHandler();
 		$this->addAction( 'admin_init', [ $this, 'runPendingMigrations' ] );
+		$this->addAction( 'admin_init', [ $this->logger, 'maybeUpgrade' ] );
 		$this->addAction( 'allfeedback:activated', [ $this, 'onActivation' ] );
 	}
 

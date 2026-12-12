@@ -87,6 +87,15 @@ interface SurveyRepository {
 	public function decrementResponseCount( int $id ): void;
 
 	/**
+	 * Reset the denormalised response counter to the real number of stored responses.
+	 *
+	 * @param  int $id Survey primary key.
+	 * @return void
+	 * @since  1.3.0
+	 */
+	public function recountResponses( int $id ): void;
+
+	/**
 	 * Retrieve multiple surveys by their primary keys in a single query.
 	 *
 	 * Returns an array keyed by survey ID so callers can do O(1) lookups.

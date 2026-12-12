@@ -1,7 +1,7 @@
 import { EXTENSION_FILTERS } from '@/shared/extensions';
 import { applyFilters } from '@wordpress/hooks';
 import type { ComponentType } from 'react';
-import type { FormField, FormSection } from './types';
+import type { FormField, FormSection, FormSettings } from './types';
 
 export interface FieldExtensionProps {
 	field: FormField;
@@ -44,19 +44,53 @@ export const getFieldExtensions = (): FieldExtension[] => {
  */
 export const computeRequiredFeatures = (
 	sections: FormSection[],
+	settings: FormSettings,
 	previous: string[],
 ): string[] => {
 	const extensions = getFieldExtensions().filter((ext) => ext.feature);
-	const provided = new Set(extensions.map((ext) => ext.feature as string));
-	const fields = sections.flatMap((s) => s.fields);
-	const used = extensions
-		.filter((ext) => fields.some((f) => ext.isUsedBy?.(f)))
-		.map((ext) => ext.feature as string);
-	const hasAddonSettings = fields.some(
-		(f) => f.settings && Object.keys(f.settings).length > 0,
+	const targeting = getTargetingExtensions().filter((ext) => ext.feature);
+	const provided = new Set(
+		[...extensions, ...targeting].map((ext) => ext.feature as string),
 	);
+	const fields = sections.flatMap((s) => s.fields);
+	const used = [
+		...extensions
+			.filter((ext) => fields.some((f) => ext.isUsedBy?.(f)))
+			.map((ext) => ext.feature as string),
+		...targeting
+			.filter((ext) => ext.isUsedBy?.(settings))
+			.map((ext) => ext.feature as string),
+	];
+	const hasAddonSettings =
+		fields.some((f) => f.settings && Object.keys(f.settings).length > 0) ||
+		Object.keys(settings.extensions ?? {}).length > 0;
 	const kept = hasAddonSettings
 		? previous.filter((feature) => !provided.has(feature))
 		: [];
 	return [...new Set([...kept, ...used])];
+};
+
+export interface TargetingExtensionProps {
+	settings: FormSettings;
+	/** This survey's add-on settings (`settings.extensions`). */
+	values: Record<string, unknown>;
+	/** Merge a patch into `settings.extensions`. */
+	onChange: (patch: Record<string, unknown>) => void;
+}
+
+export interface TargetingExtension {
+	name: string;
+	/** Rendered at the bottom of the Targeting card. */
+	Panel: ComponentType<TargetingExtensionProps>;
+	/** Feature id saved in `form_schema.requires` when the survey uses this extension (see FieldExtension.feature). */
+	feature?: string;
+	/** Whether the survey's settings use this extension's feature. */
+	isUsedBy?: (settings: FormSettings) => boolean;
+}
+
+export const getTargetingExtensions = (): TargetingExtension[] => {
+	const list = applyFilters(EXTENSION_FILTERS.targetingExtensions, []);
+	return Array.isArray(list)
+		? (list as TargetingExtension[]).filter((ext) => ext?.Panel)
+		: [];
 };

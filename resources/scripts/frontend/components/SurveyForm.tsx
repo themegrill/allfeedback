@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { filterVisibleSections, mayRevealLaterPages } from '@/shared/extensions';
 import { isValidEmail } from '@/shared/validation';
+import { restFetch } from '../session';
 import { activeSections, normalizeSettings, parseSections, trackEvent } from '../utils';
 import type { AllfbConfig, Survey } from '../types';
 import { FieldPreview } from './FieldPreview';
@@ -25,13 +26,12 @@ function getOrCreateVisitorId(): string {
 interface SurveyFormProps {
 	cfg:               AllfbConfig;
 	survey:            Survey;
-	submitNonce:       string;
 	sessionId?:        string;
 	onSuccess:         () => void;
 	alreadySubmitted?: boolean;
 }
 
-export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, alreadySubmitted = false }: SurveyFormProps ) => {
+export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitted = false }: SurveyFormProps ) => {
 	const allSections = activeSections( parseSections( survey.form_schema ) );
 	const ss          = normalizeSettings( survey.settings );
 
@@ -49,6 +49,8 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 	const [ consentError, setConsentError ] = useState( '' );
 	// Set when the visitor presses Next on what turns out to be the final page (e.g. an optional question left blank).
 	const [ lastConfirmed, setLastConfirmed ] = useState( false );
+	// Honeypot: hidden from people, so only bots fill it in.
+	const honeypotRef = useRef<HTMLInputElement>( null );
 
 	const hasStartedRef = useRef( false );
 
@@ -69,7 +71,7 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 		setFieldErrors( ( prev ) => ( { ...prev, [ fieldId ]: '' } ) );
 		if ( ! hasStartedRef.current && sessionId ) {
 			hasStartedRef.current = true;
-			void trackEvent( cfg.restUrl, cfg.nonce, survey.id, 'started', sessionId );
+			void trackEvent( cfg, survey.id, 'started', sessionId );
 		}
 	};
 
@@ -142,20 +144,21 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 			: undefined;
 
 		try {
-			const res = await fetch( `${ cfg.restUrl }surveys/${ survey.id }/submit`, {
+			const res = await restFetch( cfg, `surveys/${ survey.id }/submit`, () => ( {
 				method:  'POST',
-				headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
+				headers: { 'Content-Type': 'application/json' },
 				body:    JSON.stringify( {
-					nonce:         submitNonce,
+					nonce:         cfg.submitNonce ?? '',
 					response_data: responseData,
 					page_url:      window.location.href,
 					visitor_token: getOrCreateVisitorId(),
 					device_type:   getDeviceType(),
 					...( score !== undefined && ! Number.isNaN( score ) ? { score } : {} ),
 					...( sessionId ? { session_id: sessionId } : {} ),
+					...( honeypotRef.current?.value ? { hp: honeypotRef.current.value } : {} ),
 					...( requireConsent ? { consent_given: consent } : {} ),
 				} ),
-			} );
+			} ) );
 			if ( ! res.ok ) throw new Error( `HTTP ${ res.status }` );
 			onSuccess();
 		} catch {
@@ -166,6 +169,16 @@ export const SurveyForm = ( { cfg, survey, submitNonce, sessionId, onSuccess, al
 
 	return (
 		<div className="allfb-form-wrapper" onKeyDown={ handleKeyDown }>
+			<input
+				ref={ honeypotRef }
+				type="text"
+				name="allfb_website"
+				defaultValue=""
+				tabIndex={ -1 }
+				autoComplete="off"
+				aria-hidden="true"
+				style={ { position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 } }
+			/>
 			{ totalSteps > 1 && ss.progressIndicator !== 'none' && (
 				<div className={ `allfb-steps${ ss.progressIndicator === 'bar' ? ' allfb-steps--bar' : '' }` }>
 					{ ss.progressIndicator === 'dots' && (

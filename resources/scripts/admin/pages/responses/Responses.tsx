@@ -49,8 +49,9 @@ import {
 	Pencil,
 	Trash2,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { getResponsesActions, type ResponsesActionProps } from './actions';
 
 const cellCls = 'text-base font-normal leading-5 text-body-text';
 
@@ -121,6 +122,15 @@ const Responses = () => {
 		placeholderData: keepPreviousData,
 	});
 	const allSurveys = surveysData?.surveys ?? [];
+
+	// Add-on actions (e.g. AllFeedback Pro's export), registered before the app loads.
+	const extraActions = useMemo(getResponsesActions, []);
+	const actionProps: Omit<ResponsesActionProps, 'placement'> = {
+		selectedIds: checked,
+		surveyId: selectedSurveyId,
+		readFilter,
+		surveys: allSurveys.map((s) => ({ id: s.id, title: s.title })),
+	};
 
 	const surveyTitleMap = Object.fromEntries(
 		allSurveys.map((s) => [s.id, s.title]),
@@ -472,6 +482,10 @@ const Responses = () => {
 						<SelectItem value="read">{__('Read', 'allfeedback')}</SelectItem>
 					</SelectContent>
 				</Select>
+
+				{extraActions.map(({ name, Component }) => (
+					<Component key={name} placement="toolbar" {...actionProps} />
+				))}
 			</div>
 
 			<div
@@ -766,6 +780,13 @@ const Responses = () => {
 					bulkMarkReadMutation.variables?.isRead === false
 				}
 				isDeleting={bulkDeleteMutation.isPending}
+				extraActions={
+					extraActions.length > 0
+						? extraActions.map(({ name, Component }) => (
+								<Component key={name} placement="bulkBar" {...actionProps} />
+							))
+						: undefined
+				}
 			/>
 		</div>
 	);

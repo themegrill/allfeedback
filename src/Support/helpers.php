@@ -8,7 +8,10 @@
 
 declare(strict_types=1);
 
-defined( 'ABSPATH' ) || exit;
+// Return, not exit: Composer autoloads this file, and exit would kill tools like PHPCS.
+if ( ! defined( 'ABSPATH' ) ) {
+	return;
+}
 
 use AllFeedback\Core\Settings\SettingsManager;
 use AllFeedback\Plugin;
@@ -33,6 +36,18 @@ if ( ! function_exists( 'allfeedback_get_plugin_instance' ) ) {
 	 */
 	function allfeedback_get_plugin_instance(): Plugin {
 		return Plugin::getInstance();
+	}
+}
+
+if ( ! function_exists( 'allfeedback_required_capability' ) ) {
+	/**
+	 * Capability needed to manage AllFeedback.
+	 *
+	 * @return string Defaults to `manage_options`; changed with the `allfeedback_required_capability` filter.
+	 * @since  1.3.0
+	 */
+	function allfeedback_required_capability(): string {
+		return (string) apply_filters( 'allfeedback_required_capability', 'manage_options' );
 	}
 }
 

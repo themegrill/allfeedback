@@ -1,10 +1,10 @@
-=== AllFeedback ===
+=== AllFeedback – NPS Surveys & Customer Feedback Widget ===
 Contributors:      themegrill
 Tags:              feedback, surveys, nps, customer-feedback, survey-form
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      8.2
-Stable tag:        1.2.0
+Stable tag:        1.3.0
 License:           GPLv3 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -73,6 +73,10 @@ AllFeedback does not require an account and does not send your feedback data to 
 
 All feedback you collect stays in your own WordPress database. AllFeedback does not use any external account or third-party service to store responses.
 
+= Does AllFeedback send any data to ThemeGrill? =
+
+Only if you opt in. You can share anonymous usage data from Settings → Advanced → "Send anonymous usage data", or from the notice shown after install. It is off by default, unless a paid ThemeGrill product such as AllFeedback Pro is active, and holds only counts (for example, number of surveys and responses), a few plugin settings, your site URL, and WordPress, PHP, theme and plugin versions. It never includes survey content, responses, email addresses or visitor IP addresses. The data goes to ThemeGrill (api.themegrill.com) and you can turn it off at any time.
+
 = What is NPS? =
 
 NPS (Net Promoter Score) measures customer loyalty by asking how likely someone is to recommend you on a scale of 0–10. AllFeedback calculates the score automatically and visualises the distribution of promoters, passives, and detractors.
@@ -99,6 +103,27 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 6. Global Settings — configure the widget colour, position, and display behaviour.
 
 == Changelog ==
+
+= 1.3.0 - 2026-12-12 =
+* Add - Optional anonymous usage data in Settings → Advanced, off by default on free-only sites. It never includes survey content or responses.
+* Add - License tab in Settings, used by AllFeedback Pro.
+* Add - Preview of AllFeedback Pro features (conditional logic, page exclusions, AI abilities and response export), shown locked.
+* Add - Extension points for add-ons in survey targeting and on the Responses page.
+* Fix - Security hardening.
+* Fix - Embedded surveys and the widget showed a blank box and a spinner for a few seconds before the survey.
+* Fix - Embedded surveys did not load for logged-in visitors on cached pages.
+* Fix - Surveys did not load on pages cached before the update.
+* Fix - Embed-only surveys could not be saved.
+* Fix - Trashed surveys showed in the All status list.
+* Fix - Builder preview did not show a page picked in the builder when a condition hid it.
+* Fix - Responses count in All Forms did not go down after bulk-deleting responses.
+* Fix - Widget label set in the builder did not show on the live widget.
+* Fix - Number fields in survey settings could not be cleared with Backspace.
+* Fix - Trashing a survey could fail on sites that block DELETE requests, and the error did not say why.
+* Fix - A draft survey kept saying another survey targeted the same pages after that survey was trashed or deleted.
+* Fix - Publishing a survey on a page that another survey excludes was blocked as a conflict.
+* Tweak - Ask for confirmation before trashing a published survey.
+* Tweak - Embedded surveys show a message to visitors outside the survey audience.
 
 = 1.2.0 - 2026-12-10 =
 * Add - Open automatically toggle so a survey can start minimized until the visitor clicks the launcher.

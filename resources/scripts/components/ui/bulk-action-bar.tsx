@@ -9,7 +9,7 @@ import {
 	Trash2,
 	X,
 } from 'lucide-react';
-import { useRef } from 'react';
+import { useRef, type ComponentType, type ReactNode } from 'react';
 
 export interface BulkActionBarProps {
 	count: number;
@@ -31,7 +31,40 @@ export interface BulkActionBarProps {
 	isCloning?: boolean;
 	isMarkingRead?: boolean;
 	isMarkingUnread?: boolean;
+	/** Extra buttons from add-ons, shown before Delete. Use BulkActionButton. */
+	extraActions?: ReactNode;
 }
+
+/** A neutral bulk-bar button. Shared with add-ons (see admin/index.tsx). */
+export const BulkActionButton = ({
+	icon: Icon,
+	label,
+	onClick,
+	disabled,
+	isPending,
+}: {
+	icon: ComponentType<{ className?: string }>;
+	label: string;
+	onClick: () => void;
+	disabled?: boolean;
+	isPending?: boolean;
+}) => (
+	<div className="px-3 py-3">
+		<button
+			type="button"
+			onClick={onClick}
+			disabled={disabled || isPending}
+			className="border-border/80 bg-muted/40 text-foreground/60 hover:border-border hover:bg-muted/70 hover:text-foreground flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors disabled:pointer-events-none disabled:opacity-60"
+		>
+			{isPending ? (
+				<Loader2 className="size-3.5 animate-spin" />
+			) : (
+				<Icon className="size-3.5" />
+			)}
+			{label}
+		</button>
+	</div>
+);
 
 export const BulkActionBar = ({
 	count,
@@ -51,6 +84,7 @@ export const BulkActionBar = ({
 	isRestoring,
 	isMarkingRead,
 	isMarkingUnread,
+	extraActions,
 }: BulkActionBarProps) => {
 	const busy =
 		isDeleting || isTrashing || isRestoring || isMarkingRead || isMarkingUnread;
@@ -81,7 +115,8 @@ export const BulkActionBar = ({
 		frozen.showDelete ||
 		frozen.showRestore ||
 		frozen.showMarkRead ||
-		frozen.showMarkUnread;
+		frozen.showMarkUnread ||
+		Boolean(extraActions);
 
 	return (
 		<div
@@ -125,6 +160,7 @@ export const BulkActionBar = ({
 							</button>
 						</div>
 						{(frozen.showMarkUnread ||
+							extraActions ||
 							frozen.showRestore ||
 							frozen.showTrash ||
 							frozen.showDelete) && (
@@ -150,6 +186,18 @@ export const BulkActionBar = ({
 								{__('Mark as unread', 'allfeedback')}
 							</button>
 						</div>
+						{(extraActions ||
+							frozen.showRestore ||
+							frozen.showTrash ||
+							frozen.showDelete) && (
+							<div className="bg-border/60 h-5 w-px shrink-0" />
+						)}
+					</>
+				)}
+
+				{extraActions && (
+					<>
+						{extraActions}
 						{(frozen.showRestore || frozen.showTrash || frozen.showDelete) && (
 							<div className="bg-border/60 h-5 w-px shrink-0" />
 						)}

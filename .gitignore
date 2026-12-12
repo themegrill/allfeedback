@@ -55,12 +55,3 @@ npm-debug.log*
 # Claude Code developer-local settings (never commit)
 .claude/settings.local.json
 
-# Playwright e2e output (see tests/e2e/)
-/test-results/
-/playwright-report/
-/blob-report/
-/.playwright/
-
-# QA raw docs cache — 2 MB of re-fetchable scraped HTML. The digested
-# .themegrill-qa/docs/*.md and docs-index.json ARE tracked; this is not.
-.themegrill-qa/.docs-cache/

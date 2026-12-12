@@ -65,7 +65,7 @@ import {
 import { Tooltip as RadixTooltip } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { INACTIVE_FORM_MESSAGE } from './inactiveForm';
+import { getInactiveNotice } from './inactiveForm';
 
 const STATUS_CONFIG: Record<
 	SurveyStatus,
@@ -106,6 +106,11 @@ const STATUS_CONFIG: Record<
 const PER_PAGE_OPTIONS = [10, 25, 50];
 
 const cellCls = 'text-base font-normal leading-5 text-body-text';
+
+const errorMessage = (err: unknown, fallback: string): string => {
+	const message = (err as { message?: unknown } | null)?.message;
+	return typeof message === 'string' && message !== '' ? message : fallback;
+};
 
 const NewFormModal = ({
 	open,
@@ -400,6 +405,7 @@ const AllForms = () => {
 	const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
 	const [confirmBulkDelete, setConfirmBulkDelete] = useState(false);
 	const [confirmBulkTrash, setConfirmBulkTrash] = useState(false);
+	const [confirmTrashId, setConfirmTrashId] = useState<number | null>(null);
 	const [newFormOpen, setNewFormOpen] = useState(false);
 	const [pendingTemplateId, setPendingTemplateId] = useState<TemplateId | null>(
 		null,
@@ -545,10 +551,17 @@ const AllForms = () => {
 		mutationFn: (id: number) => surveysApi.trash(id),
 		onSuccess: () => {
 			void queryClient.invalidateQueries({ queryKey: ['surveys'] });
+			setConfirmTrashId(null);
 			toast.success(__('Form moved to trash.', 'allfeedback'));
 		},
-		onError: () => {
-			toast.error(__('Failed to trash form. Please try again.', 'allfeedback'));
+		onError: (err) => {
+			setConfirmTrashId(null);
+			toast.error(
+				errorMessage(
+					err,
+					__('Failed to trash form. Please try again.', 'allfeedback'),
+				),
+			);
 		},
 	});
 
@@ -647,10 +660,13 @@ const AllForms = () => {
 				toast.success(__('Selected forms moved to trash.', 'allfeedback'));
 			}
 		},
-		onError: () => {
+		onError: (err) => {
 			setConfirmBulkTrash(false);
 			toast.error(
-				__('Failed to trash forms. Please try again.', 'allfeedback'),
+				errorMessage(
+					err,
+					__('Failed to trash forms. Please try again.', 'allfeedback'),
+				),
 			);
 		},
 	});
@@ -708,6 +724,24 @@ const AllForms = () => {
 					confirmLabel={__('Move to trash', 'allfeedback')}
 					cancelLabel={__('Cancel', 'allfeedback')}
 					isPending={bulkTrashMutation.isPending}
+				/>
+
+				<ConfirmDialog
+					open={confirmTrashId !== null}
+					onOpenChange={(open) => {
+						if (!open && !trashMutation.isPending) setConfirmTrashId(null);
+					}}
+					onConfirm={() => {
+						if (confirmTrashId) trashMutation.mutate(confirmTrashId);
+					}}
+					title={__('Move this live survey to trash?', 'allfeedback')}
+					description={__(
+						'It will stop showing to visitors right away.',
+						'allfeedback',
+					)}
+					confirmLabel={__('Move to trash', 'allfeedback')}
+					cancelLabel={__('Cancel', 'allfeedback')}
+					isPending={trashMutation.isPending}
 				/>
 
 				<NewFormModal
@@ -958,10 +992,15 @@ const AllForms = () => {
 
 												<td className="w-24 px-4 py-5">
 													{survey.missing_features?.length ? (
-														<Tooltip content={INACTIVE_FORM_MESSAGE}>
+														<Tooltip
+															content={
+																getInactiveNotice(survey.missing_features ?? [])
+																	.message
+															}
+														>
 															<span className="border-warning/20 bg-warning-subtle text-warning-foreground inline-flex cursor-default items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium">
 																<span className="bg-warning size-1.5 rounded-full" />
-																{__('Inactive', 'allfeedback')}
+																{__('Paused', 'allfeedback')}
 																<AlertTriangle className="size-3 shrink-0" />
 															</span>
 														</Tooltip>
@@ -1127,7 +1166,9 @@ const AllForms = () => {
 																{survey.status !== 'trashed' && (
 																	<DropdownMenuItem
 																		onSelect={() =>
-																			trashMutation.mutate(survey.id)
+																			survey.status === 'published'
+																				? setConfirmTrashId(survey.id)
+																				: trashMutation.mutate(survey.id)
 																		}
 																		disabled={trashMutation.isPending}
 																	>

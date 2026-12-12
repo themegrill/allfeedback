@@ -5,10 +5,27 @@ import type { FileRoutesByFullPath } from '@/admin/routeTree.gen';
 import { Button } from '@/components/ui/button';
 import { deepMerge } from '@/lib/utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Link, Outlet, useBlocker } from '@tanstack/react-router';
+import {
+	Link,
+	Outlet,
+	useBlocker,
+	useRouterState,
+} from '@tanstack/react-router';
 import { __ } from '@wordpress/i18n';
-import { Loader2, Mail, Settings2, SlidersHorizontal } from 'lucide-react';
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import {
+	KeyRound,
+	Loader2,
+	Mail,
+	Settings2,
+	SlidersHorizontal,
+} from 'lucide-react';
+import {
+	createContext,
+	useCallback,
+	useContext,
+	useEffect,
+	useState,
+} from 'react';
 import { toast } from 'sonner';
 
 const isMac =
@@ -43,6 +60,13 @@ const NAV_ITEMS: NavItem[] = [
 	},
 ];
 
+// AllFeedback Pro fills this page in; without it, the page explains what it is for.
+const LICENSE_NAV_ITEM: NavItem = {
+	label: __('License', 'allfeedback'),
+	icon: KeyRound,
+	to: '/settings/license',
+};
+
 type SettingsDirtyCtx = {
 	isDirty: boolean;
 	isSaving: boolean;
@@ -70,6 +94,11 @@ const Settings = () => {
 		Record<string, Record<string, unknown>>
 	>({});
 	const anyDirty = Object.values(dirtyMap).some(Boolean);
+	const navItems = [...NAV_ITEMS, LICENSE_NAV_ITEM];
+	// The License page saves on its own, so it has no Save footer.
+	const onLicensePage = useRouterState({
+		select: (s) => s.location.pathname === '/settings/license',
+	});
 
 	const setDirty = useCallback((key: string, dirty: boolean) => {
 		setDirtyMap((prev) => ({ ...prev, [key]: dirty }));
@@ -162,7 +191,7 @@ const Settings = () => {
 							aria-label={__('Settings navigation', 'allfeedback')}
 							className="border-border/60 flex gap-1 overflow-x-auto rounded-2xl border bg-white p-3 lg:w-64 lg:shrink-0 lg:flex-col lg:gap-1"
 						>
-							{NAV_ITEMS.map(({ label, icon: Icon, to }) => (
+							{navItems.map(({ label, icon: Icon, to }) => (
 								<Link
 									key={to}
 									to={to}
@@ -176,26 +205,28 @@ const Settings = () => {
 
 						<div className="border-border/60 min-w-0 flex-1 overflow-hidden rounded-2xl border bg-white">
 							<Outlet />
-							<div className="border-border/50 flex items-center justify-end gap-3 border-t px-6 py-4">
-								{!isSaving && (
-									<span className="flex items-center gap-1">
-										{(isMac ? ['⌘', 'S'] : ['Ctrl', 'S']).map((k) => (
-											<kbd
-												key={k}
-												className="border-border bg-muted/60 text-2xs text-muted-foreground/60 rounded border px-1.5 py-0.5 leading-none font-medium"
-											>
-												{k}
-											</kbd>
-										))}
-									</span>
-								)}
-								<Button onClick={save} disabled={isSaving}>
-									{isSaving && <Loader2 className="animate-spin" />}
-									{isSaving
-										? __('Saving…', 'allfeedback')
-										: __('Save Changes', 'allfeedback')}
-								</Button>
-							</div>
+							{!onLicensePage && (
+								<div className="border-border/50 flex items-center justify-end gap-3 border-t px-6 py-4">
+									{!isSaving && (
+										<span className="flex items-center gap-1">
+											{(isMac ? ['⌘', 'S'] : ['Ctrl', 'S']).map((k) => (
+												<kbd
+													key={k}
+													className="border-border bg-muted/60 text-2xs text-muted-foreground/60 rounded border px-1.5 py-0.5 leading-none font-medium"
+												>
+													{k}
+												</kbd>
+											))}
+										</span>
+									)}
+									<Button onClick={save} disabled={isSaving}>
+										{isSaving && <Loader2 className="animate-spin" />}
+										{isSaving
+											? __('Saving…', 'allfeedback')
+											: __('Save Changes', 'allfeedback')}
+									</Button>
+								</div>
+							)}
 						</div>
 					</div>
 				</div>

@@ -32,7 +32,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import BuilderCanvas from './builder/BuilderCanvas';
 import { computeRequiredFeatures } from './builder/extensions';
-import { INACTIVE_FORM_MESSAGE } from './inactiveForm';
+import { getInactiveNotice } from './inactiveForm';
 import PreviewPanel from './builder/PreviewPanel';
 import { getInitialPreviewWidth, PREVIEW_WIDTH_KEY } from './builder/previewWidth';
 import SettingsPanel from './builder/SettingsPanel';
@@ -168,6 +168,7 @@ const serializeSettings = (s: FormSettings): Record<string, unknown> => ({
 	targetPostIds: s.targetPostIds,
 
 	widget_label: s.widgetLabel,
+	extensions: s.extensions,
 });
 
 const serializeStyling = (s: FormSettings): Record<string, unknown> => ({
@@ -260,6 +261,11 @@ const deserializeSettings = (
 	...(raw.widgetLabel !== undefined && {
 		widgetLabel: raw.widgetLabel as string,
 	}),
+	...(raw.extensions !== null &&
+		typeof raw.extensions === 'object' &&
+		!Array.isArray(raw.extensions) && {
+			extensions: raw.extensions as Record<string, unknown>,
+		}),
 });
 
 const deserializeStyling = (
@@ -320,6 +326,14 @@ const serializeFormSchema = (
 	})),
 });
 
+const showSaveError = (error: unknown) => {
+	const message =
+		error && typeof error === 'object' && 'message' in error
+			? String((error as { message: unknown }).message)
+			: '';
+	toast.error(message || __('Failed to save. Please try again.', 'allfeedback'));
+};
+
 const FormBuilder = () => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
@@ -336,6 +350,7 @@ const FormBuilder = () => {
 	const [surveyStatus, setSurveyStatus] = useState<SurveyStatus>('draft');
 	const [conflictWarning, setConflictWarning] = useState<string | null>(null);
 	const [missingFeatures, setMissingFeatures] = useState<string[]>([]);
+	const inactiveNotice = getInactiveNotice(missingFeatures);
 	const requiredFeaturesRef = useRef<string[]>([]);
 
 	const submitActionRef = useRef<'publish' | 'draft' | 'trashed'>('draft');
@@ -352,6 +367,7 @@ const FormBuilder = () => {
 
 			const requires = computeRequiredFeatures(
 				value.sections,
+				value.settings,
 				requiredFeaturesRef.current,
 			);
 			const saveData: Parameters<typeof surveysApi.update>[1] = {
@@ -390,7 +406,9 @@ const FormBuilder = () => {
 				}
 
 				if (published.missing_features?.length) {
-					toast.warning(INACTIVE_FORM_MESSAGE);
+					toast.warning(
+						getInactiveNotice(published.missing_features ?? []).message,
+					);
 					return;
 				}
 
@@ -673,25 +691,19 @@ const FormBuilder = () => {
 
 	const handlePublish = () => {
 		submitActionRef.current = 'publish';
-		form.handleSubmit().catch(() => {
-			toast.error(__('Failed to save. Please try again.', 'allfeedback'));
-		});
+		form.handleSubmit().catch(showSaveError);
 		setPublishMenuOpen(false);
 	};
 
 	const handleSaveAsDraft = () => {
 		submitActionRef.current = 'draft';
-		form.handleSubmit().catch(() => {
-			toast.error(__('Failed to save. Please try again.', 'allfeedback'));
-		});
+		form.handleSubmit().catch(showSaveError);
 		setPublishMenuOpen(false);
 	};
 
 	const handleMoveToTrash = () => {
 		submitActionRef.current = 'trashed';
-		form.handleSubmit().catch(() => {
-			toast.error(__('Failed to save. Please try again.', 'allfeedback'));
-		});
+		form.handleSubmit().catch(showSaveError);
 		setPublishMenuOpen(false);
 	};
 
@@ -707,7 +719,7 @@ const FormBuilder = () => {
 						: surveyStatus === 'trashed'
 							? 'trashed'
 							: 'draft';
-				form.handleSubmit().catch(() => {});
+				form.handleSubmit().catch(showSaveError);
 				return;
 			}
 			if (e.key === 'z' && !e.shiftKey) {
@@ -968,9 +980,20 @@ const FormBuilder = () => {
 					<AlertTriangle className="text-warning-foreground/60 size-3.5 shrink-0" />
 					<p className="text-warning-foreground/90 flex-1 text-xs">
 						<span className="font-semibold">
-							{__('Inactive:', 'allfeedback')}
+							{__('Paused:', 'allfeedback')}
 						</span>{' '}
-						{INACTIVE_FORM_MESSAGE}
+						{inactiveNotice.message}
+						{inactiveNotice.action && (
+							<>
+								{' '}
+								<a
+									href={inactiveNotice.action.href}
+									className="font-semibold underline underline-offset-2"
+								>
+									{inactiveNotice.action.label}
+								</a>
+							</>
+						)}
 					</p>
 				</div>
 			)}

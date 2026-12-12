@@ -101,7 +101,11 @@ class ActionSchedulerRunner {
 		}
 
 		try {
-			/** @var Job $job */
+			/**
+			 * Job resolved from the container.
+			 *
+			 * @var Job $job
+			 */
 			$job     = $this->container->get( $class );
 			$payload = $class::payloadFromArray( $payload_data );
 			$job->handle( $payload );

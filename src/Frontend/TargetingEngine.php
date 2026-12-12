@@ -51,7 +51,8 @@ use AllFeedback\Traits\Hooks;
  *    c. If mode === "specific", accept only if at least one inclusion rule matches.
  * 3. Return the ID of the first accepted survey, or null.
  *
- * Pro add-ons can extend the rule set via `allfeedback_targeting_rule_matches`.
+ * Pro add-ons can extend the rule set via `allfeedback_targeting_rule_matches`
+ * and filter the final result via `allfeedback_survey_matches_current_page`.
  *
  * @package AllFeedback\Frontend
  * @since   1.0.0
@@ -133,7 +134,35 @@ class TargetingEngine {
 	 * @since  1.0.0
 	 */
 	private function surveyMatchesCurrentPage( Survey $survey ): bool {
-		$settings  = $survey->getSettings();
+		$settings = $survey->getSettings();
+
+		/**
+		 * Filters whether a survey shows on the current page.
+		 *
+		 * Lets add-ons narrow (or widen) free's page targeting, e.g. to exclude
+		 * pages from a survey that shows on all pages.
+		 *
+		 * @param bool                 $matched  Whether free's targeting accepts the page.
+		 * @param array<string, mixed> $settings The survey's decoded settings.
+		 * @param Survey               $survey   The survey being checked.
+		 * @since 1.2.0
+		 */
+		return (bool) apply_filters(
+			'allfeedback_survey_matches_current_page',
+			$this->matchesTargeting( $settings ),
+			$settings,
+			$survey
+		);
+	}
+
+	/**
+	 * Evaluate free's own targeting for a survey's settings.
+	 *
+	 * @param  array<string, mixed> $settings Survey::getSettings() decoded array.
+	 * @return bool
+	 * @since  1.2.0
+	 */
+	private function matchesTargeting( array $settings ): bool {
 		$targeting = (array) ( $settings['targeting'] ?? [] );
 
 		if ( empty( $targeting ) ) {

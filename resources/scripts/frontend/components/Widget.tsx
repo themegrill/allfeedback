@@ -86,7 +86,7 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 		if ( sessionIdRef.current !== '' ) return;
 		const sid = Math.random().toString( 36 ).slice( 2 ) + Date.now().toString( 36 );
 		sessionIdRef.current = sid;
-		void trackEvent( cfg.restUrl, cfg.nonce, surveyConfig.id, 'viewed', sid, getGuestId() );
+		void trackEvent( cfg, surveyConfig.id, 'viewed', sid, getGuestId() );
 	}, [ cfg, surveyConfig.id ] );
 
 	const reveal = useCallback( () => setIsRevealed( true ), [] );
@@ -122,7 +122,7 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 		if ( ! isOpen || sessionIdRef.current === '' ) return;
 		const sid = sessionIdRef.current;
 		const id  = setInterval( () => {
-			void trackEvent( cfg.restUrl, cfg.nonce, surveyConfig.id, 'heartbeat', sid, getGuestId() );
+			void trackEvent( cfg, surveyConfig.id, 'heartbeat', sid, getGuestId() );
 		}, 15_000 );
 		return () => clearInterval( id );
 	}, [ isOpen, cfg, surveyConfig.id ] );
@@ -134,7 +134,7 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 
 	const handleClose = useCallback( () => {
 		if ( sessionIdRef.current !== '' && ! hasSubmittedRef.current ) {
-			void trackEvent( cfg.restUrl, cfg.nonce, surveyConfig.id, 'abandoned', sessionIdRef.current, getGuestId() );
+			void trackEvent( cfg, surveyConfig.id, 'abandoned', sessionIdRef.current, getGuestId() );
 		}
 		stateManager.recordDismissal();
 		close();
@@ -146,7 +146,8 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 		if ( trigger === 'manual' ) return;
 
 		if ( trigger === 'auto' ) {
-			const ms = Math.max( 0, delay ) * 1000;
+			// Count the delay from page load: the session request may already have used part of it.
+			const ms = Math.max( 0, Math.max( 0, delay ) * 1000 - performance.now() );
 			const t  = setTimeout( () => {
 				reveal();
 				if ( surveyConfig.auto_open !== false ) open();
@@ -235,7 +236,6 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 						<SurveyPanel
 							cfg={ cfg }
 							surveyId={ surveyConfig.id }
-							submitNonce={ cfg.submitNonce }
 							sessionId={ sessionIdRef.current }
 							onSubmit={ handleSubmit }
 							onAutoClose={ close }

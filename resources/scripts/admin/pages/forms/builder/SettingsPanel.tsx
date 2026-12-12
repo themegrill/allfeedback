@@ -1,4 +1,5 @@
 import { ContentPicker } from '@/admin/components/ContentPicker';
+import { NumberInput } from '@/admin/components/NumberInput';
 import { Input } from '@/components/ui/input';
 import {
 	Select,
@@ -11,7 +12,8 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { __ } from '@wordpress/i18n';
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
+import { getTargetingExtensions } from './extensions';
 import type {
 	DelayUnit,
 	DismissUnit,
@@ -123,11 +125,10 @@ const NumberWithUnit = <U extends string>({
 	min?: number;
 }) => (
 	<div className="flex items-center gap-2">
-		<Input
-			type="number"
+		<NumberInput
 			min={min}
 			value={numberValue}
-			onChange={(e) => onNumberChange(Math.max(min, Number(e.target.value)))}
+			onChange={onNumberChange}
 			className="w-24"
 		/>
 		<Select value={unit} onValueChange={(v) => onUnitChange(v as U)}>
@@ -177,6 +178,10 @@ const SettingsPanel = ({
 	if (settings.targetPages !== 'none') {
 		lastTargetPages.current = settings.targetPages;
 	}
+
+	const targetingExtensions = useMemo(getTargetingExtensions, []);
+	const updateExtensions = (patch: Record<string, unknown>) =>
+		update({ extensions: { ...settings.extensions, ...patch } });
 
 	const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
 		onScrollChange?.(e.currentTarget.scrollTop > 0);
@@ -270,6 +275,14 @@ const SettingsPanel = ({
 							</Row>
 						</Collapse>
 					</div>
+					{targetingExtensions.map(({ name, Panel }) => (
+						<Panel
+							key={name}
+							settings={settings}
+							values={settings.extensions}
+							onChange={updateExtensions}
+						/>
+					))}
 				</Card>
 
 				{showAutomatically && (
@@ -345,15 +358,10 @@ const SettingsPanel = ({
 							<Collapse open={settings.displayFrequency === 'until_submit'}>
 								<div className="space-y-4">
 									<Row label={__('Max impressions', 'allfeedback')}>
-										<Input
-											type="number"
+										<NumberInput
 											min={0}
 											value={settings.maxImpressions}
-											onChange={(e) =>
-												update({
-													maxImpressions: Math.max(0, Number(e.target.value)),
-												})
-											}
+											onChange={(v) => update({ maxImpressions: v })}
 											className="w-24"
 										/>
 									</Row>
