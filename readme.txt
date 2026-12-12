@@ -4,7 +4,7 @@ Tags:              feedback, surveys, nps, customer-feedback, survey-form
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      8.2
-Stable tag:        1.3.0
+Stable tag:        1.3.1
 License:           GPLv3 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -104,7 +104,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 
 == Changelog ==
 
-= 1.3.0 - 2026-12-12 =
+= 1.3.1 - 2026-12-12 =
 * Add - Optional anonymous usage data in Settings → Advanced, off by default on free-only sites. It never includes survey content or responses.
 * Add - License tab in Settings, used by AllFeedback Pro.
 * Add - Preview of AllFeedback Pro features (conditional logic, page exclusions, AI abilities and response export), shown locked.
