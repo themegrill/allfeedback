@@ -263,6 +263,21 @@ class Logger {
 	}
 
 	/**
+	 * Apply log hardening on sites upgraded from before 1.3.0.
+	 *
+	 * Runs on admin_init. Once the secret exists, older files have been renamed,
+	 * so this does nothing more than one option read.
+	 *
+	 * @return void
+	 * @since  1.3.0
+	 */
+	public function maybeUpgrade(): void {
+		if ( get_option( self::SECRET_OPTION, '' ) === '' && is_dir( $this->logDir() ) ) {
+			$this->ensureDirectory();
+		}
+	}
+
+	/**
 	 * Random part of log file names, created on first use.
 	 *
 	 * @return string Lowercase hex, so file IDs still match the logs REST route.
@@ -290,8 +305,19 @@ class Logger {
 
 		foreach ( is_array( $files ) ? $files : [] as $file ) {
 			$target = substr( $file, 0, -4 ) . '-' . $this->secret() . '.log';
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
-			if ( file_exists( $target ) || ! @rename( $file, $target ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+
+			if ( ! file_exists( $target ) ) {
+				// A failed rename keeps the old file, so no log is lost.
+				// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged
+				@rename( $file, $target );
+				continue;
+			}
+
+			// Both exist: move the old entries into the new file, then remove the old one.
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$old = file_get_contents( $file );
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+			if ( $old !== false && file_put_contents( $target, $old, FILE_APPEND | LOCK_EX ) !== false ) {
 				wp_delete_file( $file );
 			}
 		}

@@ -345,8 +345,11 @@ class SubmitController extends RestController {
 	 */
 	private function onlySurveyFields( array $data, Survey $survey ): array {
 		$field_ids = [];
+		$schema    = $survey->getFormSchema();
+		// Older surveys store a plain list of fields instead of sections.
+		$sections = array_is_list( $schema ) ? [ [ 'fields' => $schema ] ] : (array) ( $schema['sections'] ?? [] );
 
-		foreach ( (array) ( $survey->getFormSchema()['sections'] ?? [] ) as $section ) {
+		foreach ( $sections as $section ) {
 			foreach ( (array) ( $section['fields'] ?? [] ) as $field ) {
 				$id = (string) ( $field['id'] ?? '' );
 				if ( $id !== '' ) {
