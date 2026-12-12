@@ -189,6 +189,20 @@ class WpdbSurveyRepository implements SurveyRepository {
 	}
 
 	/**
+	 * Reset the denormalised response counter to the real number of stored responses.
+	 *
+	 * @param  int $id Survey primary key.
+	 * @return void
+	 * @since  1.3.0
+	 */
+	public function recountResponses( int $id ): void {
+		global $wpdb;
+		$responses_table = $wpdb->prefix . 'af_responses';
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query( $wpdb->prepare( "UPDATE {$this->table} SET response_count = ( SELECT COUNT(*) FROM {$responses_table} WHERE survey_id = %d ) WHERE id = %d", $id, $id ) );
+	}
+
+	/**
 	 * Retrieve multiple surveys by their primary keys in one query, keyed by survey ID.
 	 *
 	 * @param  int[] $ids Survey primary keys.

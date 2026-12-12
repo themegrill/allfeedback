@@ -297,6 +297,33 @@ class WpdbResponseRepository implements ResponseRepository {
 	}
 
 	/**
+	 * Get the distinct survey IDs the given responses belong to.
+	 *
+	 * @param  int[] $ids Response primary keys.
+	 * @return int[]      Survey IDs.
+	 * @since  1.3.0
+	 */
+	public function findSurveyIdsByResponseIds( array $ids ): array {
+		if ( empty( $ids ) ) {
+			return [];
+		}
+
+		global $wpdb;
+
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+
+		return array_map(
+			'intval',
+			$wpdb->get_col( // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT DISTINCT survey_id FROM {$this->table} WHERE id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...$ids
+				)
+			)
+		);
+	}
+
+	/**
 	 * Bulk-delete multiple Responses by their primary keys in a single query.
 	 *
 	 * @param  int[] $ids Response primary keys to delete.

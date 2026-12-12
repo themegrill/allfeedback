@@ -129,6 +129,15 @@ interface ResponseRepository {
 	public function deleteManyBySurveyId( array $ids, int $survey_id ): array;
 
 	/**
+	 * Get the distinct survey IDs the given responses belong to.
+	 *
+	 * @param  int[] $ids Response primary keys.
+	 * @return int[]      Survey IDs.
+	 * @since  1.3.0
+	 */
+	public function findSurveyIdsByResponseIds( array $ids ): array;
+
+	/**
 	 * Permanently remove all Responses belonging to a given Survey.
 	 *
 	 * @param  int $survey_id Survey primary key.

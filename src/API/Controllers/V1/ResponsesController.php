@@ -291,8 +291,13 @@ class ResponsesController extends RestController {
 			return $this->errorResponse( __( 'No response IDs provided.', 'allfeedback' ), 422 );
 		}
 
-		$failed  = $this->response_repository->deleteMany( $ids );
-		$deleted = count( $ids ) - count( $failed );
+		$survey_ids = $this->response_repository->findSurveyIdsByResponseIds( $ids );
+		$failed     = $this->response_repository->deleteMany( $ids );
+		$deleted    = count( $ids ) - count( $failed );
+
+		foreach ( $survey_ids as $survey_id ) {
+			$this->survey_repository->recountResponses( $survey_id );
+		}
 
 		$this->logger->info(
 			'Global bulk response deletion completed.',
@@ -540,6 +545,10 @@ class ResponsesController extends RestController {
 
 		$failed  = $this->response_repository->deleteManyBySurveyId( $ids, $survey_id );
 		$deleted = count( $ids ) - count( $failed );
+
+		if ( $deleted > 0 ) {
+			$this->survey_repository->recountResponses( $survey_id );
+		}
 
 		$this->logger->info(
 			'Bulk response deletion completed.',
