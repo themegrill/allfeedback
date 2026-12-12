@@ -26,6 +26,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../styles/admin.pcss';
+import './pro-placeholders';
 import { createRouter } from './router';
 
 export const router = createRouter();

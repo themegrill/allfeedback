@@ -1,6 +1,5 @@
 import type { Settings as SettingsData } from '@/admin/api/settings';
 import { settingsApi } from '@/admin/api/settings';
-import { getLicensePage } from '@/admin/pages/settings/LicenseSettings';
 import { settingsQuery } from '@/admin/queries/settings';
 import type { FileRoutesByFullPath } from '@/admin/routeTree.gen';
 import { Button } from '@/components/ui/button';
@@ -61,7 +60,7 @@ const NAV_ITEMS: NavItem[] = [
 	},
 ];
 
-// Only shown when an add-on (AllFeedback Pro) supplies the License page.
+// AllFeedback Pro fills this page in; without it, the page explains what it is for.
 const LICENSE_NAV_ITEM: NavItem = {
 	label: __('License', 'allfeedback'),
 	icon: KeyRound,
@@ -95,9 +94,7 @@ const Settings = () => {
 		Record<string, Record<string, unknown>>
 	>({});
 	const anyDirty = Object.values(dirtyMap).some(Boolean);
-	const navItems = getLicensePage()
-		? [...NAV_ITEMS, LICENSE_NAV_ITEM]
-		: NAV_ITEMS;
+	const navItems = [...NAV_ITEMS, LICENSE_NAV_ITEM];
 	// The License page saves on its own, so it has no Save footer.
 	const onLicensePage = useRouterState({
 		select: (s) => s.location.pathname === '/settings/license',
