@@ -5,6 +5,7 @@ export type Settings = {
 		widget: {
 			color:            string;
 			position:         'bottom-right' | 'bottom-left' | 'side-tab';
+			tab_label:        string;
 			trigger:          'auto' | 'scroll' | 'exit-intent' | 'manual';
 			delay:            number;
 			scroll_threshold: number;

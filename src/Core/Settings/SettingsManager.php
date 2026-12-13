@@ -105,6 +105,7 @@ class SettingsManager {
 			'widget' => [
 				'color'            => '#6366F1',
 				'position'         => 'bottom-right',
+				'tab_label'        => 'Feedback',
 				'trigger'          => 'auto',
 				'delay'            => 0,
 				'scroll_threshold' => 50,
@@ -510,6 +511,12 @@ class SettingsManager {
 								'enum'        => self::ENUMS['general']['widget']['position'],
 								'description' => \__( 'Trigger button position. One of: bottom-right, bottom-left, side-tab.', 'allfeedback' ),
 							],
+							'tab_label'        => [
+								'type'        => 'string',
+								'default'     => self::DEFAULTS['general']['widget']['tab_label'],
+								'maxLength'   => 40,
+								'description' => \__( 'Text on the side tab launcher (position = side-tab only).', 'allfeedback' ),
+							],
 							'trigger'          => [
 								'type'        => 'string',
 								'default'     => self::DEFAULTS['general']['widget']['trigger'],
@@ -681,6 +688,11 @@ class SettingsManager {
 
 			if ( $field === 'color' && ! preg_match( '/^#([0-9a-fA-F]{3}){1,2}$/', $sanitised ) ) {
 				return $this->getDefaults()[ $page ][ $section ][ $field ];
+			}
+
+			if ( $field === 'tab_label' ) {
+				$sanitised = trim( mb_substr( $sanitised, 0, 40 ) );
+				return $sanitised !== '' ? $sanitised : $this->getDefaults()[ $page ][ $section ][ $field ];
 			}
 
 			if ( str_ends_with( $field, '_email' ) ) {

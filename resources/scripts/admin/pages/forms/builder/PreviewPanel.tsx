@@ -1029,7 +1029,8 @@ const PreviewPanel = ({
 														color: '#fff',
 													}}
 												>
-													{settings.widgetLabel ||
+													{settings.tabLabel.trim() ||
+														cachedWidget?.tab_label?.trim() ||
 														__('Feedback', 'allfeedback')}
 												</span>
 											</button>

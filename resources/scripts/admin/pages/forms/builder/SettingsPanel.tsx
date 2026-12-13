@@ -193,8 +193,8 @@ const SettingsPanel = ({
 			onScroll={handleScroll}
 		>
 			<div className="w-full space-y-4">
-				<Card title={__('Widget Label', 'allfeedback')}>
-					<Row label={__('Widget label', 'allfeedback')}>
+				<Card title={__('Widget Title', 'allfeedback')}>
+					<Row label={__('Widget title', 'allfeedback')}>
 						<Input
 							type="text"
 							value={settings.widgetLabel}

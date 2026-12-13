@@ -1,4 +1,7 @@
+import { settingsQuery } from '@/admin/queries/settings';
+import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { useQuery } from '@tanstack/react-query';
 import { __ } from '@wordpress/i18n';
 import {
 	Check,
@@ -256,6 +259,11 @@ const StylingPanel = ({
 	const set = <K extends keyof FormSettings>(key: K, value: FormSettings[K]) =>
 		onChange({ ...settings, [key]: value });
 
+	const { data: globalSettings } = useQuery(settingsQuery());
+	const globalWidget = globalSettings?.general?.widget;
+	const isSideTab =
+		(settings.widgetPosition || globalWidget?.position) === 'side-tab';
+
 	return (
 		<div className="bg-background flex-1 overflow-y-auto p-5">
 			<div className="w-full space-y-4">
@@ -286,6 +294,26 @@ const StylingPanel = ({
 						})}
 					</div>
 				</SectionCard>
+
+				{isSideTab && (
+					<SectionCard title={__('Side Tab Text', 'allfeedback')}>
+						<Input
+							type="text"
+							maxLength={40}
+							value={settings.tabLabel}
+							placeholder={
+								globalWidget?.tab_label || __('Feedback', 'allfeedback')
+							}
+							onChange={(e) => set('tabLabel', e.target.value)}
+						/>
+						<p className="text-foreground/50 mt-2 text-xs">
+							{__(
+								'Text on the side tab. Leave empty to use the global setting.',
+								'allfeedback',
+							)}
+						</p>
+					</SectionCard>
+				)}
 
 				{isMultiStep && (
 					<SectionCard title={__('Progress Indicator', 'allfeedback')}>

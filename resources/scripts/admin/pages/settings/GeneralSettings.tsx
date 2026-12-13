@@ -1,6 +1,7 @@
 import type { Settings } from '@/admin/api/settings';
 import { useSettingsDirty } from '@/admin/pages/settings/Settings';
 import { settingsQuery } from '@/admin/queries/settings';
+import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import UnsavedChangesBadge from '@/components/ui/unsaved-changes-badge';
 import { cn } from '@/lib/utils';
@@ -212,9 +213,12 @@ const GeneralSettingsSkeleton = () => (
 	</div>
 );
 
+const DEFAULT_TAB_LABEL = 'Feedback';
+
 const DEFAULT_VALUES = {
 	widget_color: DEFAULT_WIDGET_COLOR,
 	widget_position: 'bottom-right' as Position,
+	tab_label: DEFAULT_TAB_LABEL,
 };
 
 const FORM_KEY = 'general';
@@ -239,6 +243,7 @@ const GeneralSettings = () => {
 				widget_color: stagedWidget.color ?? DEFAULT_VALUES.widget_color,
 				widget_position:
 					stagedWidget.position ?? DEFAULT_VALUES.widget_position,
+				tab_label: stagedWidget.tab_label ?? DEFAULT_VALUES.tab_label,
 			}
 		: data
 			? {
@@ -246,6 +251,7 @@ const GeneralSettings = () => {
 						data.general.widget.color ?? DEFAULT_VALUES.widget_color,
 					widget_position:
 						data.general.widget.position ?? DEFAULT_VALUES.widget_position,
+					tab_label: data.general.widget.tab_label ?? DEFAULT_VALUES.tab_label,
 				}
 			: DEFAULT_VALUES;
 
@@ -272,6 +278,7 @@ const GeneralSettings = () => {
 				widget_color: data.general.widget.color ?? DEFAULT_VALUES.widget_color,
 				widget_position:
 					data.general.widget.position ?? DEFAULT_VALUES.widget_position,
+				tab_label: data.general.widget.tab_label ?? DEFAULT_VALUES.tab_label,
 			},
 			{ keepDefaultValues: true },
 		);
@@ -287,9 +294,12 @@ const GeneralSettings = () => {
 			data?.general.widget.color ?? DEFAULT_VALUES.widget_color;
 		const serverPosition =
 			data?.general.widget.position ?? DEFAULT_VALUES.widget_position;
+		const serverTabLabel =
+			data?.general.widget.tab_label ?? DEFAULT_VALUES.tab_label;
 		if (
 			values.widget_color === serverColor &&
-			values.widget_position === serverPosition
+			values.widget_position === serverPosition &&
+			values.tab_label === serverTabLabel
 		)
 			return;
 		setDirty(FORM_KEY, true);
@@ -298,6 +308,7 @@ const GeneralSettings = () => {
 				widget: {
 					color: values.widget_color,
 					position: values.widget_position,
+					tab_label: values.tab_label.trim() || DEFAULT_TAB_LABEL,
 				},
 			},
 		} as Record<string, unknown>);
@@ -337,6 +348,19 @@ const GeneralSettings = () => {
 						color={values.widget_color}
 					/>
 				</Row>
+
+				{values.widget_position === 'side-tab' && (
+					<Row label={__('Side tab text', 'allfeedback')}>
+						<Input
+							type="text"
+							className="max-w-xs"
+							maxLength={40}
+							value={values.tab_label}
+							placeholder={__('Feedback', 'allfeedback')}
+							onChange={(e) => form.setFieldValue('tab_label', e.target.value)}
+						/>
+					</Row>
+				)}
 			</div>
 		</div>
 	);

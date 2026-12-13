@@ -174,6 +174,7 @@ const serializeSettings = (s: FormSettings): Record<string, unknown> => ({
 const serializeStyling = (s: FormSettings): Record<string, unknown> => ({
 	widget_position: s.widgetPosition,
 	widget_icon: s.triggerIcon,
+	tab_label: s.tabLabel.trim().slice(0, 40),
 	progress_indicator: s.progressIndicator,
 });
 
@@ -277,6 +278,7 @@ const deserializeStyling = (
 	...(raw.widget_icon !== undefined && {
 		triggerIcon: raw.widget_icon as FormSettings['triggerIcon'],
 	}),
+	...(typeof raw.tab_label === 'string' && { tabLabel: raw.tab_label }),
 	...(raw.progress_indicator !== undefined && {
 		progressIndicator:
 			raw.progress_indicator as FormSettings['progressIndicator'],
