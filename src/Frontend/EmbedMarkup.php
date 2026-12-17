@@ -28,7 +28,7 @@ final class EmbedMarkup {
 	/**
 	 * Return the embed container for a survey, with its data and a loading spinner.
 	 *
-	 * @param  Survey $survey    Live survey.
+	 * @param  Survey $survey    Published survey, live or paused.
 	 * @param  int    $survey_id Survey ID to render; may differ from the survey's own after a filter.
 	 * @param  string $color     Accent color for the spinner, a hex value; empty for the default.
 	 * @return string
@@ -44,6 +44,11 @@ final class EmbedMarkup {
 				esc_attr( Audience::of( $survey->getSettings() ) ),
 				esc_attr( (string) wp_json_encode( self::surveyData( $survey ) ) )
 			);
+
+			// Paused: wait for the session request instead of showing straight away.
+			if ( ! $survey->isLive() ) {
+				$data_attrs .= ' data-paused="1"';
+			}
 		}
 
 		$style = preg_match( '/^#[0-9a-fA-F]{3,8}$/', $color ) ? sprintf( ' style="--allfb-color:%s"', esc_attr( $color ) ) : '';

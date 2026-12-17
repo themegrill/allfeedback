@@ -42,6 +42,13 @@ final class PageCache {
 	private const DELAY = 60;
 
 	/**
+	 * Option holding the add-on features that were active on the last request.
+	 *
+	 * @since 1.3.2
+	 */
+	private const FEATURES_OPTION = 'allfeedback_active_features_seen';
+
+	/**
 	 * Schedule a purge when a survey that is or was published changes.
 	 *
 	 * Hooked to `allfeedback_survey_updated`.
@@ -76,6 +83,47 @@ final class PageCache {
 	}
 
 	/**
+	 * Purge right away when the active add-on features change, e.g. a Pro license
+	 * is lost or restored, or Pro is turned on or off. That pauses or resumes
+	 * surveys without saving them, so onSurveyUpdated() never runs.
+	 *
+	 * Hooked to `wp_loaded`, after add-ons register their features.
+	 *
+	 * @return void
+	 * @since  1.3.2
+	 */
+	public static function onFeaturesMaybeChanged(): void {
+		$features = array_unique( array_map( 'strval', (array) apply_filters( 'allfeedback_active_features', [] ) ) );
+		sort( $features );
+		$current = implode( ',', $features );
+
+		$seen = get_option( self::FEATURES_OPTION, null );
+		if ( $seen === $current ) {
+			return;
+		}
+
+		update_option( self::FEATURES_OPTION, $current, true );
+
+		// First run: nothing to compare with yet.
+		if ( null === $seen ) {
+			return;
+		}
+
+		/**
+		 * Filters whether AllFeedback clears the page cache when the active add-on features change.
+		 *
+		 * @since 1.3.2
+		 *
+		 * @param bool   $purge   True to purge.
+		 * @param string $current Active feature ids, sorted and comma-separated.
+		 * @param string $seen    The ids from before the change.
+		 */
+		if ( apply_filters( 'allfeedback_purge_page_cache_on_features_change', true, $current, (string) $seen ) ) {
+			self::purge();
+		}
+	}
+
+	/**
 	 * Clear the page cache of the caching plugins we know.
 	 *
 	 * @return void
@@ -92,6 +140,7 @@ final class PageCache {
 			wp_cache_clear_cache();
 		}
 		do_action( 'litespeed_purge_all' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache's own purge hook.
+		self::purgeCloudflare();
 
 		/**
 		 * Fires after AllFeedback clears the page cache. Hook a CDN purge here.
@@ -99,5 +148,27 @@ final class PageCache {
 		 * @since 1.2.1
 		 */
 		do_action( 'allfeedback_page_cache_purged' );
+	}
+
+	/**
+	 * Purge Cloudflare through the official Cloudflare plugin, when it is connected.
+	 * Without that plugin there are no credentials to purge with; the session
+	 * request still hides or shows paused surveys on cached pages.
+	 *
+	 * @return void
+	 * @since  1.3.2
+	 */
+	private static function purgeCloudflare(): void {
+		$class = '\\Cloudflare\\APO\\WordPress\\Hooks';
+		if ( ! class_exists( $class ) || ! method_exists( $class, 'purgeCacheEverything' ) ) {
+			return;
+		}
+
+		try {
+			( new $class() )->purgeCacheEverything();
+		} catch ( \Throwable $e ) {
+			// A failed CDN purge must not break the request that triggered it.
+			unset( $e );
+		}
 	}
 }

@@ -84,6 +84,8 @@ interface EmbedMount {
 	surveyId: number;
 	/** Survey audience from the page markup; absent on pages cached before 1.2.1. */
 	audience: string | undefined;
+	/** The survey was paused when the page was rendered; the session request decides. */
+	paused:   boolean;
 }
 
 function readEmbeds(): EmbedMount[] {
@@ -97,14 +99,14 @@ function readEmbeds(): EmbedMount[] {
 					// Malformed data: the survey is fetched instead.
 				}
 			}
-			return { el, surveyId, audience: el.dataset.audience };
+			return { el, surveyId, audience: el.dataset.audience, paused: el.dataset.paused === '1' };
 		} )
 		.filter( ( m ) => m.surveyId > 0 );
 }
 
 /** True when the embed can show before the session request: everyone may see it and its questions are in the page. */
 function canRenderEarly( mount: EmbedMount ): boolean {
-	return mount.audience === 'all' && cachedSurvey( mount.surveyId ) !== null;
+	return mount.audience === 'all' && ! mount.paused && cachedSurvey( mount.surveyId ) !== null;
 }
 
 function renderEmbed( cfg: AllfbConfig, mount: EmbedMount ): Root {
@@ -128,7 +130,12 @@ function finishEmbeds( cfg: AllfbConfig, mounts: EmbedMount[], early: Map<EmbedM
 
 		if ( root ) {
 			// No session: keep the form; submitting retries the session.
-			if ( session && ! isAllowed( mount.surveyId, session ) ) {
+			if ( ! session ) return;
+			// Paused or gone since the page was cached: remove it.
+			if ( ! session.surveys[ String( mount.surveyId ) ] ) {
+				root.unmount();
+				mount.el.replaceChildren();
+			} else if ( ! isAllowed( mount.surveyId, session ) ) {
 				root.render( <SurveyUnavailable /> );
 			}
 			return;
@@ -136,6 +143,11 @@ function finishEmbeds( cfg: AllfbConfig, mounts: EmbedMount[], early: Map<EmbedM
 
 		if ( ! session ) {
 			createRoot( mount.el ).render( <p className="allfb-panel__error">Unable to load survey.</p> );
+			return;
+		}
+		// Not live (paused or gone): show nothing, as an uncached page would.
+		if ( ! session.surveys[ String( mount.surveyId ) ] ) {
+			mount.el.replaceChildren();
 			return;
 		}
 		if ( ! isAllowed( mount.surveyId, session ) ) {

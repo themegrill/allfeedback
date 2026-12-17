@@ -95,6 +95,7 @@ class FrontendServiceProvider implements ServiceProvider {
 		$this->addAction( 'wp_ajax_nopriv_' . self::SESSION_ACTION, [ $this, 'sendVisitorSession' ] );
 		$this->addAction( 'allfeedback_survey_updated', [ PageCache::class, 'onSurveyUpdated' ], 10, 2 );
 		$this->addAction( PageCache::PURGE_HOOK, [ PageCache::class, 'purge' ] );
+		$this->addAction( 'wp_loaded', [ PageCache::class, 'onFeaturesMaybeChanged' ] );
 	}
 
 	/**
@@ -212,7 +213,7 @@ class FrontendServiceProvider implements ServiceProvider {
 		$repo   = $this->container->get( SurveyRepository::class );
 		$survey = $repo->findById( $survey_id );
 
-		if ( $survey === null || ! $survey->isLive() ) {
+		if ( $survey === null || ! $survey->getStatus()->isPublished() ) {
 			return '';
 		}
 
