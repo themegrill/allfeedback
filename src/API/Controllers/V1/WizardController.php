@@ -151,6 +151,11 @@ class WizardController extends RestController {
 		$from_name       = sanitize_text_field( (string) ( $request->get_param( 'from_name' ) ?? '' ) );
 		$from_email      = sanitize_email( (string) ( $request->get_param( 'from_email' ) ?? '' ) );
 
+		$usage_tracking = $request->get_param( 'usage_tracking' );
+		if ( is_bool( $usage_tracking ) ) {
+			$this->settings_manager->set( 'advanced.plugin.usage_tracking', $usage_tracking );
+		}
+
 		// Apply widget appearance settings immediately.
 		$widget = (array) $this->settings_manager->get( 'general.widget' );
 		$this->settings_manager->setSection(
@@ -540,6 +545,12 @@ class WizardController extends RestController {
 				sanitize:    'sanitize_email',
 				default:     '',
 			),
+			'usage_tracking'  => [
+				'description'       => __( 'Share usage and site data with ThemeGrill to improve AllFeedback.', 'allfeedback' ),
+				'type'              => 'boolean',
+				'sanitize_callback' => 'rest_sanitize_boolean',
+				'validate_callback' => 'rest_validate_request_arg',
+			],
 			'consent'         => $this->argBoolean(
 				description: __( 'Show a consent notice to visitors before recording responses.', 'allfeedback' ),
 				default:     true,

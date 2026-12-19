@@ -4,6 +4,8 @@ declare const __ALLFB_ADMIN__: {
 
 	adminEmail: string;
 
+	usageTracking: 'yes' | 'no';
+
 	widgetColor: string;
 
 	widgetPosition: string;

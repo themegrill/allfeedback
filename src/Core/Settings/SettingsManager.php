@@ -81,7 +81,7 @@ class SettingsManager {
 
 	/**
 	 * Option the ThemeGrill SDK Logger reads to decide whether to send
-	 * anonymous usage data ('yes' or 'no'). It is the source of truth for
+	 * usage data ('yes' or 'no'). It is the source of truth for
 	 * `advanced.plugin.usage_tracking`, so the SDK's own opt-in notice and
 	 * this setting always agree.
 	 *
@@ -184,6 +184,15 @@ class SettingsManager {
 	 * @since 1.0.0
 	 */
 	private ?array $effective_defaults = null;
+
+	/**
+	 * Use only a saved choice for the wizard, without the SDK's license-based default.
+	 *
+	 * @return bool
+	 */
+	public function hasUsageTrackingOptIn(): bool {
+		return 'yes' === \get_option( self::LOGGER_FLAG_OPTION, 'no' );
+	}
 
 	/**
 	 * Return all settings merged with defaults.
@@ -608,7 +617,7 @@ class SettingsManager {
 							'usage_tracking'      => [
 								'type'        => 'boolean',
 								'default'     => self::DEFAULTS['advanced']['plugin']['usage_tracking'],
-								'description' => \__( 'Send anonymous usage data (counts and settings only, never survey content or responses) to help improve AllFeedback.', 'allfeedback' ),
+								'description' => \__( 'Share usage counts, settings, site URL and environment details with ThemeGrill to improve AllFeedback. Survey content and responses are excluded.', 'allfeedback' ),
 							],
 						],
 					],

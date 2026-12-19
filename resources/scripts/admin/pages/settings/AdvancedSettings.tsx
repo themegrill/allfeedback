@@ -419,9 +419,9 @@ const AdvancedSettings = () => {
 						/>
 					</Row>
 					<Row
-						label={__('Send anonymous usage data', 'allfeedback')}
+						label={__('Share usage data', 'allfeedback')}
 						description={__(
-							'Share counts and settings, never survey content or responses, to help us improve AllFeedback.',
+							'Share usage counts, settings, your site URL and environment details with ThemeGrill. Survey content and responses are excluded.',
 							'allfeedback',
 						)}
 					>

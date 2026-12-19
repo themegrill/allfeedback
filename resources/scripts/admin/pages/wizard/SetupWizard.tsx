@@ -1,4 +1,3 @@
-import { type Settings } from '@/admin/api/settings';
 import {
 	WIZARD_STATUS_QUERY_KEY,
 	wizardApi,
@@ -7,6 +6,7 @@ import {
 import { settingsQuery } from '@/admin/queries/settings';
 import AllFeedbackLogo from '@/admin/components/AllFeedbackLogo';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -52,6 +52,7 @@ function getInitialState(): WizardCompletePayload {
 		admin_email:  typeof __ALLFB_ADMIN__ !== 'undefined' ? __ALLFB_ADMIN__.adminEmail : '',
 		from_name:    'AllFeedback',
 		from_email:   typeof __ALLFB_ADMIN__ !== 'undefined' ? __ALLFB_ADMIN__.adminEmail : '',
+		usage_tracking: typeof __ALLFB_ADMIN__ !== 'undefined' && __ALLFB_ADMIN__.usageTracking === 'yes',
 		consent:      true,
 		anonymize_ip: true,
 		retention:    '12m',
@@ -88,22 +89,14 @@ export default function SetupWizard() {
 	}, []);
 
 	const finish = useCallback(
-		async (target: 'editor' | 'forms' = 'forms') => {
+		async (target: 'editor' | 'forms' | 'skip' = 'forms') => {
 			setSubmitting(true);
 			try {
-				const res = await wizardApi.complete(state);
+				const res = await wizardApi.complete(
+					target === 'skip' ? { ...state, usage_tracking: getInitialState().usage_tracking } : state,
+				);
 				queryClient.setQueryData(WIZARD_STATUS_QUERY_KEY, { status: 'completed' });
-				queryClient.setQueryData<Settings>(settingsQuery().queryKey, (old) => ({
-					...( old ?? {} as Settings ),
-					general: {
-						...( old?.general ?? {} as Settings['general'] ),
-						widget: {
-							...( old?.general?.widget ?? {} as Settings['general']['widget'] ),
-							color:    state.brand_color,
-							position: state.position as Settings['general']['widget']['position'],
-						},
-					},
-				}));
+				await queryClient.invalidateQueries({ queryKey: settingsQuery().queryKey });
 				if (target === 'editor' && res.id) {
 					navigate({ to: '/builder', search: { id: res.id, new: true } });
 				} else {
@@ -152,7 +145,7 @@ export default function SetupWizard() {
 					{step < STEPS.length - 1 && (
 						<button
 							type="button"
-							onClick={() => finish('forms')}
+							onClick={() => finish('skip')}
 							className="group text-muted-foreground hover:text-primary flex items-center gap-1.5 text-sm font-medium transition-all hover:underline hover:underline-offset-4"
 						>
 							{__('Skip setup', 'allfeedback')}
@@ -256,8 +249,25 @@ export default function SetupWizard() {
 			</main>
 
 			{!isDone && !isFinalStep && (
-				<footer className="border-border/50 bg-card flex h-[76px] shrink-0 items-center justify-end border-t px-4 md:px-10">
-					<div className="flex gap-3">
+				<footer className="border-border/50 bg-card flex min-h-[76px] shrink-0 flex-col justify-center gap-3 border-t px-4 py-3 md:flex-row md:items-center md:gap-8 md:px-10">
+					{step === 0 && (
+						<label className="text-foreground flex cursor-pointer items-start gap-3">
+							<Checkbox
+								checked={state.usage_tracking}
+								onCheckedChange={(usage_tracking) => set({ usage_tracking })}
+								className="mt-0.5"
+							/>
+							<span className="flex flex-col gap-0.5">
+								<span className="text-base font-semibold leading-5">
+									{__('Help improve AllFeedback', 'allfeedback')}
+								</span>
+								<span className="text-muted-foreground text-sm leading-5">
+									{__('Share usage counts, settings, your site URL and environment details with ThemeGrill. Survey content and responses are excluded.', 'allfeedback')}
+								</span>
+							</span>
+						</label>
+					)}
+					<div className="ml-auto flex shrink-0 gap-3">
 						{step > 0 && (
 							<Button variant="secondary" className="h-11 px-6" onClick={() => goto(step - 1)}>
 								<ArrowLeft className="mr-2 size-4" />

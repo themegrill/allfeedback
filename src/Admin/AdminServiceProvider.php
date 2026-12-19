@@ -339,6 +339,7 @@ class AdminServiceProvider implements ServiceProvider {
 			[
 				'adminUrl'        => admin_url( 'admin.php' ),
 				'adminEmail'      => $is_admin ? sanitize_email( (string) get_option( 'admin_email', '' ) ) : null,
+				'usageTracking'   => $is_admin && $this->settings_manager->hasUsageTrackingOptIn() ? 'yes' : 'no',
 				'widgetColor'     => $widget['color'] ?? '#6366f1',
 				'widgetPosition'  => $widget['position'] ?? 'bottom-right',
 				'pluginUrl'       => Constants::url(),

@@ -12,6 +12,7 @@ export type WizardCompletePayload = {
 	admin_email:  string;
 	from_name:    string;
 	from_email:   string;
+	usage_tracking: boolean;
 	consent:      boolean;
 	anonymize_ip: boolean;
 	retention:    string;
