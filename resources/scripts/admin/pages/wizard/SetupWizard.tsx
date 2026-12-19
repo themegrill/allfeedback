@@ -44,6 +44,11 @@ const STEP_HEADERS: Record<StepId, { title: string; desc: string }> = {
 	final: { title: '', desc: '' },
 };
 
+// Saved choice, used when setup is skipped: the opt-in box is never shown then.
+function hasSavedUsageOptIn(): boolean {
+	return typeof __ALLFB_ADMIN__ !== 'undefined' && __ALLFB_ADMIN__.usageTracking === 'yes';
+}
+
 function getInitialState(): WizardCompletePayload {
 	return {
 		template:     'nps',
@@ -53,7 +58,7 @@ function getInitialState(): WizardCompletePayload {
 		admin_email:  typeof __ALLFB_ADMIN__ !== 'undefined' ? __ALLFB_ADMIN__.adminEmail : '',
 		from_name:    'AllFeedback',
 		from_email:   typeof __ALLFB_ADMIN__ !== 'undefined' ? __ALLFB_ADMIN__.adminEmail : '',
-		usage_tracking: typeof __ALLFB_ADMIN__ !== 'undefined' && __ALLFB_ADMIN__.usageTracking === 'yes',
+		usage_tracking: true,
 		consent:      true,
 		anonymize_ip: true,
 		retention:    '12m',
@@ -97,7 +102,7 @@ export default function SetupWizard() {
 				const res = await wizardApi.complete({
 					...state,
 					skipped,
-					usage_tracking: skipped ? getInitialState().usage_tracking : state.usage_tracking,
+					usage_tracking: skipped ? hasSavedUsageOptIn() : state.usage_tracking,
 				});
 				queryClient.setQueryData(WIZARD_STATUS_QUERY_KEY, { status: 'completed' });
 				await queryClient.invalidateQueries({ queryKey: settingsQuery().queryKey });

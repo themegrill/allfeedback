@@ -75,7 +75,7 @@ All feedback you collect stays in your own WordPress database. AllFeedback does 
 
 = Does AllFeedback send any data to ThemeGrill? =
 
-Usage sharing is off by default in AllFeedback Free and on by default with AllFeedback Pro. You can opt in during setup, through the installation notice, or under AllFeedback → Settings → Advanced → Share usage data. You can turn it off there at any time.
+The usage sharing box in the setup wizard is ticked by default, and you can untick it before you finish setup. If you skip setup, usage sharing stays off in AllFeedback Free; it is on by default with AllFeedback Pro. You can also opt in through the installation notice, and change it at any time under AllFeedback → Settings → Advanced → Share usage data.
 
 When enabled, AllFeedback sends your site URL, WordPress, PHP and AllFeedback versions, installation time, locale, theme details, active plugin list, license status, available Pro features, setup choices (template, widget position, brand color and whether setup was skipped), selected settings, and survey, response and session counts to api.themegrill.com. The usage report excludes survey questions, individual answers, email addresses, license keys and visitor IP addresses.
 
@@ -108,7 +108,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 
 = 1.4.0 - 2026-12-19 =
 * Add - Place headings and explanatory text between survey questions.
-* Add - Choose whether to share usage data during setup. Usage reports now include the PHP version, setup choices and whether setup was skipped.
+* Add - Share usage data from the setup wizard (ticked by default, untick it to opt out). Usage reports now include the PHP version, setup choices and whether setup was skipped.
 * Add - Support respondent emails in AllFeedback Pro 1.1.0.
 * Tweak - Show the AllFeedback Pro version next to the free version in the admin header when Pro is active.
 * Tweak - Send a test email to a separate recipient from Settings → Email without changing your notification address.
