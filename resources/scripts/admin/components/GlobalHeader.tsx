@@ -3,7 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import AllFeedbackLogo from '@/admin/components/AllFeedbackLogo';
@@ -125,7 +125,14 @@ const GlobalHeader = () => {
 						variant="secondary"
 						className="border-brand-400 border-[1.5px] bg-white px-2.5 py-1 text-base font-medium"
 					>
-						v{__ALLFB_ADMIN__.version}
+						{__ALLFB_ADMIN__.proVersion
+							? sprintf(
+									/* translators: 1: Free version, 2: Pro version. */
+									__('Free v%1$s / Pro v%2$s', 'allfeedback'),
+									__ALLFB_ADMIN__.version,
+									__ALLFB_ADMIN__.proVersion,
+								)
+							: `v${__ALLFB_ADMIN__.version}`}
 					</Badge>
 					<button
 						type="button"

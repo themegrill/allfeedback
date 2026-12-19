@@ -25,6 +25,8 @@ declare const __ALLFB_ADMIN__: {
 	// Plugin
 	version: string;
 
+	proVersion: string | null;
+
 	// WordPress Environment
 	homeUrl: string;
 

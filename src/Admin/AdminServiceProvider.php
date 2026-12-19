@@ -349,6 +349,7 @@ class AdminServiceProvider implements ServiceProvider {
 				'nonce'           => wp_create_nonce( 'wp_rest' ),
 				'submitNonce'     => wp_create_nonce( 'allfeedback_submit' ),
 				'version'         => Constants::VERSION,
+				'proVersion'      => defined( 'ALLFEEDBACK_PRO_VERSION' ) ? (string) ALLFEEDBACK_PRO_VERSION : null,
 				'homeUrl'         => get_home_url(),
 				'siteUrl'         => get_site_url(),
 				'wpVersion'       => get_bloginfo( 'version' ),
