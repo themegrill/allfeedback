@@ -22,7 +22,7 @@ export const wizardApi = {
 	getStatus: () =>
 		request<WizardStatus>( '/wizard' ),
 
-	complete: ( data: WizardCompletePayload ) =>
+	complete: ( data: WizardCompletePayload & { skipped: boolean } ) =>
 		request<{ status: string; id?: number }>( '/wizard/complete', { method: 'POST', data } ),
 };
 

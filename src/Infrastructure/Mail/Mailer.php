@@ -50,22 +50,27 @@ class Mailer {
 	 * @param  string   $subject Email subject line.
 	 * @param  string   $body    Plain text or partial HTML body content.
 	 * @param  string[] $headers Additional raw email headers.
+	 * @param  string[] $sender Optional from_name, from_email and reply_to overrides.
 	 * @return bool True when wp_mail() reports success.
 	 * @since  1.0.0
 	 */
-	public function send( string $to, string $subject, string $body, array $headers = [] ): bool {
-		$from_name_setting  = $this->settings->get( 'email.delivery.from_name' );
+	public function send( string $to, string $subject, string $body, array $headers = [], array $sender = [] ): bool {
+		$from_name_setting  = $sender['from_name'] ?? $this->settings->get( 'email.delivery.from_name' );
 		$sender_name        = sanitize_text_field(
 			(string) ( $from_name_setting !== null && $from_name_setting !== '' ? $from_name_setting : get_bloginfo( 'name' ) )
 		);
-		$from_email_setting = $this->settings->get( 'email.delivery.from_email' );
+		$from_email_setting = $sender['from_email'] ?? $this->settings->get( 'email.delivery.from_email' );
 		$sender_email       = sanitize_email(
 			(string) ( $from_email_setting !== null && $from_email_setting !== '' ? $from_email_setting : get_option( 'admin_email' ) )
 		);
-		$reply_to_setting   = $this->settings->get( 'email.delivery.reply_to' );
+		$reply_to_setting   = $sender['reply_to'] ?? $this->settings->get( 'email.delivery.reply_to' );
 		$reply_to           = sanitize_email(
 			(string) ( $reply_to_setting !== null && $reply_to_setting !== '' ? $reply_to_setting : '' )
 		);
+
+		if ( ! is_email( $sender_email ) || ( '' !== $reply_to && ! is_email( $reply_to ) ) || preg_match( '/[\r\n]/', $subject ) ) {
+			return false;
+		}
 
 		$headers[] = 'Content-Type: text/html; charset=UTF-8';
 		$headers[] = sprintf( 'From: %s <%s>', $sender_name, $sender_email );
@@ -84,13 +89,7 @@ class Mailer {
 			$this->doAction( 'allfeedback:mail:sent', $to, $subject );
 		} else {
 			$this->doAction( 'allfeedback:mail:failed', $to, $subject );
-			$this->logger->error(
-				'Failed to send email',
-				[
-					'to' => $to,
-					'subject' => $subject,
-				]
-			);
+			$this->logger->error( 'Failed to send email' );
 		}
 
 		return $sent;
@@ -124,7 +123,7 @@ class Mailer {
 	 * @return string Fully-rendered HTML email document.
 	 * @since  1.0.0
 	 */
-	private function wrapInLayout( string $body, string $subject ): string {
+	public function wrapInLayout( string $body, string $subject ): string {
 		$site_name   = esc_html( get_bloginfo( 'name' ) );
 		$brand_color = (string) $this->applyFilters( 'allfeedback:mail:brand_color', '#6366f1' );
 		$body_html   = nl2br( $body );

@@ -72,7 +72,7 @@ final class EmbedMarkup {
 	 */
 	public static function surveyData( Survey $survey ): array {
 		$form_schema = $survey->getFormSchema();
-		$settings    = $survey->getSettings();
+		$settings    = $survey->getPublicSettings();
 
 		/**
 		 * Filters the survey data printed into the page for the widget and embeds.

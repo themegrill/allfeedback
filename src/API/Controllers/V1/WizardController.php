@@ -191,6 +191,9 @@ class WizardController extends RestController {
 
 		// Build and persist the sanitised wizard data payload.
 		$wizard_data = [
+			'skipped'      => $request->get_param( 'skipped' ),
+			'position'     => $position,
+			'brand_color'  => $brand_color,
 			'template'     => $template_id,
 			'admin_email'  => $admin_email,
 			'from_name'    => $from_name,
@@ -545,6 +548,10 @@ class WizardController extends RestController {
 				sanitize:    'sanitize_email',
 				default:     '',
 			),
+			'skipped'         => [
+				'description' => __( 'Whether the user skipped setup.', 'allfeedback' ),
+				'type'        => 'boolean',
+			],
 			'usage_tracking'  => [
 				'description'       => __( 'Share usage and site data with ThemeGrill to improve AllFeedback.', 'allfeedback' ),
 				'type'              => 'boolean',

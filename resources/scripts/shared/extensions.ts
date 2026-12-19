@@ -8,6 +8,8 @@
 import { applyFilters } from '@wordpress/hooks';
 
 export const EXTENSION_FILTERS = {
+	/** Additional cards in the builder's Settings tab. */
+	settingsExtensions: 'allfeedback.builder.settingsExtensions',
 	/** ( sections, answers ) => sections — remove fields/pages that should not be shown. */
 	visibleSections: 'allfeedback.form.visibleSections',
 	/** ( extensions ) => extensions — add panels and badges to each field in the builder. */

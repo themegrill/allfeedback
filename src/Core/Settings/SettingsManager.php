@@ -186,7 +186,7 @@ class SettingsManager {
 	private ?array $effective_defaults = null;
 
 	/**
-	 * Use only a saved choice for the wizard, without the SDK's license-based default.
+	 * Read the saved choice, falling back to the product default.
 	 *
 	 * @return bool
 	 */
@@ -211,7 +211,7 @@ class SettingsManager {
 
 		$merged = $this->mergeWithDefaults( $this->loaded );
 
-		$merged['advanced']['plugin']['usage_tracking'] = 'yes' === \get_option( self::LOGGER_FLAG_OPTION, $this->loggerFlagDefault() );
+		$merged['advanced']['plugin']['usage_tracking'] = $this->hasUsageTrackingOptIn();
 
 		$delivery = &$merged['email']['delivery'];
 
@@ -730,7 +730,11 @@ class SettingsManager {
 	 */
 	private function persist( array $settings ): void {
 		if ( isset( $settings['advanced']['plugin'] ) && array_key_exists( 'usage_tracking', $settings['advanced']['plugin'] ) ) {
-			\update_option( self::LOGGER_FLAG_OPTION, $settings['advanced']['plugin']['usage_tracking'] ? 'yes' : 'no' );
+			// Saving other settings must not turn a product default into a permanent choice.
+			$enabled = $settings['advanced']['plugin']['usage_tracking'];
+			if ( $enabled !== $this->hasUsageTrackingOptIn() ) {
+				\update_option( self::LOGGER_FLAG_OPTION, $enabled ? 'yes' : 'no' );
+			}
 			unset( $settings['advanced']['plugin']['usage_tracking'] );
 		}
 
@@ -740,26 +744,5 @@ class SettingsManager {
 		$this->loaded = $to_store;
 
 		$this->doAction( 'allfeedback:settings:updated', $to_store );
-	}
-
-	/**
-	 * Default for the SDK logger flag when it has never been set. Mirrors
-	 * ThemeGrillSDK\Modules\Logger::is_logger_active(): 'yes' when any
-	 * registered ThemeGrill product requires a license (such as AllFeedback
-	 * Pro), otherwise 'no', so this setting never disagrees with the SDK.
-	 *
-	 * @return string 'yes' or 'no'.
-	 * @since  1.3.0
-	 */
-	private function loggerFlagDefault(): string {
-		if ( class_exists( \ThemeGrillSDK\Loader::class ) ) {
-			foreach ( \ThemeGrillSDK\Loader::get_products() as $product ) {
-				if ( $product->requires_license() ) {
-					return 'yes';
-				}
-			}
-		}
-
-		return 'no';
 	}
 }

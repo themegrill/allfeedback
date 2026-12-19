@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { useForm, useStore } from '@tanstack/react-form';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { __ } from '@wordpress/i18n';
-import { CheckCircle2, Eye, Loader2, Mail, Send, X, XCircle } from 'lucide-react';
+import { Eye, Loader2, Mail, Send, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // ─── Shared layout primitives ─────────────────────────────────────────────────
@@ -96,63 +96,9 @@ const escHtml = ( s: string ): string =>
 		.replace( />/g, '&gt;' )
 		.replace( /"/g, '&quot;' );
 
-/**
- * Build a full HTML document for the individual response-alert email preview.
- * Includes a sample NPS score badge (Promoter · 9/10) and CTA button.
- */
 const adminHashUrl = ( hash: string ): string => {
 	const base = __ALLFB_ADMIN__.adminUrl ?? '';
 	return `${base}#${hash}`;
-};
-
-const buildResponseAlertHtml = ( fromName: string, toEmail: string ): string => {
-	const siteName = escHtml( fromName.trim() || __( 'Your Site', 'allfeedback' ) );
-	const today    = new Date().toLocaleString( undefined, {
-		year: 'numeric', month: 'long', day: 'numeric',
-		hour: '2-digit', minute: '2-digit',
-	} );
-
-	return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Email Preview</title>
-  <base target="_blank">
-</head>
-<body style="margin:0;padding:0;background-color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f5;padding:32px 16px;">
-    <tr><td align="center">
-      <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:8px;overflow:hidden;max-width:600px;width:100%;">
-        <tr>
-          <td style="background-color:#6366f1;padding:20px 32px;">
-            <h1 style="margin:0;color:#ffffff;font-size:16px;font-weight:600;">${siteName}</h1>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:32px;color:#374151;font-size:14px;line-height:1.6;">
-            <p style="margin:0 0 16px 0;">A new response has been submitted for your survey.</p>
-            <p style="margin:0 0 8px 0;"><strong>Survey:</strong> Q1 NPS Survey</p>
-            <p style="margin:0 0 12px 0;"><span style="display:inline-block;background:#dcfce7;padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;color:#16a34a;">Promoter &middot; 9/10</span></p>
-            <p style="margin:0 0 8px 0;"><strong>Response ID:</strong> #42</p>
-            <p style="margin:0 0 16px 0;"><strong>Submitted at:</strong> ${escHtml( today )}</p>
-            ${toEmail ? `<p style="margin:0 0 20px 0;color:#6b7280;font-size:13px;">Delivered to: ${escHtml( toEmail )}</p>` : ''}
-            <a href="${adminHashUrl('/responses')}" style="display:inline-block;padding:10px 24px;background:#6366f1;color:#ffffff;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;pointer-events:none;cursor:default;">View Response &rarr;</a>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:16px 32px;border-top:1px solid #e5e7eb;">
-            <table width="100%" cellpadding="0" cellspacing="0"><tr>
-              <td style="color:#9ca3af;font-size:12px;">&copy; ${siteName}</td>
-              <td align="right" style="color:#9ca3af;font-size:11px;">Powered by <a href="#" style="color:#9ca3af;text-decoration:underline;">AllFeedback</a></td>
-            </tr></table>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
-  </table>
-</body>
-</html>`;
 };
 
 /**
@@ -356,7 +302,7 @@ const EmailSettings = () => {
 	const { data, isPending }                                                = useQuery( settingsQuery() );
 	const { isDirty: sharedIsDirty, isSaving, setDirty, patches, setPatch } = useSettingsDirty();
 
-	const [testStatus, setTestStatus]   = useState<'idle' | 'sending' | 'success' | 'error'>( 'idle' );
+	const [recipient, setRecipient] = useState( '' );
 	const [previewOpen, setPreviewOpen] = useState( false );
 
 	const openPreview  = useCallback( () => setPreviewOpen( true ),  [] );
@@ -422,7 +368,11 @@ const EmailSettings = () => {
 			values.from_name  === ( sv?.from_name  ?? '' ) &&
 			values.from_email === ( sv?.from_email ?? '' );
 
-		if ( unchanged ) return;
+		if ( unchanged ) {
+			setPatch( FORM_KEY, null );
+			setDirty( FORM_KEY, false );
+			return;
+		}
 
 		setDirty( FORM_KEY, true );
 		setPatch( FORM_KEY, {
@@ -438,14 +388,9 @@ const EmailSettings = () => {
 
 	// ── Test email mutation ───────────────────────────────────────────────────
 
-	const testMutation = useMutation( {
-		mutationFn: settingsApi.sendTestEmail,
-		onMutate:   () => setTestStatus( 'sending' ),
-		onSuccess:  () => { setTestStatus( 'success' ); setTimeout( () => setTestStatus( 'idle' ), 4000 ); },
-		onError:    () => { setTestStatus( 'error' );   setTimeout( () => setTestStatus( 'idle' ), 4000 ); },
-	} );
+	const testMutation = useMutation( { mutationFn: settingsApi.sendTestEmail } );
 
-	// ── Render ────────────────────────────────────────────────────────────────
+// ── Render ────────────────────────────────────────────────────────────────
 
 	if ( isPending ) return <EmailSettingsSkeleton />;
 
@@ -526,72 +471,43 @@ const EmailSettings = () => {
 					<div className="space-y-3">
 						<SectionLabel>{__( 'Test email', 'allfeedback' )}</SectionLabel>
 
-						<div
-							className={cn(
-								'flex items-start gap-4 rounded-xl border px-5 py-4 transition-all duration-300',
-								testStatus === 'success' ? 'border-emerald-200/70 bg-emerald-50/60'
-									: testStatus === 'error' ? 'border-destructive/20 bg-destructive/[0.04]'
-									: 'border-border/60 bg-muted/20',
-							)}
+						<form
+							className="flex flex-wrap items-end gap-3"
+							onSubmit={( event ) => {
+								event.preventDefault();
+								if ( ! testMutation.isPending ) testMutation.mutate( recipient.trim() );
+							}}
 						>
-							<div className={cn(
-								'flex size-9 shrink-0 items-center justify-center rounded-lg border transition-all duration-300',
-								testStatus === 'success' ? 'border-emerald-200 bg-emerald-100 text-emerald-600'
-									: testStatus === 'error'   ? 'border-destructive/20 bg-destructive/10 text-destructive'
-									: testStatus === 'sending' ? 'border-primary/20 bg-primary/5 text-primary'
-									: 'border-border/60 bg-background text-muted-foreground',
-							)}>
-								{testStatus === 'sending' && <Loader2 className="size-4 animate-spin" />}
-								{testStatus === 'success' && <CheckCircle2 className="size-4" />}
-								{testStatus === 'error'   && <XCircle className="size-4" />}
-								{testStatus === 'idle'    && <Send className="size-4" />}
+							<div className="min-w-0 flex-[1_1_240px] space-y-2">
+								<label htmlFor="allfb-test-recipient" className={labelCls}>
+									{__( 'Test recipient', 'allfeedback' )}
+								</label>
+								<Input
+									id="allfb-test-recipient"
+									type="email"
+									required
+									placeholder="name@example.com"
+									value={recipient}
+									disabled={testMutation.isPending}
+									onChange={( event ) => {
+										setRecipient( event.target.value );
+										testMutation.reset();
+									}}
+								/>
 							</div>
-
-							<div className="min-w-0 flex-1">
-								<p className="!mb-1 !mt-0 !text-md font-medium text-foreground/90">
-									{__( 'Send a test email', 'allfeedback' )}
-								</p>
-								<p className="!mt-0 text-[13px] leading-relaxed text-muted-foreground/90">
-									{values.to_email ? (
-										<>
-											{__( 'A test message will be sent to', 'allfeedback' )}{' '}
-											<span className="font-medium text-foreground/70">{values.to_email}</span>.
-										</>
-									) : (
-										__( 'Set a "To email" address above to send a test.', 'allfeedback' )
-									)}
-								</p>
-							</div>
-
-							<Button
-								type="button"
-								size="sm"
-								variant="secondary"
-								disabled={testStatus === 'sending' || ! values.to_email}
-								onClick={() => testMutation.mutate()}
-								style={{
-									border: testStatus === 'success'
-										? '1.5px solid color-mix(in oklch, #10b981 40%, transparent)'
-										: testStatus === 'error'
-										? '1.5px solid color-mix(in oklch, var(--destructive) 40%, transparent)'
-										: '1.5px solid color-mix(in oklch, var(--primary) 60%, transparent)',
-									color: testStatus === 'success'
-										? '#065f46'
-										: testStatus === 'error'
-										? 'var(--destructive)'
-										: 'var(--primary)',
-								}}
-								className={cn(
-									'shrink-0',
-									testStatus === 'success' && 'bg-white hover:bg-emerald-50',
-									testStatus === 'error'   && 'bg-white hover:bg-destructive/5',
-								)}
-							>
-								{testStatus === 'sending' ? __( 'Sending…', 'allfeedback' )
-									: testStatus === 'success' ? __( 'Sent!', 'allfeedback' )
-									: testStatus === 'error'   ? __( 'Failed', 'allfeedback' )
-									: __( 'Send test', 'allfeedback' )}
+							<Button type="submit" disabled={testMutation.isPending || ! recipient.trim()}>
+								{testMutation.isPending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+								{testMutation.isPending ? __( 'Sending…', 'allfeedback' ) : __( 'Send test email', 'allfeedback' )}
 							</Button>
+						</form>
+						<div role="status" className="text-[13px] text-muted-foreground">
+							{testMutation.isError || testMutation.data?.sent === false ? (
+								<span className="text-destructive">{__( 'Could not send the test email. Check the address and try again.', 'allfeedback' )}</span>
+							) : testMutation.data?.sent ? (
+								<span className="text-emerald-700">{__( 'Test email sent. Check your inbox.', 'allfeedback' )}</span>
+							) : (
+								__( 'This test uses your saved sender settings. The recipient address is used only for this test.', 'allfeedback' )
+							)}
 						</div>
 					</div>
 

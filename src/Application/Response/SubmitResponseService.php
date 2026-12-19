@@ -89,7 +89,7 @@ class SubmitResponseService {
 
 		$this->survey_repository->incrementResponseCount( $dto->survey_id );
 
-		do_action( 'allfeedback_response_submitted', $response, $survey );
+		do_action( 'allfeedback_response_saved', $response, $survey );
 
 		return $response;
 	}

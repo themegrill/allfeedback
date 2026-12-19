@@ -13,6 +13,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { __ } from '@wordpress/i18n';
 import { ArrowLeft, ArrowRight, Bell, Check, Palette, Rocket, Wand2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { StepFinal } from './StepFinal';
 import { StepSettings } from './StepSettings';
 import { StepStyle } from './StepStyle';
@@ -92,9 +93,12 @@ export default function SetupWizard() {
 		async (target: 'editor' | 'forms' | 'skip' = 'forms') => {
 			setSubmitting(true);
 			try {
-				const res = await wizardApi.complete(
-					target === 'skip' ? { ...state, usage_tracking: getInitialState().usage_tracking } : state,
-				);
+				const skipped = target === 'skip';
+				const res = await wizardApi.complete({
+					...state,
+					skipped,
+					usage_tracking: skipped ? getInitialState().usage_tracking : state.usage_tracking,
+				});
 				queryClient.setQueryData(WIZARD_STATUS_QUERY_KEY, { status: 'completed' });
 				await queryClient.invalidateQueries({ queryKey: settingsQuery().queryKey });
 				if (target === 'editor' && res.id) {
@@ -103,7 +107,7 @@ export default function SetupWizard() {
 					navigate({ to: '/forms' });
 				}
 			} catch {
-				navigate({ to: '/forms' });
+				toast.error(__('Could not save your setup choices. Please try again.', 'allfeedback'));
 			} finally {
 				setSubmitting(false);
 			}
@@ -262,7 +266,7 @@ export default function SetupWizard() {
 									{__('Help improve AllFeedback', 'allfeedback')}
 								</span>
 								<span className="text-muted-foreground text-sm leading-5">
-									{__('Share usage counts, settings, your site URL and environment details with ThemeGrill. Survey content and responses are excluded.', 'allfeedback')}
+									{__('Share your site URL, active plugins, theme, versions, license status, setup choices, settings and usage counts with ThemeGrill. Survey content and responses are excluded.', 'allfeedback')}
 								</span>
 							</span>
 						</label>

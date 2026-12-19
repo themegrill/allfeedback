@@ -287,8 +287,11 @@ const AdvancedSettings = () => {
 					DEFAULT_VALUES.delete_on_uninstall) &&
 			values.usage_tracking ===
 				(srv?.plugin?.usage_tracking ?? DEFAULT_VALUES.usage_tracking)
-		)
+		) {
+			setPatch(FORM_KEY, null);
+			setDirty(FORM_KEY, false);
 			return;
+		}
 		setDirty(FORM_KEY, true);
 		setPatch(FORM_KEY, {
 			advanced: {
@@ -421,7 +424,7 @@ const AdvancedSettings = () => {
 					<Row
 						label={__('Share usage data', 'allfeedback')}
 						description={__(
-							'Share usage counts, settings, your site URL and environment details with ThemeGrill. Survey content and responses are excluded.',
+							'Share your site URL, active plugins, theme, versions, license status, setup choices, settings and usage counts with ThemeGrill. Survey content and responses are excluded.',
 							'allfeedback',
 						)}
 					>

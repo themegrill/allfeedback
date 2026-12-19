@@ -54,6 +54,6 @@ export const settingsApi = {
 	update: (data: DeepPartial<Settings>) =>
 		request<Settings>('/settings', { method: 'PATCH', data }),
 
-	sendTestEmail: () =>
-		request<{ sent: boolean }>('/settings/test-email', { method: 'POST' }),
+	sendTestEmail: (to: string) =>
+		request<{ sent: boolean }>('/settings/test-email', { method: 'POST', data: { to } }),
 };

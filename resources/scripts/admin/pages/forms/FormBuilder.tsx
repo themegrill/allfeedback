@@ -1081,6 +1081,8 @@ const FormBuilder = () => {
 
 						{activeTab === 'settings' && (
 							<SettingsPanel
+								sections={sections}
+								title={title}
 								settings={settings}
 								onChange={handleSettingsChange}
 								onScrollChange={setSettingsScrolled}

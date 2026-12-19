@@ -1158,6 +1158,9 @@ class SurveysController extends RestController {
 	private function prepareSurvey( Survey $survey ): array {
 		$form_schema = $survey->getFormSchema();
 		$settings    = $survey->getSettings();
+		if ( ! current_user_can( allfeedback_required_capability() ) ) {
+			$settings = $survey->getPublicSettings();
+		}
 
 		$styling = $survey->getStyling();
 
@@ -1694,7 +1697,7 @@ class SurveysController extends RestController {
 			}
 		}
 
-		return true;
+		return apply_filters( 'allfeedback_validate_survey_settings', true, $settings );
 	}
 
 	/**

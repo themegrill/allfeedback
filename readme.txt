@@ -4,7 +4,7 @@ Tags:              feedback, surveys, nps, customer-feedback, survey-form
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      8.2
-Stable tag:        1.3.1
+Stable tag:        1.4.0
 License:           GPLv3 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -75,7 +75,9 @@ All feedback you collect stays in your own WordPress database. AllFeedback does 
 
 = Does AllFeedback send any data to ThemeGrill? =
 
-Only if you opt in. You can share anonymous usage data from Settings → Advanced → "Send anonymous usage data", or from the notice shown after install. It is off by default, unless a paid ThemeGrill product such as AllFeedback Pro is active, and holds only counts (for example, number of surveys and responses), a few plugin settings, your site URL, and WordPress, PHP, theme and plugin versions. It never includes survey content, responses, email addresses or visitor IP addresses. The data goes to ThemeGrill (api.themegrill.com) and you can turn it off at any time.
+Usage sharing is off by default in AllFeedback Free and on by default with AllFeedback Pro. You can opt in during setup, through the installation notice, or under AllFeedback → Settings → Advanced → Share usage data. You can turn it off there at any time.
+
+When enabled, AllFeedback sends your site URL, WordPress, PHP and AllFeedback versions, installation time, locale, theme details, active plugin list, license status, available Pro features, setup choices (template, widget position, brand color and whether setup was skipped), selected settings, and survey, response and session counts to api.themegrill.com. The usage report excludes survey questions, individual answers, email addresses, license keys and visitor IP addresses.
 
 = What is NPS? =
 
@@ -103,6 +105,15 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 6. Global Settings — configure the widget colour, position, and display behaviour.
 
 == Changelog ==
+
+= 1.4.0 - 2026-12-19 =
+* Add - Place headings and explanatory text between survey questions.
+* Add - Choose whether to share usage data during setup. Usage reports now include the PHP version, setup choices and whether setup was skipped.
+* Add - Support respondent emails in AllFeedback Pro 1.1.0. Private email settings stay out of public survey data.
+* Tweak - Send a test email to a separate recipient from Settings → Email without changing your notification address.
+* Fix - Respect changes to usage sharing and cancel pending reports when sharing is turned off.
+* Fix - Refresh survey availability on cached pages after a license change.
+* Fix - Show the configured side tab text and update the trigger icon in the survey widget.
 
 = 1.3.1 - 2026-12-12 =
 * Add - Optional anonymous usage data in Settings → Advanced, off by default on free-only sites. It never includes survey content or responses.
