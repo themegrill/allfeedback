@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import PlaceholderExtension from '@tiptap/extension-placeholder';
-import { EditorContent, useEditor } from '@tiptap/react';
+import { type Editor, EditorContent, useEditor, useEditorState } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { __ } from '@wordpress/i18n';
 import {
@@ -162,12 +162,16 @@ const OptionRow = ({
 );
 
 interface QuestionEditorProps {
+	isTextBlock: boolean;
+	onEditorReady?: (editor: Editor) => void;
 	value: string;
 	onChange: (html: string) => void;
 	autoFocus?: boolean;
 }
 
 const QuestionEditor = ({
+	isTextBlock,
+	onEditorReady,
 	value,
 	onChange,
 	autoFocus,
@@ -178,6 +182,7 @@ const QuestionEditor = ({
 	onChangeRef.current = onChange;
 
 	const editor = useEditor({
+		onCreate: ({ editor }) => onEditorReady?.(editor),
 		extensions: [
 			StarterKit.configure({
 				blockquote: false,
@@ -185,8 +190,9 @@ const QuestionEditor = ({
 				bulletList: false,
 				code: false,
 				codeBlock: false,
-				hardBreak: false,
-				heading: false,
+				hardBreak: isTextBlock ? {} : false,
+				heading: isTextBlock ? { levels: [3] } : false,
+				trailingNode: isTextBlock ? false : {},
 				horizontalRule: false,
 				italic: false,
 				link: false,
@@ -197,11 +203,20 @@ const QuestionEditor = ({
 				underline: false,
 			}),
 			PlaceholderExtension.configure({
-				placeholder: __('Write a question…', 'allfeedback'),
+				placeholder: isTextBlock
+					? __('Write text…', 'allfeedback')
+					: __('Write a question…', 'allfeedback'),
 			}),
 		],
 		editorProps: {
 			handleKeyDown: (view, event) => {
+				if (isTextBlock && event.key === 'Enter') {
+					const { tr, schema } = view.state;
+					view.dispatch(
+						tr.replaceSelectionWith(schema.nodes.hardBreak.create()).scrollIntoView(),
+					);
+					return true;
+				}
 				if (event.key === 'Enter' || event.key === 'Escape') {
 					event.preventDefault();
 					(view.dom as HTMLElement).blur();
@@ -242,6 +257,46 @@ const QuestionEditor = ({
 			>
 				<EditorContent editor={editor} />
 			</div>
+		</div>
+	);
+};
+
+const TextBlockConfig = ({ editor }: { editor: Editor }) => {
+	const isHeading = useEditorState({
+		editor,
+		selector: ({ editor }) => editor.isActive('heading'),
+	});
+	const setHeading = (heading: boolean) => {
+		const { from, to } = editor.state.selection;
+		const chain = editor.chain().selectAll();
+		const formatted = heading
+			? chain.setHeading({ level: 3 })
+			: chain.setParagraph();
+		formatted.setTextSelection({ from, to }).run();
+	};
+
+	return (
+		<div
+			role="group"
+			aria-label={__('Text style', 'allfeedback')}
+			className="bg-muted inline-flex gap-1 rounded-lg p-1"
+		>
+			{[true, false].map((heading) => (
+				<button
+					key={String(heading)}
+					type="button"
+					aria-pressed={isHeading === heading}
+					onClick={() => setHeading(heading)}
+					className={cn(
+						'rounded-md px-3 py-1 text-sm font-medium transition-colors',
+						isHeading === heading
+							? 'text-primary bg-white shadow-sm'
+							: 'text-muted-foreground hover:text-foreground',
+					)}
+				>
+					{heading ? __('Heading', 'allfeedback') : __('Text', 'allfeedback')}
+				</button>
+			))}
 		</div>
 	);
 };
@@ -448,10 +503,17 @@ const FieldEditor = ({
 	const typeConfig = FIELD_TYPES.find((t) => t.type === field.type);
 	const isCollapsed = !isExpanded;
 	const wasExpandedRef = useRef(isExpanded);
+	const [textEditor, setTextEditor] = useState<Editor | null>(null);
 	const [dragArmed, setDragArmed] = useState(false);
 
 	const renderConfig = () => {
 		switch (field.type) {
+			case 'text_block':
+				return textEditor ? (
+					<div className={cn(isCollapsed && 'invisible')}>
+						<TextBlockConfig editor={textEditor} />
+					</div>
+				) : null;
 			case 'short_text':
 			case 'long_text':
 			case 'email':
@@ -493,10 +555,11 @@ const FieldEditor = ({
 	};
 
 	const cardRef = useRef<HTMLDivElement>(null);
+	const isTextBlock = field.type === 'text_block';
 	const extensions = getFieldExtensions();
 	const extensionProps: FieldExtensionProps = {
 		field,
-		precedingFields,
+		precedingFields: precedingFields.filter((f) => f.type !== 'text_block'),
 		allFields,
 		onChange,
 	};
@@ -612,6 +675,8 @@ const FieldEditor = ({
 					onMouseDown={(e) => e.stopPropagation()}
 				>
 					<QuestionEditor
+						isTextBlock={isTextBlock}
+						onEditorReady={isTextBlock ? setTextEditor : undefined}
 						value={field.label}
 						onChange={(html) => onChange({ ...field, label: html })}
 						autoFocus={autoFocus}
@@ -630,15 +695,17 @@ const FieldEditor = ({
 							</span>
 						) : null,
 					)}
-					<div
-						onClick={(e) => e.stopPropagation()}
-						onMouseDown={(e) => e.stopPropagation()}
-					>
-						<RequiredSwitch
-							value={field.required}
-							onChange={(v) => onChange({ ...field, required: v })}
-						/>
-					</div>
+					{!isTextBlock && (
+						<div
+							onClick={(e) => e.stopPropagation()}
+							onMouseDown={(e) => e.stopPropagation()}
+						>
+							<RequiredSwitch
+								value={field.required}
+								onChange={(v) => onChange({ ...field, required: v })}
+							/>
+						</div>
+					)}
 
 					{config && (
 						<span className="flex size-6 items-center justify-center rounded transition-colors hover:bg-black/[0.06]">

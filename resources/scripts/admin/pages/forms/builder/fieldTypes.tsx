@@ -6,6 +6,7 @@ import {
 	CheckSquare,
 	CircleDot,
 	Gauge,
+	Heading,
 	Mail,
 	Star,
 	Type,
@@ -22,6 +23,14 @@ export interface FieldTypeConfig {
 }
 
 export const FIELD_TYPES: FieldTypeConfig[] = [
+	{
+		type: 'text_block',
+		label: __('Heading / Text', 'allfeedback'),
+		Icon: Heading,
+		iconBg: '#f1f5f9',
+		iconColor: '#475569',
+		defaultLabel: '<h3>' + __('Heading', 'allfeedback') + '</h3>',
+	},
 	{
 		type: 'short_text',
 		label: __('Short Text', 'allfeedback'),

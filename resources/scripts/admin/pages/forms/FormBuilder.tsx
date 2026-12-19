@@ -366,6 +366,13 @@ const FormBuilder = () => {
 		onSubmit: async ({ value }) => {
 			if (!formId) return;
 			const action = submitActionRef.current;
+			if (action === 'publish') {
+				const fields = value.sections.flatMap((section) => section.fields);
+				if (fields.length && fields.every((field) => field.type === 'text_block')) {
+					toast.error(__('Add a question before publishing this survey.', 'allfeedback'));
+					return;
+				}
+			}
 
 			const requires = computeRequiredFeatures(
 				value.sections,

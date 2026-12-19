@@ -352,7 +352,7 @@ class SubmitController extends RestController {
 		foreach ( $sections as $section ) {
 			foreach ( (array) ( $section['fields'] ?? [] ) as $field ) {
 				$id = (string) ( $field['id'] ?? '' );
-				if ( $id !== '' ) {
+				if ( $id !== '' && 'text_block' !== ( $field['type'] ?? '' ) ) {
 					$field_ids[ $id ] = true;
 				}
 			}

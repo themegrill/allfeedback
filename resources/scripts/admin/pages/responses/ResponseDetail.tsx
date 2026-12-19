@@ -529,7 +529,9 @@ const ResponseDetail = () => {
 	});
 
 	const schemaFields =
-		survey?.form_schema?.sections?.flatMap((s) => s.fields) ?? [];
+		survey?.form_schema?.sections
+			?.flatMap((s) => s.fields)
+			.filter((f) => f.type !== 'text_block') ?? [];
 	const schemaFieldMap = Object.fromEntries(schemaFields.map((f) => [f.id, f]));
 	const responseData = response?.response_data ?? {};
 	const orphanedKeys = Object.keys(responseData).filter(

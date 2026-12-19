@@ -78,6 +78,7 @@ export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitte
 	const validateStep = (): Record<string, string> => {
 		const errors: Record<string, string> = {};
 		currentSection.fields.forEach( ( field ) => {
+			if ( field.type === 'text_block' ) return;
 			const val   = fieldValues[ field.id ];
 			const empty = ! val || ( Array.isArray( val ) ? val.length === 0 : ! val.trim() );
 			if ( empty ) {
@@ -132,6 +133,7 @@ export const SurveyForm = ( { cfg, survey, sessionId, onSuccess, alreadySubmitte
 		// Hidden questions are submitted empty, even if answered before they were hidden.
 		const visibleIds = new Set( sections.flatMap( ( s ) => s.fields.map( ( f ) => f.id ) ) );
 		allSections.forEach( ( s ) => s.fields.forEach( ( f ) => {
+			if ( f.type === 'text_block' ) return;
 			const empty = f.type === 'checkboxes' ? [] : '';
 			responseData[ f.id ] = visibleIds.has( f.id ) ? ( fieldValues[ f.id ] ?? empty ) : empty;
 		} ) );

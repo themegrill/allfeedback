@@ -1,4 +1,5 @@
 export type FieldType =
+	| 'text_block'
 	| 'short_text'
 	| 'long_text'
 	| 'email'

@@ -55,6 +55,7 @@ class SurveysController extends RestController {
 	 */
 	private const FIELD_TYPES = [
 		'nps',
+		'text_block',
 		'short_text',
 		'long_text',
 		'radio',
@@ -1802,7 +1803,9 @@ class SurveysController extends RestController {
 		foreach ( $decoded['sections'] as $section ) {
 			$section = (array) $section;
 			if ( ! empty( $section['fields'] ) && is_array( $section['fields'] ) ) {
-				$stats['field_count'] += count( $section['fields'] );
+				$stats['field_count'] += count(
+					array_filter( $section['fields'], static fn( $field ) => 'text_block' !== ( $field['type'] ?? '' ) )
+				);
 			}
 		}
 

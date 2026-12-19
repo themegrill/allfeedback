@@ -320,8 +320,14 @@
 	margin: 0;
 }
 
+#ALLFB-Admin-Root .question-editor-field .tiptap h3 {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+}
+
 /* Placeholder text (Tiptap adds .is-editor-empty + data-placeholder) */
-#ALLFB-Admin-Root .question-editor-field .tiptap p.is-editor-empty:first-child::before {
+#ALLFB-Admin-Root .question-editor-field .tiptap :is(p, h3).is-editor-empty:first-child::before {
 	content:        attr(data-placeholder);
 	float:          left;
 	height:         0;

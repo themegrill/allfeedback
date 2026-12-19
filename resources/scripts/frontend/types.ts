@@ -61,7 +61,7 @@ export interface VisitorSession {
 
 export interface SurveyField {
 	id:              string;
-	type:            'short_text' | 'long_text' | 'email' | 'radio' | 'checkboxes' | 'star_rating' | 'scale' | 'nps';
+	type:            'text_block' | 'short_text' | 'long_text' | 'email' | 'radio' | 'checkboxes' | 'star_rating' | 'scale' | 'nps';
 	label:           string;
 	required:        boolean;
 	placeholder?:    string;

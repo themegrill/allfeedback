@@ -635,6 +635,7 @@ const PreviewPanel = ({
 	const validateStep = (fields: typeof currentFields) => {
 		const errors: Record<string, string> = {};
 		fields.forEach((field) => {
+			if (field.type === 'text_block') return;
 			const val = fieldValues[field.id];
 			const empty =
 				!val || (Array.isArray(val) ? val.length === 0 : !val.trim());
@@ -687,7 +688,7 @@ const PreviewPanel = ({
 		setConsentError('');
 
 		if (surveyId) {
-			const allFormFields = allFields(sections);
+			const allFormFields = allFields(sections).filter((f) => f.type !== 'text_block');
 			const scoreField = allFormFields.find((f) =>
 				['nps', 'star_rating', 'scale'].includes(f.type),
 			);
