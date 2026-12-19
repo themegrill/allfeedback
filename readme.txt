@@ -108,7 +108,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 
 = 1.4.0 - 2026-12-19 =
 * Add - Place headings and explanatory text between survey questions.
-* Add - Share usage data from the setup wizard (ticked by default, untick it to opt out). Usage reports now include the PHP version, setup choices and whether setup was skipped.
+* Add - Choose whether to share usage data during setup. Usage reports now include the PHP version, setup choices and whether setup was skipped.
 * Add - Support respondent emails in AllFeedback Pro 1.1.0.
 * Tweak - Show the AllFeedback Pro version next to the free version in the admin header when Pro is active.
 * Tweak - Send a test email to a separate recipient from Settings → Email without changing your notification address.
