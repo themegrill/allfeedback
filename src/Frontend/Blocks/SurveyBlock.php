@@ -106,7 +106,7 @@ class SurveyBlock extends AbstractBlock {
 		$repo   = $this->container->get( SurveyRepository::class );
 		$survey = $repo->findById( $survey_id );
 
-		if ( $survey === null || ! $survey->isLive() ) {
+		if ( $survey === null || ! $survey->getStatus()->isPublished() ) {
 			return '';
 		}
 

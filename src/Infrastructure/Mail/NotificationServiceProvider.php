@@ -21,7 +21,6 @@ use AllFeedback\Traits\Hooks;
  * Wires WordPress action hooks to async notification jobs.
  *
  * Listened hooks → dispatched jobs:
- *   - `allfeedback_response_submitted`  → new_response_alert
  *   - `allfeedback_survey_activated`    → survey_published
  *   - `init`                            → scheduleWeeklyDigest (idempotent, AS-only)
  *

@@ -449,7 +449,7 @@ class WpdbSurveyRepository implements SurveyRepository {
 	 * Strip unsafe markup from field labels, which the widget renders as HTML.
 	 *
 	 * @param  array<mixed> $schema Form schema, possibly holding stdClass nodes from a REST body.
-	 * @return array<mixed> Schema with every field label passed through wp_kses_post().
+	 * @return array<mixed> Schema with sanitized field labels.
 	 * @since  1.1.0
 	 */
 	private function sanitizeFormSchema( array $schema ): array {
@@ -473,7 +473,7 @@ class WpdbSurveyRepository implements SurveyRepository {
 	}
 
 	/**
-	 * Run wp_kses_post() over the label of each field in a list.
+	 * Limit text blocks to editor markup and other labels to post content.
 	 *
 	 * @param  array<mixed> $fields Field definitions.
 	 * @return array<mixed>
@@ -482,7 +482,16 @@ class WpdbSurveyRepository implements SurveyRepository {
 	private function sanitizeFieldLabels( array $fields ): array {
 		foreach ( $fields as $index => $field ) {
 			if ( is_array( $field ) && isset( $field['label'] ) && is_string( $field['label'] ) ) {
-				$fields[ $index ]['label'] = wp_kses_post( $field['label'] );
+				$fields[ $index ]['label'] = 'text_block' === ( $field['type'] ?? '' )
+					? wp_kses(
+						$field['label'],
+						[
+							'h3' => [],
+							'p' => [],
+							'br' => [],
+						]
+					)
+					: wp_kses_post( $field['label'] );
 			}
 		}
 

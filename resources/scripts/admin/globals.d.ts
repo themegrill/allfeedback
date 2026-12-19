@@ -4,6 +4,8 @@ declare const __ALLFB_ADMIN__: {
 
 	adminEmail: string;
 
+	usageTracking: 'yes' | 'no';
+
 	widgetColor: string;
 
 	widgetPosition: string;
@@ -22,6 +24,8 @@ declare const __ALLFB_ADMIN__: {
 
 	// Plugin
 	version: string;
+
+	proVersion: string | null;
 
 	// WordPress Environment
 	homeUrl: string;

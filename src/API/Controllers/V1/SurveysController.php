@@ -55,6 +55,7 @@ class SurveysController extends RestController {
 	 */
 	private const FIELD_TYPES = [
 		'nps',
+		'text_block',
 		'short_text',
 		'long_text',
 		'radio',
@@ -1157,6 +1158,9 @@ class SurveysController extends RestController {
 	private function prepareSurvey( Survey $survey ): array {
 		$form_schema = $survey->getFormSchema();
 		$settings    = $survey->getSettings();
+		if ( ! current_user_can( allfeedback_required_capability() ) ) {
+			$settings = $survey->getPublicSettings();
+		}
 
 		$styling = $survey->getStyling();
 
@@ -1693,7 +1697,7 @@ class SurveysController extends RestController {
 			}
 		}
 
-		return true;
+		return apply_filters( 'allfeedback_validate_survey_settings', true, $settings );
 	}
 
 	/**
@@ -1702,7 +1706,8 @@ class SurveysController extends RestController {
 	 * Allowed keys and their constraints:
 	 *   widget_position — enum: bottom-right, bottom-left, side-tab, or empty string
 	 *   widget_icon     — string (arbitrary icon identifier), max 64 chars
-	 *   widget_label    — string (launcher button text), max 80 chars
+	 *   widget_label    — string (panel title), max 80 chars
+	 *   tab_label       — string (side tab launcher text), max 40 chars
 	 *   widget_color    — string (CSS colour value), max 30 chars
 	 *
 	 * @param  mixed $styling Raw styling value from the request.
@@ -1756,6 +1761,13 @@ class SurveysController extends RestController {
 			}
 		}
 
+		if ( array_key_exists( 'tab_label', $styling ) && ( ! is_string( $styling['tab_label'] ) || mb_strlen( $styling['tab_label'] ) > 40 ) ) {
+			return $this->errorResponse(
+				\__( 'styling.tab_label must be a string of at most 40 characters.', 'allfeedback' ),
+				422
+			);
+		}
+
 		if ( array_key_exists( 'widget_icon', $styling ) && ! is_string( $styling['widget_icon'] ) ) {
 			return $this->errorResponse(
 				\__( 'styling.widget_icon must be a string.', 'allfeedback' ),
@@ -1794,7 +1806,9 @@ class SurveysController extends RestController {
 		foreach ( $decoded['sections'] as $section ) {
 			$section = (array) $section;
 			if ( ! empty( $section['fields'] ) && is_array( $section['fields'] ) ) {
-				$stats['field_count'] += count( $section['fields'] );
+				$stats['field_count'] += count(
+					array_filter( $section['fields'], static fn( $field ) => 'text_block' !== ( $field['type'] ?? '' ) )
+				);
 			}
 		}
 

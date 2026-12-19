@@ -174,6 +174,7 @@ const serializeSettings = (s: FormSettings): Record<string, unknown> => ({
 const serializeStyling = (s: FormSettings): Record<string, unknown> => ({
 	widget_position: s.widgetPosition,
 	widget_icon: s.triggerIcon,
+	tab_label: s.tabLabel.trim().slice(0, 40),
 	progress_indicator: s.progressIndicator,
 });
 
@@ -277,6 +278,7 @@ const deserializeStyling = (
 	...(raw.widget_icon !== undefined && {
 		triggerIcon: raw.widget_icon as FormSettings['triggerIcon'],
 	}),
+	...(typeof raw.tab_label === 'string' && { tabLabel: raw.tab_label }),
 	...(raw.progress_indicator !== undefined && {
 		progressIndicator:
 			raw.progress_indicator as FormSettings['progressIndicator'],
@@ -364,6 +366,13 @@ const FormBuilder = () => {
 		onSubmit: async ({ value }) => {
 			if (!formId) return;
 			const action = submitActionRef.current;
+			if (action === 'publish') {
+				const fields = value.sections.flatMap((section) => section.fields);
+				if (fields.length && fields.every((field) => field.type === 'text_block')) {
+					toast.error(__('Add a question before publishing this survey.', 'allfeedback'));
+					return;
+				}
+			}
 
 			const requires = computeRequiredFeatures(
 				value.sections,
@@ -1072,6 +1081,8 @@ const FormBuilder = () => {
 
 						{activeTab === 'settings' && (
 							<SettingsPanel
+								sections={sections}
+								title={title}
 								settings={settings}
 								onChange={handleSettingsChange}
 								onScrollChange={setSettingsScrolled}

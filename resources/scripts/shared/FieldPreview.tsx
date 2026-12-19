@@ -138,6 +138,10 @@ export const FieldPreview = ( { field, value, error, onChange, focusFirst = fals
 		textareaRef.current?.focus();
 	}, [ error, focusFirst ] );
 
+	if ( field.type === 'text_block' ) {
+		return <div className="allfb-field allfb-text-block" dangerouslySetInnerHTML={ { __html: field.label } } />;
+	}
+
 	const labelHtml = field.label?.trim()
 		? normalizeLabel( field.label )
 		: '<span style="opacity:0.4">Untitled</span>';

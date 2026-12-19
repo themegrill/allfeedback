@@ -100,7 +100,9 @@ class TargetingEngine {
 
 		$ids = [];
 		foreach ( $surveys as $survey ) {
-			if ( $survey->isLive() && $this->surveyMatchesCurrentPage( $survey ) ) {
+			// Paused surveys stay in the page so a cached copy shows them once they are live again;
+			// the uncached session request hides them while paused.
+			if ( $this->surveyMatchesCurrentPage( $survey ) ) {
 				$ids[] = $survey->getId();
 			}
 		}

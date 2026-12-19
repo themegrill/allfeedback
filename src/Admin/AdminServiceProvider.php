@@ -339,6 +339,7 @@ class AdminServiceProvider implements ServiceProvider {
 			[
 				'adminUrl'        => admin_url( 'admin.php' ),
 				'adminEmail'      => $is_admin ? sanitize_email( (string) get_option( 'admin_email', '' ) ) : null,
+				'usageTracking'   => $is_admin && $this->settings_manager->hasUsageTrackingOptIn() ? 'yes' : 'no',
 				'widgetColor'     => $widget['color'] ?? '#6366f1',
 				'widgetPosition'  => $widget['position'] ?? 'bottom-right',
 				'pluginUrl'       => Constants::url(),
@@ -348,6 +349,7 @@ class AdminServiceProvider implements ServiceProvider {
 				'nonce'           => wp_create_nonce( 'wp_rest' ),
 				'submitNonce'     => wp_create_nonce( 'allfeedback_submit' ),
 				'version'         => Constants::VERSION,
+				'proVersion'      => defined( 'ALLFEEDBACK_PRO_VERSION' ) ? (string) ALLFEEDBACK_PRO_VERSION : null,
 				'homeUrl'         => get_home_url(),
 				'siteUrl'         => get_site_url(),
 				'wpVersion'       => get_bloginfo( 'version' ),

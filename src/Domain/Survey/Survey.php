@@ -296,6 +296,19 @@ class Survey extends Entity {
 	}
 
 	/**
+	 * Return display settings safe for public pages and editor previews.
+	 *
+	 * @return array<mixed>
+	 */
+	public function getPublicSettings(): array {
+		$settings = $this->settings;
+		if ( is_array( $settings['extensions'] ?? null ) ) {
+			unset( $settings['extensions']['private'] );
+		}
+		return $settings;
+	}
+
+	/**
 	 * Replace the settings array and record a modification timestamp.
 	 *
 	 * @param  array<mixed> $settings New settings.

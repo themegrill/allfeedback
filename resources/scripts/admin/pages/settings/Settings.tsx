@@ -145,7 +145,17 @@ const Settings = () => {
 			(cached ?? {}) as Record<string, unknown>,
 			...Object.values(patchMap),
 		);
-		mutate(full as SettingsData);
+		// An unrelated save from another tab must not restore an old tracking choice.
+		const settings = full as SettingsData;
+		if (
+			settings.advanced?.plugin &&
+			settings.advanced.plugin.usage_tracking === cached?.advanced?.plugin?.usage_tracking
+		) {
+			const { usage_tracking: _tracking, ...plugin } = settings.advanced.plugin;
+			mutate({ ...settings, advanced: { ...settings.advanced, plugin } });
+			return;
+		}
+		mutate(settings);
 	}, [queryClient, patchMap, mutate]);
 
 	useEffect(() => {

@@ -12,6 +12,7 @@ export type WizardCompletePayload = {
 	admin_email:  string;
 	from_name:    string;
 	from_email:   string;
+	usage_tracking: boolean;
 	consent:      boolean;
 	anonymize_ip: boolean;
 	retention:    string;
@@ -21,7 +22,7 @@ export const wizardApi = {
 	getStatus: () =>
 		request<WizardStatus>( '/wizard' ),
 
-	complete: ( data: WizardCompletePayload ) =>
+	complete: ( data: WizardCompletePayload & { skipped: boolean } ) =>
 		request<{ status: string; id?: number }>( '/wizard/complete', { method: 'POST', data } ),
 };
 

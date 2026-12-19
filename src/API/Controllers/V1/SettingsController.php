@@ -23,7 +23,7 @@ use AllFeedback\Support\Logger;
  * Routes (under allfeedback/v1):
  *   GET   /settings            → index()     : return full three-level settings object
  *   PATCH /settings            → update()    : persist one or more pages/sections/fields
- *   POST  /settings/test-email → testEmail() : send a test email to the configured address
+ *   POST  /settings/test-email → testEmail() : send a test email to the supplied address
  *
  * ── Response shape ────────────────────────────────────────────────────────────
  *
@@ -105,6 +105,13 @@ class SettingsController extends RestController {
 				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => [ $this, 'testEmail' ],
 				'permission_callback' => [ $this, 'adminPermission' ],
+				'args'                => [
+					'to' => [
+						'type'     => 'string',
+						'format'   => 'email',
+						'required' => true,
+					],
+				],
 			]
 		);
 	}
@@ -160,8 +167,7 @@ class SettingsController extends RestController {
 	/**
 	 * POST /allfeedback/v1/settings/test-email
 	 *
-	 * Send a test email to the configured "To email" address (falls back to the
-	 * WordPress admin email) to verify that the delivery settings are correct.
+	 * Send a test email to a one-time recipient using the saved sender settings.
 	 *
 	 * The email uses the same Mailer pipeline — including the HTML layout,
 	 * From name, From address, and Reply-To — as real notification emails so
@@ -172,9 +178,7 @@ class SettingsController extends RestController {
 	 * @since  1.0.0
 	 */
 	public function testEmail( \WP_REST_Request $request ): \WP_REST_Response {
-		$to_email_setting = $this->settings_manager->get( 'email.delivery.to_email' );
-		$to               = (string) ( $to_email_setting !== null && $to_email_setting !== '' ? $to_email_setting : get_option( 'admin_email' ) );
-
+		$to        = (string) $request->get_param( 'to' );
 		$site_name = get_bloginfo( 'name' );
 
 		$subject = sprintf(
@@ -199,7 +203,6 @@ class SettingsController extends RestController {
 			$this->logger->warning(
 				'Test email delivery failed.',
 				[
-					'to' => $to,
 					'user_id' => get_current_user_id(),
 				]
 			);

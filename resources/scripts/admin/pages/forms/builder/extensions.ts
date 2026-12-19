@@ -1,3 +1,4 @@
+import type { Settings } from '@/admin/api/settings';
 import { EXTENSION_FILTERS } from '@/shared/extensions';
 import { applyFilters } from '@wordpress/hooks';
 import type { ComponentType } from 'react';
@@ -48,16 +49,19 @@ export const computeRequiredFeatures = (
 	previous: string[],
 ): string[] => {
 	const extensions = getFieldExtensions().filter((ext) => ext.feature);
-	const targeting = getTargetingExtensions().filter((ext) => ext.feature);
+	const panels = [
+		...getTargetingExtensions(),
+		...getSettingsExtensions(),
+	].filter((ext) => ext.feature);
 	const provided = new Set(
-		[...extensions, ...targeting].map((ext) => ext.feature as string),
+		[...extensions, ...panels].map((ext) => ext.feature as string),
 	);
 	const fields = sections.flatMap((s) => s.fields);
 	const used = [
 		...extensions
 			.filter((ext) => fields.some((f) => ext.isUsedBy?.(f)))
 			.map((ext) => ext.feature as string),
-		...targeting
+		...panels
 			.filter((ext) => ext.isUsedBy?.(settings))
 			.map((ext) => ext.feature as string),
 	];
@@ -92,5 +96,21 @@ export const getTargetingExtensions = (): TargetingExtension[] => {
 	const list = applyFilters(EXTENSION_FILTERS.targetingExtensions, []);
 	return Array.isArray(list)
 		? (list as TargetingExtension[]).filter((ext) => ext?.Panel)
+		: [];
+};
+
+export interface SettingsExtension extends Omit<TargetingExtension, 'Panel'> {
+	title: string;
+	Panel: ComponentType<TargetingExtensionProps & {
+		fields: FormField[];
+		title: string;
+		senderDefaults?: Pick<Settings['email']['delivery'], 'from_name' | 'from_email' | 'reply_to'>;
+	}>;
+}
+
+export const getSettingsExtensions = (): SettingsExtension[] => {
+	const list = applyFilters(EXTENSION_FILTERS.settingsExtensions, []);
+	return Array.isArray(list)
+		? (list as SettingsExtension[]).filter((ext) => ext?.Panel)
 		: [];
 };

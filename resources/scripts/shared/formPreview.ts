@@ -22,7 +22,7 @@
 
 export interface PreviewField {
 	id:              string;
-	type:            'short_text' | 'long_text' | 'email' | 'radio' | 'checkboxes' | 'star_rating' | 'scale' | 'nps';
+	type:            'text_block' | 'short_text' | 'long_text' | 'email' | 'radio' | 'checkboxes' | 'star_rating' | 'scale' | 'nps';
 	label:           string;
 	required:        boolean;
 	placeholder?:    string;
@@ -158,6 +158,10 @@ function inputHtml( field: PreviewField ): string {
 }
 
 function fieldHtml( field: PreviewField ): string {
+	if ( field.type === 'text_block' ) {
+		return `<div class="allfb-field allfb-text-block">${ field.label || '' }</div>`;
+	}
+
 	const label    = normalizeLabel( field.label || '' );
 	const labelHtml = ( label || '<span style="opacity:0.4">Untitled</span>' )
 		+ ( field.required ? ' <span class="allfb-field__required"> *</span>' : '' );

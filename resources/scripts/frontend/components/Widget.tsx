@@ -70,6 +70,7 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 	const position     = surveyConfig.widget_position || cfg.settings.position;
 	const color        = surveyConfig.widget_color    || cfg.settings.color;
 	const widgetLabel  = surveyConfig.widget_label    || 'Feedback';
+	const tabLabel     = surveyConfig.tab_label?.trim() || cfg.settings.tab_label?.trim() || 'Feedback';
 	const LauncherIcon = TRIGGER_ICONS[ surveyConfig.trigger_icon ?? 'message' ] ?? MsgIcon;
 
 	const [ isRevealed, setIsRevealed ] = useState( trigger === 'manual' );
@@ -197,7 +198,7 @@ export const Widget = ( { cfg, surveyConfig, stateManager }: WidgetProps ) => {
 				onClick={ toggle }
 			>
 				{ position === 'side-tab' ? (
-					<span className="allfb-launcher__tab-label">{ widgetLabel }</span>
+					<span className="allfb-launcher__tab-label">{ tabLabel }</span>
 				) : (
 					<LauncherIcon />
 				) }

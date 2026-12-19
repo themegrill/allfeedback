@@ -1,3 +1,5 @@
+import { settingsQuery } from '@/admin/queries/settings';
+import { useQuery } from '@tanstack/react-query';
 import { ContentPicker } from '@/admin/components/ContentPicker';
 import { NumberInput } from '@/admin/components/NumberInput';
 import { Input } from '@/components/ui/input';
@@ -13,11 +15,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { __ } from '@wordpress/i18n';
 import { useMemo, useRef } from 'react';
-import { getTargetingExtensions } from './extensions';
+import { getSettingsExtensions, getTargetingExtensions } from './extensions';
 import type {
 	DelayUnit,
 	DismissUnit,
 	DisplayFrequency,
+	FormSection,
 	FormSettings,
 	TargetPages,
 	TriggerType,
@@ -25,6 +28,8 @@ import type {
 } from './types';
 
 interface SettingsPanelProps {
+	sections: FormSection[];
+	title: string;
 	settings: FormSettings;
 	onChange: (settings: FormSettings) => void;
 	onScrollChange?: (scrolled: boolean) => void;
@@ -165,6 +170,8 @@ const DELAY_UNIT_OPTIONS: { value: DelayUnit; label: string }[] = [
 ];
 
 const SettingsPanel = ({
+	sections,
+	title,
 	settings,
 	onChange,
 	onScrollChange,
@@ -179,6 +186,14 @@ const SettingsPanel = ({
 		lastTargetPages.current = settings.targetPages;
 	}
 
+	const settingsExtensions = useMemo(getSettingsExtensions, []);
+	// Sender defaults can change in the separate Email settings tab.
+	const { data: globalSettings } = useQuery({
+		...settingsQuery(),
+		enabled: settingsExtensions.length > 0,
+		refetchOnWindowFocus: 'always',
+	});
+	const fields = useMemo(() => sections.flatMap((section) => section.fields), [sections]);
 	const targetingExtensions = useMemo(getTargetingExtensions, []);
 	const updateExtensions = (patch: Record<string, unknown>) =>
 		update({ extensions: { ...settings.extensions, ...patch } });
@@ -193,8 +208,8 @@ const SettingsPanel = ({
 			onScroll={handleScroll}
 		>
 			<div className="w-full space-y-4">
-				<Card title={__('Widget Label', 'allfeedback')}>
-					<Row label={__('Widget label', 'allfeedback')}>
+				<Card title={__('Widget Title', 'allfeedback')}>
+					<Row label={__('Widget title', 'allfeedback')}>
 						<Input
 							type="text"
 							value={settings.widgetLabel}
@@ -412,6 +427,19 @@ const SettingsPanel = ({
 						</div>
 					</Collapse>
 				</Card>
+
+				{settingsExtensions.map(({ name, title: heading, Panel }) => (
+					<Card key={name} title={heading}>
+						<Panel
+							settings={settings}
+							values={settings.extensions ?? {}}
+							onChange={updateExtensions}
+							fields={fields}
+							senderDefaults={globalSettings?.email.delivery}
+							title={title}
+						/>
+					</Card>
+				))}
 
 				<Card title={__('Submit Buttons', 'allfeedback')}>
 					<Row label={__('Submit label', 'allfeedback')}>

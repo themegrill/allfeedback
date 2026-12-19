@@ -1,4 +1,5 @@
 export type FieldType =
+	| 'text_block'
 	| 'short_text'
 	| 'long_text'
 	| 'email'
@@ -69,6 +70,8 @@ export interface FormSettings {
 	triggerIcon: TriggerIcon;
 	widgetPosition: WidgetPosition;
 	widgetLabel: string;
+	/** Side tab launcher text. Empty uses the global setting. */
+	tabLabel: string;
 	/** Survey settings saved by add-ons, keyed by add-on setting name. */
 	extensions: Record<string, unknown>;
 }
@@ -102,6 +105,7 @@ export const DEFAULT_FORM_SETTINGS: FormSettings = {
 	triggerIcon: 'message',
 	widgetPosition: '',
 	widgetLabel: '',
+	tabLabel: '',
 	extensions: {},
 };
 

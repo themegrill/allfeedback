@@ -45,8 +45,7 @@ use AllFeedback\Support\Logger;
  *   4. `allfeedback_allow_response_submission` filter — pro blocking hooks.
  *   5. `allfeedback_response_data_before_save` filter — data transformation.
  *   6. Delegate to SubmitResponseService, which runs the validation pipeline,
- *      persists the response, and fires `allfeedback_response_submitted` to
- *      trigger the async notification pipeline (admin alert + respondent email).
+ *      persists the response, and fires `allfeedback_response_saved`.
  *   7. `allfeedback_response_submitted` action — third-party side-effects.
  *
  * @package AllFeedback\API\Controllers\V1
@@ -267,7 +266,8 @@ class SubmitController extends RestController {
 			}
 		}
 
-		do_action( 'allfeedback_response_submitted', $response_id, $survey_id, $survey );
+		// Emit once after session bookkeeping. Keep the original ID arguments first.
+		do_action( 'allfeedback_response_submitted', $response_id, $survey_id, $survey, $domain_response );
 
 		$this->logger->info(
 			'Survey response submitted.',
@@ -352,7 +352,7 @@ class SubmitController extends RestController {
 		foreach ( $sections as $section ) {
 			foreach ( (array) ( $section['fields'] ?? [] ) as $field ) {
 				$id = (string) ( $field['id'] ?? '' );
-				if ( $id !== '' ) {
+				if ( $id !== '' && 'text_block' !== ( $field['type'] ?? '' ) ) {
 					$field_ids[ $id ] = true;
 				}
 			}

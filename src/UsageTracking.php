@@ -1,6 +1,6 @@
 <?php
 /**
- * Anonymous usage tracking payload.
+ * Usage tracking preferences and payload.
  *
  * @package AllFeedback
  * @since   1.3.0
@@ -15,12 +15,11 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
 use AllFeedback\Core\Settings\SettingsManager;
+use ThemeGrillSDK\Common\ModuleFactory;
 
 /**
- * Fills the SDK Logger's `allfeedback_logger_data` filter with aggregate,
- * anonymous counts. The SDK handles the opt-in, the schedule and the request;
- * this class only builds the payload. No survey content, answers, emails or
- * IP data are ever included.
+ * Adds aggregate counts and settings to the SDK request. The SDK also
+ * includes the site URL, environment, and license status.
  *
  * @since 1.3.0
  */
@@ -44,7 +43,39 @@ class UsageTracking {
 	 * @return void
 	 */
 	public function boot(): void {
+		// Only AllFeedback Pro changes our default. The SDK otherwise enables
+		// usage sharing when any licensed ThemeGrill product is installed.
+		add_filter(
+			'default_option_allfeedback_logger_flag',
+			static function ( $fallback ) {
+				// Preserve WordPress's missing-option sentinel and the SDK notice check.
+				if ( ! in_array( $fallback, [ 'yes', 'no' ], true ) ) {
+					return $fallback;
+				}
+				return apply_filters( 'allfeedback_is_premium', false ) ? 'yes' : 'no';
+			}
+		);
+		add_action( 'add_option_allfeedback_logger_flag', [ $this, 'syncSchedule' ], 10, 0 );
+		add_action( 'update_option_allfeedback_logger_flag', [ $this, 'syncSchedule' ], 10, 0 );
+		add_filter( 'allfeedback_logger_heading', static fn() => __( 'Help improve AllFeedback by sharing your site URL, active plugins, theme, versions, license status, setup choices, settings and usage counts with ThemeGrill. Survey content and responses are excluded.', 'allfeedback' ) );
 		add_filter( self::PRODUCT_KEY . '_logger_data', [ $this, 'buildPayload' ] );
+	}
+
+	/**
+	 * The wizard and settings save after the SDK's wp_loaded scheduling pass.
+	 */
+	public function syncSchedule(): void {
+		$hook   = self::PRODUCT_KEY . '_log_activity';
+		$logger = class_exists( ModuleFactory::class ) ? ModuleFactory::get_module( self::PRODUCT_KEY, 'logger' ) : null;
+
+		if ( ! $this->settings->hasUsageTrackingOptIn() ) {
+			wp_clear_scheduled_hook( $hook );
+			if ( $logger ) {
+				remove_action( $hook, [ $logger, 'send_log' ] );
+			}
+		} elseif ( is_callable( [ $logger, 'setup_actions' ] ) ) {
+			$logger->setup_actions();
+		}
 	}
 
 	/**
@@ -63,6 +94,8 @@ class UsageTracking {
 		}
 
 		return [
+			'php_version'     => PHP_VERSION,
+			'wizard'          => $this->wizardChoices(),
 			'is_premium'      => (bool) apply_filters( 'allfeedback_is_premium', false ),
 			'active_features' => array_values( array_unique( array_map( 'strval', (array) apply_filters( 'allfeedback_active_features', [] ) ) ) ),
 			'counts'          => [
@@ -84,6 +117,20 @@ class UsageTracking {
 				'logging_enabled'      => (bool) $this->settings->get( 'advanced.logging.enabled' ),
 				'delete_on_uninstall'  => (bool) $this->settings->get( 'advanced.plugin.delete_on_uninstall' ),
 			],
+		];
+	}
+
+	/**
+	 * Only report non-personal choices. Older wizards did not record skips.
+	 */
+	private function wizardChoices(): array {
+		$wizard = (array) get_option( '_allfeedback_wizard_data', [] );
+
+		return [
+			'skipped'     => $wizard['skipped'] ?? null,
+			'template'    => $wizard['template'] ?? null,
+			'position'    => $wizard['position'] ?? null,
+			'brand_color' => $wizard['brand_color'] ?? null,
 		];
 	}
 

@@ -102,7 +102,7 @@ export function StepSettings({
 				<Info className="text-info size-4 shrink-0" />
 				<p className="text-foreground/70 !m-0 text-sm leading-relaxed">
 					{__(
-						'All feedback is stored on your server only — no data is shared with third parties. Consent banners and IP anonymization can be configured in',
+						'Survey responses stay on your server. You can change usage sharing, consent and IP anonymization in',
 						'allfeedback',
 					)}{' '}
 					<strong className="text-foreground font-semibold">

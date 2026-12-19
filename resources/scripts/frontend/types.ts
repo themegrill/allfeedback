@@ -18,6 +18,8 @@ export interface SurveyConfig {
 	widget_position?:   'bottom-right' | 'bottom-left' | 'side-tab';
 	widget_color?:      string;
 	widget_label?:      string;
+	/** Side tab launcher text; separate from the panel title. */
+	tab_label?:         string;
 	/** The survey's questions, printed into the page so it opens without a request. */
 	survey?:            Survey;
 }
@@ -25,6 +27,7 @@ export interface SurveyConfig {
 export interface AllfbSettings {
 	color:              string;
 	position:           'bottom-right' | 'bottom-left' | 'side-tab';
+	tab_label?:         string;
 	trigger:            'auto' | 'scroll' | 'exit-intent' | 'manual';
 	delay:              number;
 	scroll_threshold:   number;
@@ -58,7 +61,7 @@ export interface VisitorSession {
 
 export interface SurveyField {
 	id:              string;
-	type:            'short_text' | 'long_text' | 'email' | 'radio' | 'checkboxes' | 'star_rating' | 'scale' | 'nps';
+	type:            'text_block' | 'short_text' | 'long_text' | 'email' | 'radio' | 'checkboxes' | 'star_rating' | 'scale' | 'nps';
 	label:           string;
 	required:        boolean;
 	placeholder?:    string;

@@ -81,7 +81,7 @@ class SettingsManager {
 
 	/**
 	 * Option the ThemeGrill SDK Logger reads to decide whether to send
-	 * anonymous usage data ('yes' or 'no'). It is the source of truth for
+	 * usage data ('yes' or 'no'). It is the source of truth for
 	 * `advanced.plugin.usage_tracking`, so the SDK's own opt-in notice and
 	 * this setting always agree.
 	 *
@@ -105,6 +105,7 @@ class SettingsManager {
 			'widget' => [
 				'color'            => '#6366F1',
 				'position'         => 'bottom-right',
+				'tab_label'        => 'Feedback',
 				'trigger'          => 'auto',
 				'delay'            => 0,
 				'scroll_threshold' => 50,
@@ -185,6 +186,15 @@ class SettingsManager {
 	private ?array $effective_defaults = null;
 
 	/**
+	 * Read the saved choice, falling back to the product default.
+	 *
+	 * @return bool
+	 */
+	public function hasUsageTrackingOptIn(): bool {
+		return 'yes' === \get_option( self::LOGGER_FLAG_OPTION, 'no' );
+	}
+
+	/**
 	 * Return all settings merged with defaults.
 	 *
 	 * Only page/section/field keys present in DEFAULTS survive the merge —
@@ -201,7 +211,7 @@ class SettingsManager {
 
 		$merged = $this->mergeWithDefaults( $this->loaded );
 
-		$merged['advanced']['plugin']['usage_tracking'] = 'yes' === \get_option( self::LOGGER_FLAG_OPTION, $this->loggerFlagDefault() );
+		$merged['advanced']['plugin']['usage_tracking'] = $this->hasUsageTrackingOptIn();
 
 		$delivery = &$merged['email']['delivery'];
 
@@ -510,6 +520,12 @@ class SettingsManager {
 								'enum'        => self::ENUMS['general']['widget']['position'],
 								'description' => \__( 'Trigger button position. One of: bottom-right, bottom-left, side-tab.', 'allfeedback' ),
 							],
+							'tab_label'        => [
+								'type'        => 'string',
+								'default'     => self::DEFAULTS['general']['widget']['tab_label'],
+								'maxLength'   => 40,
+								'description' => \__( 'Text on the side tab launcher (position = side-tab only).', 'allfeedback' ),
+							],
 							'trigger'          => [
 								'type'        => 'string',
 								'default'     => self::DEFAULTS['general']['widget']['trigger'],
@@ -601,7 +617,7 @@ class SettingsManager {
 							'usage_tracking'      => [
 								'type'        => 'boolean',
 								'default'     => self::DEFAULTS['advanced']['plugin']['usage_tracking'],
-								'description' => \__( 'Send anonymous usage data (counts and settings only, never survey content or responses) to help improve AllFeedback.', 'allfeedback' ),
+								'description' => \__( 'Share usage counts, settings, site URL and environment details with ThemeGrill to improve AllFeedback. Survey content and responses are excluded.', 'allfeedback' ),
 							],
 						],
 					],
@@ -683,6 +699,11 @@ class SettingsManager {
 				return $this->getDefaults()[ $page ][ $section ][ $field ];
 			}
 
+			if ( $field === 'tab_label' ) {
+				$sanitised = trim( mb_substr( $sanitised, 0, 40 ) );
+				return $sanitised !== '' ? $sanitised : $this->getDefaults()[ $page ][ $section ][ $field ];
+			}
+
 			if ( str_ends_with( $field, '_email' ) ) {
 				return \sanitize_email( $sanitised );
 			}
@@ -709,7 +730,11 @@ class SettingsManager {
 	 */
 	private function persist( array $settings ): void {
 		if ( isset( $settings['advanced']['plugin'] ) && array_key_exists( 'usage_tracking', $settings['advanced']['plugin'] ) ) {
-			\update_option( self::LOGGER_FLAG_OPTION, $settings['advanced']['plugin']['usage_tracking'] ? 'yes' : 'no' );
+			// Saving other settings must not turn a product default into a permanent choice.
+			$enabled = $settings['advanced']['plugin']['usage_tracking'];
+			if ( $enabled !== $this->hasUsageTrackingOptIn() ) {
+				\update_option( self::LOGGER_FLAG_OPTION, $enabled ? 'yes' : 'no' );
+			}
 			unset( $settings['advanced']['plugin']['usage_tracking'] );
 		}
 
@@ -719,26 +744,5 @@ class SettingsManager {
 		$this->loaded = $to_store;
 
 		$this->doAction( 'allfeedback:settings:updated', $to_store );
-	}
-
-	/**
-	 * Default for the SDK logger flag when it has never been set. Mirrors
-	 * ThemeGrillSDK\Modules\Logger::is_logger_active(): 'yes' when any
-	 * registered ThemeGrill product requires a license (such as AllFeedback
-	 * Pro), otherwise 'no', so this setting never disagrees with the SDK.
-	 *
-	 * @return string 'yes' or 'no'.
-	 * @since  1.3.0
-	 */
-	private function loggerFlagDefault(): string {
-		if ( class_exists( \ThemeGrillSDK\Loader::class ) ) {
-			foreach ( \ThemeGrillSDK\Loader::get_products() as $product ) {
-				if ( $product->requires_license() ) {
-					return 'yes';
-				}
-			}
-		}
-
-		return 'no';
 	}
 }
