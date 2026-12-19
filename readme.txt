@@ -4,7 +4,7 @@ Tags:              feedback, surveys, nps, customer-feedback, survey-form
 Requires at least: 6.5
 Tested up to:      7.2
 Requires PHP:      8.2
-Stable tag:        1.4.0
+Stable tag:        1.4.1
 License:           GPLv3 or later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -105,6 +105,10 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 6. Global Settings — configure the widget colour, position, and display behaviour.
 
 == Changelog ==
+
+= 1.4.1 - 2026-12-19 =
+* Tweak - Setup wizard improvements.
+* Tweak - Update ThemeGrill SDK to 1.0.8.
 
 = 1.4.0 - 2026-12-19 =
 * Add - Place headings and explanatory text between survey questions.
