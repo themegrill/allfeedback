@@ -254,12 +254,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/themegrill/themegrill-sdk.git",
-                "reference": "094034188aea5802b708c05959ba920b8a899d02"
+                "reference": "7c390f81abf7bd536219ea239f923d70f7aef8c1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/themegrill/themegrill-sdk/zipball/094034188aea5802b708c05959ba920b8a899d02",
-                "reference": "094034188aea5802b708c05959ba920b8a899d02",
+                "url": "https://api.github.com/repos/themegrill/themegrill-sdk/zipball/7c390f81abf7bd536219ea239f923d70f7aef8c1",
+                "reference": "7c390f81abf7bd536219ea239f923d70f7aef8c1",
                 "shasum": ""
             },
             "require": {
@@ -284,9 +284,9 @@
             "description": "A lightweight SDK that provides common functionality and shared features for ThemeGrill themes and plugins.",
             "support": {
                 "issues": "https://github.com/themegrill/themegrill-sdk/issues",
-                "source": "https://github.com/themegrill/themegrill-sdk/tree/v1.0.8"
+                "source": "https://github.com/themegrill/themegrill-sdk/tree/v1.0.9"
             },
-            "time": "2026-12-19T17:00:23+00:00"
+            "time": "2026-12-19T17:13:22+00:00"
         },
         {
             "name": "woocommerce/action-scheduler",
