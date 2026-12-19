@@ -108,7 +108,7 @@ Please use the support forum on WordPress.org, or reach our team via live chat a
 
 = 1.4.1 - 2026-12-19 =
 * Tweak - Setup wizard improvements.
-* Tweak - Update ThemeGrill SDK to 1.0.8.
+* Tweak - Update ThemeGrill SDK to 1.0.9.
 
 = 1.4.0 - 2026-12-19 =
 * Add - Place headings and explanatory text between survey questions.
